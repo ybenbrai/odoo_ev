@@ -308,3 +308,14 @@ class TestEvCharging(EvChargingCommon):
         action = self.charger_b.with_user(self.user_2).action_join_queue()
         self.assertEqual(action["params"]["title"], "It's your turn!")
         self.assertEqual(action["params"]["next"]["type"], "ir.actions.act_window_close")
+
+    def test_called_person_can_use_any_free_charger(self):
+        charger_a2 = self.env["ev.charger"].create({"name": "A2", "location_id": self.location_a.id, "zone": "P-2"})
+        entry = self.join(self.user_1)
+        reserved = entry.charger_id
+        other = (self.charger_a | charger_a2) - reserved
+        self.assertIn("or any other free charger", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertTrue(self.Queue.with_user(self.user_1).get_my_status()["any_free"])
+        other.with_user(self.user_1).action_start_charging()
+        self.assertEqual((entry.state, entry.charger_id), ("charging", other))
+        self.assertEqual(reserved.state, "free")

@@ -17,8 +17,8 @@
             </t>
             <t t-elif="status.type === 'called'">
                 <i class="oi oi-lg" data-icon="notifications"/>
-                <span>Your turn! Go to <b t-out="status.charger"/> at <t t-out="status.location"/>, plug in before <b t-out="this.formatTime(status.expire_at)"/>.</span>
-                <button class="btn btn-link btn-sm ms-auto" t-on-click="() => this.leaveQueue()">Give up my turn</button>
+                <span>Your turn! Go to <b t-out="status.charger"/> at <t t-out="status.location"/><t t-if="status.any_free"> (or any other free charger there)</t>, plug in before <b t-out="this.formatTime(status.expire_at)"/>.</span>
+                <button class="btn btn-secondary btn-sm ms-auto" t-on-click="() => this.leaveQueue()">Give up my turn</button>
             </t>
             <t t-elif="status.type === 'waiting'">
                 <i class="oi oi-lg" data-icon="hourglass_top"/>

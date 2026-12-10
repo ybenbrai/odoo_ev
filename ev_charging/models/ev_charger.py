@@ -284,6 +284,14 @@ class EvCharger(models.Model):
         entries.write({"state": "charging", "charger_id": self.id})
         return entries
 
+    def _has_other_free_charger(self):
+        """Tell whether another charger of this location is free, so the called person may use it instead."""
+        self.ensure_one()
+        return bool(self.search_count(
+            [("location_id", "=", self.location_id.id), ("state", "=", "free"), ("id", "!=", self.id)],
+            limit=1,
+        ))
+
     def _release_other_entries(self, user):
         """Once ``user`` charges here, give up their places in the queues of other locations."""
         self.ensure_one()
@@ -480,16 +488,22 @@ class EvCharger(models.Model):
                 "expire_at": now + timedelta(minutes=timeout),
             })
             charger.write({"state": "reserved", "reserved_entry_id": entry.id})
-            charger._notify_location(
-                charger.location_id,
-                self.env._(
-                    "%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to plug in.",
+            message = self.env._(
+                "%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to plug in.",
+                mention=self._get_mention(entry.user_id),
+                charger=charger.display_name,
+                minutes=timeout,
+            )
+            if charger._has_other_free_charger():
+                message = self.env._(
+                    "%(mention)s you can go charge on %(charger)s, or any other free charger at %(location)s! "
+                    "You have %(minutes)s min to plug in.",
                     mention=self._get_mention(entry.user_id),
                     charger=charger.display_name,
+                    location=charger.location_id.name,
                     minutes=timeout,
-                ),
-                entry.user_id,
-            )
+                )
+            charger._notify_location(charger.location_id, message, entry.user_id)
         for location in idle_locations.filtered("ev_watcher_ids"):
             watchers = location.ev_watcher_ids
             self._notify_location(

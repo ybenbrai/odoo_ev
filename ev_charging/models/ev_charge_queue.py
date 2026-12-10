@@ -159,6 +159,13 @@ class EvChargeQueue(models.Model):
                 charger=self.charger_id.display_name,
                 minutes=self.env["ev.charger"]._get_claim_timeout(),
             )
+            if self.charger_id.sudo()._has_other_free_charger():
+                message = self.env._(
+                    "Go to %(charger)s or any other free charger at %(location)s, you have %(minutes)s min to plug in.",
+                    charger=self.charger_id.display_name,
+                    location=self.location_id.name,
+                    minutes=self.env["ev.charger"]._get_claim_timeout(),
+                )
         else:
             title = self.env._("You're in the queue")
             message = self.env._(
@@ -242,6 +249,7 @@ class EvChargeQueue(models.Model):
                 "charger": entry.charger_id.display_name,
                 "location": entry.location_id.name,
                 "expire_at": fields.Datetime.to_string(entry.expire_at),
+                "any_free": entry.charger_id.sudo()._has_other_free_charger(),
                 "entry_id": entry.id,
             }
         if entry:

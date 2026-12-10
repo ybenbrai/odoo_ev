@@ -358,7 +358,7 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet --stop-after-init
 ```
 
-The suite has 47 tests:
+The suite has 45 tests:
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.

@@ -10,6 +10,7 @@
         "security/ir.access.csv",
         "data/ev_data.xml",
         "views/res_config_settings_views.xml",
+        "views/res_users_views.xml",
     ],
     "application": True,
 }

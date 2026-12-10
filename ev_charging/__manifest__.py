@@ -34,6 +34,9 @@ Install a provider module (e.g. Charging - Smappee) to sync chargers automatical
         "views/ev_charging_menus.xml",
         "report/ev_charger_reports.xml",
     ],
+    "demo": [
+        "demo/ev_charging_demo.xml",
+    ],
     "assets": {
         "web.assets_backend": [
             "ev_charging/static/src/**/*",

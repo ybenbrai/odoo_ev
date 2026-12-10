@@ -48,3 +48,7 @@ class TestEvChargingFleet(EvChargingCommon):
         self.assertFalse(self.vehicle.driver_employee_id)
         self.charger_a._apply_session({"status": "charging", "rfid": "P-1"})
         self.assertEqual(self.charger_a.user_id, no_employee_user)
+
+    def test_fleet_managers_are_charging_admins(self):
+        fleet_manager = new_test_user(self.env, login="ev_fleet_manager", groups="fleet.fleet_group_manager")
+        self.assertTrue(fleet_manager.has_group("ev_charging.ev_charging_group_manager"))

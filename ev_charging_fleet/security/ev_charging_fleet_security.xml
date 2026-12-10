@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet.fleet_group_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('ev_charging.ev_charging_group_manager'))]"/>
+    </record>
+</odoo>

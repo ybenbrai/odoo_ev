@@ -12,6 +12,7 @@ on the charger.
     "license": "LGPL-3",
     "depends": ["ev_charging", "hr_fleet"],
     "data": [
+        "security/ev_charging_fleet_security.xml",
         "views/ev_charger_views.xml",
         "views/fleet_vehicle_views.xml",
     ],

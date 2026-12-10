@@ -1,16 +1,360 @@
 # EV Charging for Odoo 20
 
-Share office EV chargers fairly, with one queue per work location.
+Share office EV chargers fairly. The module replaces "who's next?" messages in chat with a real
+queue per office: it calls the next person automatically, frees chargers that people forgot,
+and pings drivers when their car is full. It can sync with the charging hardware.
 
-| Module | Purpose |
-| --- | --- |
-| `ev_charging` | Chargers per work location, queue, Discuss pings, timeouts, manual mode |
-| `ev_charging_smappee` | Syncs charger state, RFID and energy from the Smappee cloud |
-| `ev_charging_fleet` | Matches charge cards to company cars and their drivers (auto-installed with Fleet) |
+<p align="center"><img src="ev_charging/static/description/icon_hi.png" width="120" alt="EV Charging"/></p>
 
-## Flow
-1. All chargers taken? **Join the Queue** (defaults to your work location).
-2. A charger frees up: the first in line is pinged in the location's Discuss channel and has N minutes to plug in, otherwise the next person is called.
-3. The car is full while people wait: the driver is reminded to move it.
+---
 
-Drivers are identified by their charge card RFID (on the user or the Fleet vehicle). Unknown cards are learned the first time someone confirms "I Plugged In".
+## Contents
+
+1. [Why](#why)
+2. [Features](#features)
+3. [Modules](#modules)
+4. [Installation](#installation)
+5. [Configuration](#configuration)
+6. [Daily use](#daily-use)
+7. [How it works](#how-it-works)
+8. [Smappee integration](#smappee-integration)
+9. [Fleet integration](#fleet-integration)
+10. [Security](#security)
+11. [Adding another charger brand](#adding-another-charger-brand)
+12. [Testing](#testing)
+13. [Code structure](#code-structure)
+14. [Known limitations](#known-limitations)
+15. [Roadmap](#roadmap)
+
+---
+
+## Why
+
+When an office has more electric cars than chargers, people usually organise in a chat channel:
+`youness > mark > amine`, then *"@mark you can go, leaving in 2 min"*. This has some problems:
+
+- someone has to watch the chat and tag the next person;
+- a charger stays blocked when its driver forgets to move a full car;
+- nobody knows how long the wait is;
+- there is no history, so nobody can tell who charges how much.
+
+This module turns that habit into a workflow inside Odoo, where employees already work.
+
+## Features
+
+| | |
+|---|---|
+| **One queue per office** | One queue per work location (GR1, LLN, Antwerp…), joined in one click. Each location can have charging **zones** (e.g. `LLN1`, `LLN2`), and every message says where to go: *"go charge on **LLN2 - Charger 3**"*. |
+| **Automatic calling** | When a charger frees up, the first person in the queue is reserved for it and pinged in the location's Discuss channel. They have *N* minutes to plug in, otherwise the turn passes to the next person. |
+| **"I'm leaving soon"** | Tells the next person to get ready. The charger is released automatically after a configurable delay. If the car is still plugged in at that time, the driver is reminded to unplug. |
+| **Car full reminder** | When the car stops drawing power and people are waiting, the driver is asked to move it. |
+| **Notify me** | Get pinged when a charger frees up, without joining the queue. |
+| **Live status banner** | *"You're #2 at GR1 · about 35 min wait"*, *"Your turn! Plug in before 18:42"*, *"You're charging on LLN1 - Charger 1 · 1h20"*. All screens refresh live through the Odoo bus. |
+| **QR labels** | Print a label for each charger. Scanning it with a phone opens the charger with its buttons (*I plugged in*, *I'm leaving soon*, *I unplugged*, *Join queue*). |
+| **Hardware sync** | With a provider module, the state, the driver (charge card RFID) and the energy are read from the charger every minute. |
+| **Fleet aware** | Charge cards can be stored on the company car, so the driver is recognised from their vehicle. |
+| **Reporting** | Energy, charging time and waiting time per employee and per month, plus the busiest hours of the day. |
+| **Multi-company** | Chargers, queues and reports are isolated per company. |
+
+## Modules
+
+| Module | Depends on | Purpose |
+|---|---|---|
+| `ev_charging` | `hr`, `mail` | Core: chargers, zones, queues, notifications, banner, QR labels, reporting. Works on its own in **manual mode** (people use the buttons). |
+| `ev_charging_smappee` | `ev_charging` | Smappee provider: syncs charger state, card RFID and energy from the Smappee cloud. |
+| `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and EV Charging are both installed. |
+
+Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not required).
+
+## Installation
+
+```bash
+# 1. Put this repository next to your Odoo sources and add it to the addons path
+./odoo-bin -d <db> --addons-path=addons,../enterprise,../odoo_ev -i ev_charging
+
+# 2. Optional: hardware sync with Smappee
+./odoo-bin -d <db> --addons-path=... -i ev_charging_smappee
+```
+
+Or install **EV Charging** from *Apps* (update the apps list first). Python dependencies: none
+beyond Odoo's own (`requests` is already required by Odoo).
+
+## Configuration
+
+All configuration is under **EV Charging → Configuration** and needs the
+**EV Charging / Administrator** group (admins have it by default).
+
+### 1. Work locations
+
+Chargers belong to an HR **work location** (*Employees → Configuration → Work Locations*, or
+*EV Charging → Configuration → Work Locations*). Employees automatically use the queue of the
+work location on their employee record.
+
+### 2. Chargers
+
+*EV Charging → Chargers → New*
+
+| Field | Example | Notes |
+|---|---|---|
+| Name | `Charger 3` | |
+| Work Location | `LLN` | Sets which queue the charger serves. |
+| Zone | `LLN2` | Optional. Shown in every message, used for sorting and grouping. |
+| Provider | `Manual` / `Smappee` | Manual: state changes through the buttons. Smappee: synced every minute. |
+| Smappee Serial Number | `6000012345` | Only for Smappee chargers. |
+
+### 3. Settings
+
+*EV Charging → Configuration → Settings* (needs the *Administration / Settings* right)
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Plug-in Timeout | 10 min | Time the called person has to plug in before the next one is called. |
+| Leaving Delay | 2 min | Time between *I'm leaving soon* and the automatic release. |
+| Car Full Reminder | 15 min | How long a car can stay full while people wait before its driver is reminded. |
+| Smappee API Credentials | | Client ID, secret, username, password. See [Smappee integration](#smappee-integration). |
+
+### 4. Charge cards (optional, for synced chargers)
+
+The card used to start a session tells Odoo who is charging. The module looks for the card in
+this order:
+
+1. on a **Fleet vehicle** (*Fleet → vehicle → Charge Card RFID*), which gives the vehicle's driver;
+2. on the **user** (*My Preferences → EV Charging*, or the user form for admins).
+
+Nobody has to type card numbers: the first time a driver confirms an unknown session with
+*I Plugged In*, the card is **learned** and saved on their only company car, or on their user.
+
+### 5. QR labels
+
+Select chargers in the list view, then *Print → Charger QR Labels*. Stick each label on its
+charger.
+
+## Daily use
+
+### Employees
+
+| I want to… | Where | What happens |
+|---|---|---|
+| Charge, and a charger is free | Charger card → **I Plugged In** (or plug in a synced charger) | The charger is yours. A charging session is recorded. |
+| Charge, but all chargers are taken | Banner or menu → **Join the Queue** (or **Join Queue** on a busy charger) | You get a place in your office's queue. The banner shows your position and estimated wait. |
+| Know when it's my turn | Discuss → **EV Charging - \<location\>** | *"@you you can go charge on LLN2 - Charger 3! You have 10 min to plug in."* |
+| Leave | Charger card → **I'm Leaving Soon** | The next person is told to get ready. The charger is released after the leaving delay. |
+| Free the charger now | Charger card → **I Unplugged** | The next person is called right away. |
+| Be pinged without queueing | Busy charger card → **Notify Me** | You get a ping as soon as a charger is free at your location. |
+| Give up my place | Banner → **Leave queue** | The next person moves up. |
+
+### Managers
+
+- **Reporting**: energy, duration and waiting time per employee, month and hour of day.
+- Managers can release any charger, start a session for the reserved person, sync chargers on
+  demand (*Sync Now* in the list view) and archive chargers. Archiving a charger never costs anyone
+  their place in the queue.
+
+### Notifications
+
+All notifications are posted in one Discuss channel per location, created automatically and open
+to internal users. Each person concerned is @mentioned, so they also get a notification.
+
+| Event | Message |
+|---|---|
+| Your turn | *@Mark you can go charge on LLN2 - Charger 3! You have 10 min to plug in.* |
+| Someone leaves | *Youness is leaving LLN1 - Charger 1 in 2 min, get ready @Mark!* |
+| Turn missed | *Mark didn't plug in on time, their turn goes to the next one.* |
+| Charger taken by someone else | *Charger 3 was taken by Amine, @Mark you keep your place at the top.* |
+| Car full | *@Youness your car on Charger 1 looks full (32.4 kWh).* |
+| Car full while people wait | *@Youness your car on Charger 1 has been full for 15 min, please move it.* |
+| Still plugged in after leaving | *@Youness your car is still plugged in on Charger 1, please unplug it.* |
+| Charger free (watchers) | *@Nini a charger is free at LLN!* |
+
+## How it works
+
+### Charger states
+
+```mermaid
+stateDiagram-v2
+    [*] --> free
+    free --> reserved: someone is waiting\n(next person called)
+    free --> charging: plugged in / "I Plugged In"
+    reserved --> charging: called person plugs in
+    reserved --> free: timeout, "Leave queue", archive
+    charging --> full: car stops drawing power (provider)
+    full --> charging: car draws power again
+    charging --> free: unplugged / "I Unplugged" / leaving delay
+    full --> free: unplugged / "I Unplugged" / leaving delay
+```
+
+### Queue entry states
+
+`waiting` → `called` → `charging` → `done`, or `expired` (missed turn) / `cancelled` (left).
+Entries are never deleted: finished entries make up the session history (`started_at`,
+`ended_at`, `energy_kwh`, `wait_minutes`, `duration_minutes`) used by the reporting.
+
+### The one-minute cron
+
+`EV Charging: sync chargers and dispatch queues` runs `ev.charger._cron_sync()` every minute:
+
+1. **Sync** each non-manual charger with its provider. Each charger runs in its own savepoint,
+   so one failing charger never blocks the others.
+2. **Expire** turns whose plug-in time is over.
+3. **Remind** drivers of full cars when someone is waiting.
+4. **Release** chargers whose leaving delay is over (manual chargers), or remind the driver to
+   unplug (synced chargers).
+5. **Dispatch**: call the next person for every free charger, or ping the watchers.
+
+Every user action also dispatches right away, so manual chargers don't have to wait for the
+cron.
+
+### Wait estimate
+
+For the *n*-th person at a location with *c* chargers, the estimate takes the remaining time of
+the charger that should free up for them (average session minus time already spent), plus one
+average session per full round of chargers. The average comes from the last 30 sessions at that
+location, or 90 minutes when there is no history yet. It is an estimate, not a promise.
+
+## Smappee integration
+
+The provider uses the **public Smappee API v3**, read only:
+
+| Call | Use |
+|---|---|
+| `POST /dev/v3/oauth2/token` (password grant) | Access token, cached until it expires. Renewed and retried once on a `401`. |
+| `GET /dev/v3/chargingstations/{serial}/sessions?range=…&active=true` | Active session of a charging station (7-day look-back). |
+
+Smappee status → module status:
+
+| Smappee | Module |
+|---|---|
+| `INITIAL`, `STARTED`, `CHARGING` | charging |
+| `SUSPENDED` | car full |
+| `STOPPING` | unchanged (no false "car full" ping) |
+| `STOPPED` / no session | free |
+
+**Getting credentials:** ask Smappee support (support@smappee.com) or your Smappee business
+contact (info@smappee.com) for a *client ID* and *client secret*, then use the login of the
+Smappee account that manages the chargers. Smappee doesn't offer a public sandbox. The module
+never controls the chargers, it only reads, so testing against the real installation is safe.
+
+## Fleet integration
+
+With `ev_charging_fleet` (installed automatically with Fleet):
+
+- *Fleet → Vehicle → Charge Card RFID* stores the card of each company car (unique per vehicle);
+- the driver is found through the vehicle's driver employee, or its driver contact;
+- the car (brand, model, plate) is shown on the charger card;
+- a card on a pool car (no driver) is never learned onto whoever claims the session.
+
+Employees don't need Fleet access: the lookup runs on the server, and only the car name is shown
+to them.
+
+## Security
+
+| Who | Can |
+|---|---|
+| **Employee** (`base.group_user`) | See the chargers and queues of their companies. Join or leave the queue, and use the buttons on their own charger. They cannot edit queue entries or chargers directly. |
+| **EV Charging / Administrator** | Create, edit and archive chargers. Act on any charger. Access reporting. |
+| **Settings administrator** | EV Charging settings and Smappee credentials. |
+
+Access rules use Odoo 20 `ir.access` records, including company isolation. Employees act only
+through checked methods (`action_*`). Every privileged write is done server-side after an explicit
+permission check. Charge cards are unique per user and per vehicle, and the RFID of a live
+session is visible to administrators only.
+
+## Adding another charger brand
+
+The core module knows nothing about hardware. A provider is a small module that adds a
+`provider` value and implements one method:
+
+```python
+class EvCharger(models.Model):
+    _inherit = "ev.charger"
+
+    provider = fields.Selection(selection_add=[("acme", "ACME")], ondelete={"acme": "set default"})
+    acme_station_id = fields.Char()
+
+    def _fetch_session(self):
+        if self.provider != "acme":
+            return super()._fetch_session()
+        raw = ...  # call the brand's API; raise UserError on failure
+        if not raw:
+            return None  # nothing plugged in
+        return {
+            "status": "charging",     # or "suspended" (car full), anything else keeps the state
+            "rfid": raw["card"],      # optional, identifies the driver
+            "start": start_datetime,  # optional, UTC naive datetime
+            "start_reading": 12.3,    # optional, kWh meter at start
+            "current_reading": 20.1,  # optional, kWh meter now
+        }
+```
+
+Everything else (queue, pings, reminders, reporting) works without further code. See
+`ev_charging_smappee` for a complete example, including token caching and error handling.
+
+## Testing
+
+```bash
+./odoo-bin -d <test_db> --addons-path=addons,../enterprise,../odoo_ev \
+    -i ev_charging,ev_charging_smappee,ev_charging_fleet \
+    --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet --stop-after-init
+```
+
+The suite has 35 tests:
+
+- **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history.
+- **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.
+- **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
+- **Fleet:** driver from vehicle, partner-only driver, card learning, pool cars.
+- **UI tour:** status banner, Join and Leave from the browser (needs headless Chrome).
+
+Code style: Odoo's `ruff` configuration.
+
+## Code structure
+
+```
+ev_charging/
+├── models/
+│   ├── ev_charger.py           # charger, state machine, dispatch, cron, provider hooks
+│   ├── ev_charge_queue.py      # queue entries, session history, status banner data
+│   ├── hr_work_location.py     # per-location channel and watchers
+│   ├── res_users.py            # charge card on the user
+│   └── res_config_settings.py  # delays
+├── wizard/                     # location picker for "Join the Queue"
+├── views/                      # kanban, list, form, search, pivot, graph, settings, menus
+├── report/                     # QR labels
+├── security/                   # groups and ir.access rules
+├── data/                       # cron
+├── static/src/                 # live-refresh views and the status banner (Owl)
+├── static/tests/tours/         # UI tour
+└── tests/
+ev_charging_smappee/
+├── models/ev_smappee_api.py    # Smappee API client
+├── models/ev_charger.py        # provider implementation
+└── views/, tests/
+ev_charging_fleet/
+├── models/                     # card on fleet.vehicle, driver lookup, card learning
+└── views/, tests/
+```
+
+## Known limitations
+
+- **Battery percentage:** AC wallboxes don't receive the car's state of charge (only DC fast
+  chargers and ISO 15118 do), so the module shows energy delivered (kWh) and duration, not a
+  battery %.
+- **Dual-connector stations:** Smappee sessions don't say which connector they are on. Declare one
+  charger per station until this is confirmed with Smappee.
+- **Energy while charging:** depends on whether Smappee updates `stopReading` during the session.
+- **Location channels:** they are visible to all internal users, including users of other
+  companies in a multi-company database.
+- **Free charger in the first minute:** a charger freed by the provider can be taken by anyone in
+  the minute before the next person is called.
+
+## Roadmap
+
+- Map view of each parking, with chargers placed on a floor plan (like the POS floor plan).
+- Import the charge cards already whitelisted in Smappee, and auto-discover the charging stations.
+- OCPP provider, to support any charger brand.
+- Estimated battery % from the car model's battery capacity and a "charge until" target.
+- French and Dutch translations.
+
+---
+
+**License:** LGPL-3 · **Author:** Youness

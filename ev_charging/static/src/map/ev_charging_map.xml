@@ -26,7 +26,7 @@
                             </div>
                         </div>
                         <div t-if="this.location.can_move" class="text-muted small mb-2">
-                            <i class="fa fa-arrows me-1"/>Drag the chargers to place them on the plan. Add a parking plan on the work location.
+                            <i class="oi me-1" data-icon="open_with"/>Drag the chargers to place them on the plan. Add a parking plan on the work location.
                         </div>
                         <div class="o_ev_charging_map_plan position-relative rounded border"
                              t-att-class="{ 'o_ev_charging_map_has_image': this.location.image_unique }"
@@ -42,11 +42,11 @@
                                  t-on-click="() => this.onChargerClick(charger)">
                                 <span t-if="charger.state === 'charging'" class="o_ev_charging_pulse position-absolute top-0 end-0 m-2"/>
                                 <span t-if="charger.zone" class="badge text-bg-light mb-1" t-out="charger.zone"/>
-                                <i class="fa fa-2x" t-att-class="this.getChargerIcon(charger)"/>
+                                <i class="oi oi-2x" t-att-data-icon="this.getChargerIcon(charger)"/>
                                 <span class="fw-bold text-truncate w-100" t-out="charger.name"/>
                                 <span class="small text-truncate w-100" t-out="charger.user || charger.reserved_user || this.stateLabels[charger.state]"/>
                                 <span t-if="charger.leaving_at" class="small">
-                                    <i class="fa fa-sign-out me-1"/><t t-out="this.formatTime(charger.leaving_at)"/>
+                                    <i class="oi me-1" data-icon="logout"/><t t-out="this.formatTime(charger.leaving_at)"/>
                                 </span>
                                 <span t-elif="charger.session_start" class="small o_ev_charging_timer" t-out="this.getElapsed(charger)"/>
                             </div>

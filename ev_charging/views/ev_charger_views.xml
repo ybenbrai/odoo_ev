@@ -34,7 +34,7 @@
                             <field name="session_start" widget="ev_charging_timer"/> · <field name="energy_kwh"/> kWh
                         </div>
                         <div invisible="not leaving_at" class="text-warning mt-1">
-                            <i class="fa fa-sign-out me-1" title="Leaving"/>Leaving at <field name="leaving_at" widget="datetime" options="{'show_date': False}"/>
+                            <i class="oi me-1" data-icon="logout" title="Leaving"/>Leaving at <field name="leaving_at" widget="datetime" options="{'show_date': False}"/>
                         </div>
                         <footer class="mt-2">
                             <button name="action_start_charging" type="object" string="I Plugged In" class="btn btn-primary btn-sm"

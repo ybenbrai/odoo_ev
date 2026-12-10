@@ -99,10 +99,10 @@ export class EvChargingMap extends Component {
 
     getChargerIcon(charger) {
         return {
-            free: "fa-plug",
-            reserved: "fa-clock-o",
-            charging: "fa-bolt",
-            full: "fa-battery-full",
+            free: "power",
+            reserved: "schedule",
+            charging: "flash_on",
+            full: "battery_full",
         }[charger.state];
     }
 

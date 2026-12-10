@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <div name="user" position="after">
                 <div invisible="not vehicle_name" class="text-muted">
-                    <i class="fa fa-car me-1" title="Car"/><field name="vehicle_name"/>
+                    <i class="oi me-1" data-icon="directions_car" title="Car"/><field name="vehicle_name"/>
                 </div>
             </div>
         </field>

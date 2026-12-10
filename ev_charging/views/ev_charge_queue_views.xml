@@ -17,7 +17,7 @@
                 <field name="energy_kwh" optional="hide" sum="Total"/>
                 <field name="duration_minutes" optional="hide"/>
                 <field name="wait_minutes" optional="hide"/>
-                <button name="action_leave" type="object" string="Leave Queue" icon="fa-sign-out"
+                <button name="action_leave" type="object" string="Leave Queue" icon="logout"
                         invisible="not is_mine or state not in ('waiting', 'called')"/>
             </list>
         </field>

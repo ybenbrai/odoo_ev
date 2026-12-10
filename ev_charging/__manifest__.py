@@ -6,7 +6,7 @@ Charging
 ===========
 Share the electric vehicle chargers of your offices fairly.
 
-* One queue per work location, with charging zones (e.g. LLN1, LLN2)
+* One queue per work location, with charging zones (e.g. P-1, P-2)
 * The next person is pinged in Discuss when a charger frees up
 * Missed turns pass to the next person; full cars and forgotten plugs are reminded
 * "I'm leaving soon" releases the charger automatically after a configurable delay

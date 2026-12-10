@@ -27,7 +27,7 @@ class EvCharger(models.Model):
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
     location_id = fields.Many2one("hr.work.location", required=True, index=True)
-    zone = fields.Char(help="Charging area within the work location, e.g. LLN1. Shown in every ping.")
+    zone = fields.Char(help="Charging area within the work location, e.g. P-1. Shown in every ping.")
     company_id = fields.Many2one(related="location_id.company_id", store=True, index=True)
     provider = fields.Selection(
         [("manual", "Manual")],

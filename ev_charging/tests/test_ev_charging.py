@@ -221,11 +221,11 @@ class TestEvCharging(EvChargingCommon):
         self.assertFalse(self.charger_a.leaving_at)
 
     def test_zone_in_pings(self):
-        self.charger_a.zone = "LLN2"
-        self.assertEqual(self.charger_a.display_name, "LLN2 - A1")
+        self.charger_a.zone = "P-2"
+        self.assertEqual(self.charger_a.display_name, "P-2 - A1")
         self.join(self.user_1)
-        self.assertIn("LLN2 - A1", str(self.location_a.ev_channel_id.message_ids[0].body))
-        self.assertEqual(self.Queue.with_user(self.user_1).get_my_status()["charger"], "LLN2 - A1")
+        self.assertIn("P-2 - A1", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertEqual(self.Queue.with_user(self.user_1).get_my_status()["charger"], "P-2 - A1")
 
     def test_own_location_policy(self):
         self.env.company.ev_location_policy = "own"

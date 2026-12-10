@@ -61,12 +61,12 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 
 | | |
 |---|---|
-| **One queue per office** | One queue per work location (GR1, LLN, Antwerp…), joined in one click. Each location can have charging **zones** (e.g. `LLN1`, `LLN2`), and every message says where to go: *"go charge on **LLN2 - Charger 3**"*. |
+| **One queue per office** | One queue per work location (Brussels, Antwerp, Ghent…), joined in one click. Each location can have charging **zones** (e.g. `P-1`, `P-2`), and every message says where to go: *"go charge on **P-2 - Charger 3**"*. |
 | **Automatic calling** | When a charger frees up, the first person in the queue is reserved for it and pinged in the location's Discuss channel. They have *N* minutes to plug in, otherwise the turn passes to the next person. |
 | **"I'm leaving soon"** | Tells the next person to get ready. The charger is released automatically after a configurable delay. If the car is still plugged in at that time, the driver is reminded to unplug. |
 | **Car full reminder** | When the car stops drawing power and people are waiting, the driver is asked to move it. |
 | **Notify me** | Get pinged when a charger frees up, without joining the queue. |
-| **Live status banner** | *"You're #2 at GR1 · about 35 min wait"*, *"Your turn! Plug in before 18:42"*, *"You're charging on LLN1 - Charger 1 · 1h20"*. All screens refresh live through the Odoo bus. |
+| **Live status banner** | *"You're #2 in Brussels · about 35 min wait"*, *"Your turn! Plug in before 18:42"*, *"You're charging on P-1 - Charger 1 · 1h20"*. All screens refresh live through the Odoo bus. |
 | **QR labels** | Print a label for each charger. Scanning it with a phone opens the charger with its buttons (*I plugged in*, *I'm leaving soon*, *I unplugged*, *Join queue*). |
 | **Hardware sync** | With a provider module, the state, the driver (charge card RFID) and the energy are read from the charger every minute. |
 | **Fleet aware** | Charge cards can be stored on the company car, so the driver is recognised from their vehicle. |
@@ -99,8 +99,8 @@ beyond Odoo's own (`requests` is already required by Odoo).
 ### Demo data
 
 On a database created with demo data (`--with-demo`), the module adds a ready-to-show setup:
-offices **GR1** (3 chargers, all busy, one car full) and **LLN** (zones LLN1 and LLN2, 3 chargers),
-5 employees, 2 people waiting at GR1 (including *Marc Demo*, so his banner shows *#2 in line*), and
+offices **Brussels** (3 chargers, all busy, one car full) and **Antwerp** (zones P-1 and P-2, 3 chargers),
+5 employees, 2 people waiting in Brussels (including *Marc Demo*, so his banner shows *#2 in line*), and
 about 90 finished sessions over the last 30 days, so the reporting already has data.
 
 ## Configuration
@@ -121,8 +121,8 @@ work location on their employee record.
 | Field | Example | Notes |
 |---|---|---|
 | Name | `Charger 3` | |
-| Work Location | `LLN` | Sets which queue the charger serves. |
-| Zone | `LLN2` | Optional. Shown in every message, used for sorting and grouping. |
+| Work Location | `Antwerp` | Sets which queue the charger serves. |
+| Zone | `P-2` | Optional. Shown in every message, used for sorting and grouping. |
 | Provider | `Manual` / `Smappee` | Manual: state changes through the buttons. Smappee: synced every minute. |
 | Smappee Serial Number | `6000012345` | Only for Smappee chargers. |
 
@@ -177,7 +177,7 @@ charger.
 |---|---|---|
 | Charge, and a charger is free | Charger card → **I Plugged In** (or plug in a synced charger) | The charger is yours. A charging session is recorded. |
 | Charge, but all chargers are taken | Banner or menu → **Join the Queue** (or **Join Queue** on a busy charger) | You get a place in your office's queue. The banner shows your position and estimated wait. |
-| Know when it's my turn | Discuss → **Charging - \<location\>** | *"@you you can go charge on LLN2 - Charger 3! You have 10 min to plug in."* |
+| Know when it's my turn | Discuss → **Charging - \<location\>** | *"@you you can go charge on P-2 - Charger 3! You have 10 min to plug in."* |
 | Leave | Charger card → **I'm Leaving Soon** | The next person is told to get ready. The charger is released after the leaving delay. |
 | Free the charger now | Charger card → **I Unplugged** | The next person is called right away. |
 | Be pinged without queueing | Busy charger card → **Notify Me** | You get a ping as soon as a charger is free at your location. |
@@ -197,14 +197,14 @@ to internal users. Each person concerned is @mentioned, so they also get a notif
 
 | Event | Message |
 |---|---|
-| Your turn | *@Lucas you can go charge on LLN2 - Charger 3! You have 10 min to plug in.* |
-| Someone leaves | *Sofia is leaving LLN1 - Charger 1 in 2 min, get ready @Lucas!* |
+| Your turn | *@Lucas you can go charge on P-2 - Charger 3! You have 10 min to plug in.* |
+| Someone leaves | *Sofia is leaving P-1 - Charger 1 in 2 min, get ready @Lucas!* |
 | Turn missed | *Lucas didn't plug in on time, their turn goes to the next one.* |
 | Charger taken by someone else | *Charger 3 was taken by Noah, @Lucas you keep your place at the top.* |
 | Car full | *@Sofia your car on Charger 1 looks full (32.4 kWh).* |
 | Car full while people wait | *@Sofia your car on Charger 1 has been full for 15 min, please move it.* |
 | Still plugged in after leaving | *@Sofia your car is still plugged in on Charger 1, please unplug it.* |
-| Charger free (watchers) | *@Léa a charger is free at LLN!* |
+| Charger free (watchers) | *@Léa a charger is free in Antwerp!* |
 
 ## How it works
 

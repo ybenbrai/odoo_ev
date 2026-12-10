@@ -1,46 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="ev_demo_location_gr1" model="hr.work.location">
-        <field name="name">GR1</field>
+    <record id="ev_demo_location_brussels" model="hr.work.location">
+        <field name="name">Brussels</field>
         <field name="location_type">office</field>
         <field name="address_id" ref="base.main_partner"/>
     </record>
-    <record id="ev_demo_location_lln" model="hr.work.location">
-        <field name="name">LLN</field>
+    <record id="ev_demo_location_antwerp" model="hr.work.location">
+        <field name="name">Antwerp</field>
         <field name="location_type">office</field>
         <field name="address_id" ref="base.main_partner"/>
     </record>
-    <record id="ev_demo_charger_gr1_1" model="ev.charger">
+    <record id="ev_demo_charger_brussels_1" model="ev.charger">
         <field name="name">Charger 1</field>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
         <field name="sequence">1</field>
     </record>
-    <record id="ev_demo_charger_gr1_2" model="ev.charger">
+    <record id="ev_demo_charger_brussels_2" model="ev.charger">
         <field name="name">Charger 2</field>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
         <field name="sequence">2</field>
     </record>
-    <record id="ev_demo_charger_gr1_3" model="ev.charger">
+    <record id="ev_demo_charger_brussels_3" model="ev.charger">
         <field name="name">Charger 3</field>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
         <field name="sequence">3</field>
     </record>
-    <record id="ev_demo_charger_lln1_1" model="ev.charger">
+    <record id="ev_demo_charger_antwerp_p1_1" model="ev.charger">
         <field name="name">Charger 1</field>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="zone">LLN1</field>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="zone">P-1</field>
         <field name="sequence">1</field>
     </record>
-    <record id="ev_demo_charger_lln1_2" model="ev.charger">
+    <record id="ev_demo_charger_antwerp_p1_2" model="ev.charger">
         <field name="name">Charger 2</field>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="zone">LLN1</field>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="zone">P-1</field>
         <field name="sequence">2</field>
     </record>
-    <record id="ev_demo_charger_lln2_1" model="ev.charger">
+    <record id="ev_demo_charger_antwerp_p2_1" model="ev.charger">
         <field name="name">Charger 1</field>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="zone">LLN2</field>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="zone">P-2</field>
         <field name="sequence">1</field>
     </record>
     <record id="ev_demo_user_sofia" model="res.users">
@@ -51,7 +51,7 @@
     <record id="ev_demo_employee_sofia" model="hr.employee">
         <field name="name">Sofia Martin</field>
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="work_location_id" ref="ev_demo_location_gr1"/>
+        <field name="work_location_id" ref="ev_demo_location_brussels"/>
     </record>
     <record id="ev_demo_user_lucas" model="res.users">
         <field name="name">Lucas Peeters</field>
@@ -61,7 +61,7 @@
     <record id="ev_demo_employee_lucas" model="hr.employee">
         <field name="name">Lucas Peeters</field>
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="work_location_id" ref="ev_demo_location_gr1"/>
+        <field name="work_location_id" ref="ev_demo_location_brussels"/>
     </record>
     <record id="ev_demo_user_emma" model="res.users">
         <field name="name">Emma Janssens</field>
@@ -71,7 +71,7 @@
     <record id="ev_demo_employee_emma" model="hr.employee">
         <field name="name">Emma Janssens</field>
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="work_location_id" ref="ev_demo_location_gr1"/>
+        <field name="work_location_id" ref="ev_demo_location_brussels"/>
     </record>
     <record id="ev_demo_user_noah" model="res.users">
         <field name="name">Noah Dubois</field>
@@ -81,7 +81,7 @@
     <record id="ev_demo_employee_noah" model="hr.employee">
         <field name="name">Noah Dubois</field>
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="work_location_id" ref="ev_demo_location_lln"/>
+        <field name="work_location_id" ref="ev_demo_location_antwerp"/>
     </record>
     <record id="ev_demo_user_lea" model="res.users">
         <field name="name">Léa Maes</field>
@@ -91,16 +91,16 @@
     <record id="ev_demo_employee_lea" model="hr.employee">
         <field name="name">Léa Maes</field>
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="work_location_id" ref="ev_demo_location_gr1"/>
+        <field name="work_location_id" ref="ev_demo_location_brussels"/>
     </record>
     <record id="hr.employee_qdp" model="hr.employee">
-        <field name="work_location_id" ref="ev_demo_location_gr1"/>
+        <field name="work_location_id" ref="ev_demo_location_brussels"/>
     </record>
     <!-- Session history of the last 30 days -->
     <record id="ev_demo_session_1" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=9, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -109,8 +109,8 @@
     </record>
     <record id="ev_demo_session_2" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=6, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=6, minute=45).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -119,8 +119,8 @@
     </record>
     <record id="ev_demo_session_3" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=7, minute=55).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -129,8 +129,8 @@
     </record>
     <record id="ev_demo_session_4" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln2_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p2_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=8, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=1)).replace(hour=8, minute=55).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -139,8 +139,8 @@
     </record>
     <record id="ev_demo_session_5" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -149,8 +149,8 @@
     </record>
     <record id="ev_demo_session_6" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_2"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=7, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -159,8 +159,8 @@
     </record>
     <record id="ev_demo_session_7" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -169,8 +169,8 @@
     </record>
     <record id="ev_demo_session_8" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=2)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -179,8 +179,8 @@
     </record>
     <record id="ev_demo_session_9" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=8, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=8, minute=55).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -189,8 +189,8 @@
     </record>
     <record id="ev_demo_session_10" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -199,8 +199,8 @@
     </record>
     <record id="ev_demo_session_11" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -209,8 +209,8 @@
     </record>
     <record id="ev_demo_session_12" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=7, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=3)).replace(hour=7, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -219,8 +219,8 @@
     </record>
     <record id="ev_demo_session_13" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -229,8 +229,8 @@
     </record>
     <record id="ev_demo_session_14" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=8, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -239,8 +239,8 @@
     </record>
     <record id="ev_demo_session_15" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_2"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=9, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -249,8 +249,8 @@
     </record>
     <record id="ev_demo_session_16" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=4)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -259,8 +259,8 @@
     </record>
     <record id="ev_demo_session_17" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -269,8 +269,8 @@
     </record>
     <record id="ev_demo_session_18" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=6, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=6, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -279,8 +279,8 @@
     </record>
     <record id="ev_demo_session_19" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=7, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -289,8 +289,8 @@
     </record>
     <record id="ev_demo_session_20" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=6, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=5)).replace(hour=6, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -299,8 +299,8 @@
     </record>
     <record id="ev_demo_session_21" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=7, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -309,8 +309,8 @@
     </record>
     <record id="ev_demo_session_22" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=6, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=6, minute=45).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -319,8 +319,8 @@
     </record>
     <record id="ev_demo_session_23" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=7, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=8, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -329,8 +329,8 @@
     </record>
     <record id="ev_demo_session_24" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=6, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=8)).replace(hour=6, minute=45).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -339,8 +339,8 @@
     </record>
     <record id="ev_demo_session_25" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=7, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -349,8 +349,8 @@
     </record>
     <record id="ev_demo_session_26" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=6, minute=25).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -359,8 +359,8 @@
     </record>
     <record id="ev_demo_session_27" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=8, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=9, minute=15).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -369,8 +369,8 @@
     </record>
     <record id="ev_demo_session_28" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=9)).replace(hour=9, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -379,8 +379,8 @@
     </record>
     <record id="ev_demo_session_29" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -389,8 +389,8 @@
     </record>
     <record id="ev_demo_session_30" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=9, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -399,8 +399,8 @@
     </record>
     <record id="ev_demo_session_31" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=6, minute=55).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -409,8 +409,8 @@
     </record>
     <record id="ev_demo_session_32" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=7, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=10)).replace(hour=7, minute=25).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -419,8 +419,8 @@
     </record>
     <record id="ev_demo_session_33" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -429,8 +429,8 @@
     </record>
     <record id="ev_demo_session_34" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln2_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p2_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -439,8 +439,8 @@
     </record>
     <record id="ev_demo_session_35" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=6, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=7, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -449,8 +449,8 @@
     </record>
     <record id="ev_demo_session_36" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=11)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -459,8 +459,8 @@
     </record>
     <record id="ev_demo_session_37" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln2_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p2_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=9, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -469,8 +469,8 @@
     </record>
     <record id="ev_demo_session_38" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=8, minute=45).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -479,8 +479,8 @@
     </record>
     <record id="ev_demo_session_39" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -489,8 +489,8 @@
     </record>
     <record id="ev_demo_session_40" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=12)).replace(hour=7, minute=15).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -499,8 +499,8 @@
     </record>
     <record id="ev_demo_session_41" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -509,8 +509,8 @@
     </record>
     <record id="ev_demo_session_42" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=7, minute=5).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -519,8 +519,8 @@
     </record>
     <record id="ev_demo_session_43" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=6, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=6, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -529,8 +529,8 @@
     </record>
     <record id="ev_demo_session_44" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=15)).replace(hour=9, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -539,8 +539,8 @@
     </record>
     <record id="ev_demo_session_45" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=7, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=7, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -549,8 +549,8 @@
     </record>
     <record id="ev_demo_session_46" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=7, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=7, minute=25).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -559,8 +559,8 @@
     </record>
     <record id="ev_demo_session_47" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=9, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -569,8 +569,8 @@
     </record>
     <record id="ev_demo_session_48" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=16)).replace(hour=8, minute=45).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -579,8 +579,8 @@
     </record>
     <record id="ev_demo_session_49" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_2"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=6, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=6, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -589,8 +589,8 @@
     </record>
     <record id="ev_demo_session_50" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=7, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=7, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -599,8 +599,8 @@
     </record>
     <record id="ev_demo_session_51" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -609,8 +609,8 @@
     </record>
     <record id="ev_demo_session_52" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=17)).replace(hour=8, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -619,8 +619,8 @@
     </record>
     <record id="ev_demo_session_53" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=6, minute=5).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -629,8 +629,8 @@
     </record>
     <record id="ev_demo_session_54" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=8, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=8, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -639,8 +639,8 @@
     </record>
     <record id="ev_demo_session_55" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -649,8 +649,8 @@
     </record>
     <record id="ev_demo_session_56" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=18)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -659,8 +659,8 @@
     </record>
     <record id="ev_demo_session_57" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=8, minute=15).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -669,8 +669,8 @@
     </record>
     <record id="ev_demo_session_58" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -679,8 +679,8 @@
     </record>
     <record id="ev_demo_session_59" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=7, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=7, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -689,8 +689,8 @@
     </record>
     <record id="ev_demo_session_60" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=19)).replace(hour=8, minute=15).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -699,8 +699,8 @@
     </record>
     <record id="ev_demo_session_61" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=7, minute=55).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -709,8 +709,8 @@
     </record>
     <record id="ev_demo_session_62" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=6, minute=25).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -719,8 +719,8 @@
     </record>
     <record id="ev_demo_session_63" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=7, minute=5).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -729,8 +729,8 @@
     </record>
     <record id="ev_demo_session_64" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=8, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=22)).replace(hour=8, minute=25).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -739,8 +739,8 @@
     </record>
     <record id="ev_demo_session_65" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=8, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=9, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -749,8 +749,8 @@
     </record>
     <record id="ev_demo_session_66" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -759,8 +759,8 @@
     </record>
     <record id="ev_demo_session_67" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -769,8 +769,8 @@
     </record>
     <record id="ev_demo_session_68" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=23)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -779,8 +779,8 @@
     </record>
     <record id="ev_demo_session_69" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=8, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -789,8 +789,8 @@
     </record>
     <record id="ev_demo_session_70" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln2_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p2_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=7, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -799,8 +799,8 @@
     </record>
     <record id="ev_demo_session_71" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=8, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -809,8 +809,8 @@
     </record>
     <record id="ev_demo_session_72" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=6, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=24)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -819,8 +819,8 @@
     </record>
     <record id="ev_demo_session_73" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -829,8 +829,8 @@
     </record>
     <record id="ev_demo_session_74" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=8, minute=25).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -839,8 +839,8 @@
     </record>
     <record id="ev_demo_session_75" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_2"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=7, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -849,8 +849,8 @@
     </record>
     <record id="ev_demo_session_76" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=8, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=25)).replace(hour=9, minute=30).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -859,8 +859,8 @@
     </record>
     <record id="ev_demo_session_77" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=8, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=8, minute=35).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -869,8 +869,8 @@
     </record>
     <record id="ev_demo_session_78" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=6, minute=50).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=7, minute=5).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -879,8 +879,8 @@
     </record>
     <record id="ev_demo_session_79" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=6, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=7, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -889,8 +889,8 @@
     </record>
     <record id="ev_demo_session_80" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=26)).replace(hour=9, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -899,8 +899,8 @@
     </record>
     <record id="ev_demo_session_81" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=6, minute=20).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=6, minute=45).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -909,8 +909,8 @@
     </record>
     <record id="ev_demo_session_82" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=6, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -919,8 +919,8 @@
     </record>
     <record id="ev_demo_session_83" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln2_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p2_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=7, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=7, minute=15).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -929,8 +929,8 @@
     </record>
     <record id="ev_demo_session_84" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=8, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=29)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -939,8 +939,8 @@
     </record>
     <record id="ev_demo_session_85" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=6, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=7, minute=0).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -949,8 +949,8 @@
     </record>
     <record id="ev_demo_session_86" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln2_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p2_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=9, minute=5).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -959,8 +959,8 @@
     </record>
     <record id="ev_demo_session_87" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=8, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=8, minute=10).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -969,24 +969,24 @@
     </record>
     <record id="ev_demo_session_88" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">done</field>
         <field name="queued_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=7, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=8, minute=40).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="ended_at" eval="(DateTime.today() - timedelta(days=30)).replace(hour=11, minute=36).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="energy_kwh">31.2</field>
     </record>
-    <!-- Today: three cars at GR1 (one full), one at LLN, two people waiting at GR1 -->
+    <!-- Today: three cars in Brussels (one full), one in Antwerp, two people waiting in Brussels -->
     <record id="ev_demo_live_sofia" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_sofia"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_1"/>
         <field name="state">charging</field>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=105)).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.now() - timedelta(minutes=95)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
-    <record id="ev_demo_charger_gr1_1" model="ev.charger">
+    <record id="ev_demo_charger_brussels_1" model="ev.charger">
         <field name="state">charging</field>
         <field name="user_id" ref="ev_demo_user_sofia"/>
         <field name="session_start" eval="(DateTime.now() - timedelta(minutes=95)).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -994,13 +994,13 @@
     </record>
     <record id="ev_demo_live_lucas" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lucas"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_2"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_2"/>
         <field name="state">charging</field>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=60)).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.now() - timedelta(minutes=50)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
-    <record id="ev_demo_charger_gr1_2" model="ev.charger">
+    <record id="ev_demo_charger_brussels_2" model="ev.charger">
         <field name="state">charging</field>
         <field name="user_id" ref="ev_demo_user_lucas"/>
         <field name="session_start" eval="(DateTime.now() - timedelta(minutes=50)).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -1008,13 +1008,13 @@
     </record>
     <record id="ev_demo_live_emma" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_emma"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
-        <field name="charger_id" ref="ev_demo_charger_gr1_3"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="charger_id" ref="ev_demo_charger_brussels_3"/>
         <field name="state">charging</field>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=180)).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.now() - timedelta(minutes=170)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
-    <record id="ev_demo_charger_gr1_3" model="ev.charger">
+    <record id="ev_demo_charger_brussels_3" model="ev.charger">
         <field name="state">full</field>
         <field name="user_id" ref="ev_demo_user_emma"/>
         <field name="session_start" eval="(DateTime.now() - timedelta(minutes=170)).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -1023,13 +1023,13 @@
     </record>
     <record id="ev_demo_live_noah" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_noah"/>
-        <field name="location_id" ref="ev_demo_location_lln"/>
-        <field name="charger_id" ref="ev_demo_charger_lln1_1"/>
+        <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="charger_id" ref="ev_demo_charger_antwerp_p1_1"/>
         <field name="state">charging</field>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=45)).strftime('%Y-%m-%d %H:%M:%S')"/>
         <field name="started_at" eval="(DateTime.now() - timedelta(minutes=35)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
-    <record id="ev_demo_charger_lln1_1" model="ev.charger">
+    <record id="ev_demo_charger_antwerp_p1_1" model="ev.charger">
         <field name="state">charging</field>
         <field name="user_id" ref="ev_demo_user_noah"/>
         <field name="session_start" eval="(DateTime.now() - timedelta(minutes=35)).strftime('%Y-%m-%d %H:%M:%S')"/>
@@ -1037,12 +1037,12 @@
     </record>
     <record id="ev_demo_waiting_lea" model="ev.charge.queue">
         <field name="user_id" ref="ev_demo_user_lea"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=25)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
     <record id="ev_demo_waiting_demo" model="ev.charge.queue">
         <field name="user_id" ref="base.user_demo"/>
-        <field name="location_id" ref="ev_demo_location_gr1"/>
+        <field name="location_id" ref="ev_demo_location_brussels"/>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=10)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
 </odoo>

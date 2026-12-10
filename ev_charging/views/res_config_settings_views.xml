@@ -7,6 +7,16 @@
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
                 <app data-string="Charging" string="Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
+                    <block title="Access" name="ev_charging_access">
+                        <setting string="Where Employees Can Charge" company_dependent="1"
+                                 help="Restricted: own work location, locations open to everyone and the extra locations set on each user">
+                            <field name="ev_location_policy" widget="radio"/>
+                        </setting>
+                        <setting string="Max Queues per Person" company_dependent="1"
+                                 help="Wait in several location queues at once; the other places are released at plug-in">
+                            <field name="ev_max_queues"/>
+                        </setting>
+                    </block>
                     <block title="Queue" name="ev_charging_queue">
                         <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">
                             <field name="ev_claim_timeout"/>

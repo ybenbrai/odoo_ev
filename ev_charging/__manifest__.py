@@ -29,6 +29,7 @@ Install a provider module (e.g. Charging - Smappee) to sync chargers automatical
         "views/ev_charge_queue_views.xml",
         "views/res_config_settings_views.xml",
         "views/res_users_views.xml",
+        "views/hr_work_location_views.xml",
         "wizard/ev_charge_queue_join_views.xml",
         "views/ev_charging_menus.xml",
         "report/ev_charger_reports.xml",

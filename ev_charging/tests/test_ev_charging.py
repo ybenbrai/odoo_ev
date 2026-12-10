@@ -118,7 +118,7 @@ class TestEvCharging(EvChargingCommon):
     def test_already_charging_message_comes_first(self):
         self.charger_a.with_user(self.user_1).action_start_charging()
         self.env["hr.employee"].search([("user_id", "=", self.user_1.id)]).work_location_id = False
-        with self.assertRaisesRegex(UserError, "already in a queue or charging"):
+        with self.assertRaisesRegex(UserError, "already charging"):
             self.Queue.with_user(self.user_1).action_join()
 
     def test_cannot_join_location_without_chargers(self):
@@ -226,3 +226,40 @@ class TestEvCharging(EvChargingCommon):
         self.join(self.user_1)
         self.assertIn("LLN2 - A1", str(self.location_a.ev_channel_id.message_ids[0].body))
         self.assertEqual(self.Queue.with_user(self.user_1).get_my_status()["charger"], "LLN2 - A1")
+
+    def test_own_location_policy(self):
+        self.env.company.ev_location_policy = "own"
+        with self.assertRaises(UserError):
+            self.join(self.user_1, self.location_b)
+        with self.assertRaises(UserError):
+            self.charger_b.with_user(self.user_1).action_start_charging()
+        self.location_b.ev_open_to_all = True
+        self.join(self.user_1, self.location_b)
+        self.location_b.ev_open_to_all = False
+        self.user_2.ev_allowed_location_ids = self.location_b
+        self.assertTrue(self.user_2._ev_can_charge_at(self.location_b))
+        self.assertFalse(self.user_3._ev_can_charge_at(self.location_b))
+
+    def test_several_queues_released_at_plug_in(self):
+        self.env.company.ev_max_queues = 2
+        self.charger_a.with_user(self.user_3).action_start_charging()
+        charger_b2 = self.env["ev.charger"].create({"name": "B2", "location_id": self.location_b.id})
+        self.charger_b.with_user(self.user_2).action_start_charging()
+        entry_a = self.join(self.user_1, self.location_a)
+        entry_b = self.join(self.user_1, self.location_b)
+        self.assertEqual(entry_b.state, "called", "B2 is free")
+        with self.assertRaises(UserError):
+            self.join(self.user_1, self.location_a)
+        self.charger_a.with_user(self.user_3).action_release()
+        self.assertEqual(entry_a.state, "called")
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.assertEqual(entry_a.state, "charging")
+        self.assertEqual(entry_b.state, "cancelled")
+        self.assertEqual(charger_b2.state, "free")
+
+    def test_max_one_queue_by_default(self):
+        self.charger_a.with_user(self.user_3).action_start_charging()
+        self.charger_b.with_user(self.user_2).action_start_charging()
+        self.join(self.user_1, self.location_a)
+        with self.assertRaises(UserError):
+            self.join(self.user_1, self.location_b)

@@ -21,7 +21,7 @@
             </t>
             <t t-elif="status.type === 'waiting'">
                 <i class="fa fa-hourglass-half fa-lg"/>
-                <span>You're <b>#<t t-out="status.position"/></b> at <t t-out="status.location"/> · about <b><t t-out="status.wait_minutes"/> min</b> wait</span>
+                <span>You're <b>#<t t-out="status.position"/></b> at <t t-out="status.location"/> · about <b><t t-out="status.wait_minutes"/> min</b> wait<t t-if="status.other_queues"> (+<t t-out="status.other_queues"/> other queue)</t></span>
                 <button class="btn btn-link btn-sm ms-auto" t-on-click="() => this.leaveQueue()">Leave queue</button>
             </t>
             <t t-elif="status.type === 'watching'">

@@ -136,6 +136,8 @@ class EvCharger(models.Model):
         self.ensure_one()
         user = self.env.user
         is_manager = user.has_group(MANAGER_GROUP)
+        if not is_manager and not user._ev_can_charge_at(self.location_id):
+            raise UserError(self.env._("You are not allowed to charge at %s.", self.location_id.name))
         if self.state in ("charging", "full"):
             if self.user_id and not self.is_mine:
                 raise UserError(self.env._(
@@ -183,6 +185,8 @@ class EvCharger(models.Model):
     def action_notify_when_free(self):
         """Ask to be pinged when a charger of this location frees up, without queueing."""
         self.ensure_one()
+        if not self.env.user._ev_can_charge_at(self.location_id):
+            raise UserError(self.env._("You are not allowed to charge at %s.", self.location_id.name))
         free = self.search([("location_id", "=", self.location_id.id), ("state", "=", "free")], limit=1)
         if free:
             raise UserError(self.env._("%s is free right now, go for it!", free.display_name))
@@ -267,6 +271,22 @@ class EvCharger(models.Model):
         entries.write({"state": "charging", "charger_id": self.id})
         return entries
 
+    def _release_other_entries(self, user):
+        """Once ``user`` charges here, give up their places in the queues of other locations."""
+        self.ensure_one()
+        others = self.env["ev.charge.queue"].search([
+            ("user_id", "=", user.id),
+            ("location_id", "!=", self.location_id.id),
+            ("state", "in", ("waiting", "called")),
+        ])
+        if not others:
+            return
+        reserved = self.search([("reserved_entry_id", "in", others.ids)])
+        others.write({"state": "cancelled"})
+        reserved.write({"state": "free", "reserved_entry_id": False})
+        if reserved:
+            self._dispatch()
+
     def _start_session(self, user, session, extra_vals=None):
         """Put the charger in ``charging`` for ``user`` and close the matching queue entry.
 
@@ -309,6 +329,8 @@ class EvCharger(models.Model):
             **self._session_vals(session),
             **(extra_vals or {}),
         })
+        if user:
+            self._release_other_entries(user)
 
     def _claim(self, user):
         """Attach a session without known driver to ``user`` and learn the card used."""
@@ -321,6 +343,7 @@ class EvCharger(models.Model):
                 "state": "charging",
             })
         self.user_id = user
+        self._release_other_entries(user)
         self._learn_card(user)
 
     def _end_session_vals(self):

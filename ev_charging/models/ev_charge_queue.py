@@ -98,7 +98,7 @@ class EvChargeQueue(models.Model):
     @api.model
     def _get_default_location(self):
         """Return the user's work location if it has chargers, or the only location that has some."""
-        locations = self.env["ev.charger"].search([]).location_id
+        locations = self.env.user._ev_get_allowed_locations()
         if self.env.user.work_location_id in locations:
             return self.env.user.work_location_id
         return locations if len(locations) == 1 else self.env["hr.work.location"]
@@ -109,10 +109,14 @@ class EvChargeQueue(models.Model):
 
         Returns the location picker when the location cannot be guessed.
         """
-        if self.search_count([("user_id", "=", self.env.uid), ("state", "in", ACTIVE_STATES)]) or self.env[
-            "ev.charger"
-        ].sudo().search_count([("user_id", "=", self.env.uid)]):
-            raise UserError(self.env._("You are already in a queue or charging."))
+        user = self.env.user
+        open_entries = self.search([("user_id", "=", user.id), ("state", "in", ACTIVE_STATES)])
+        if "charging" in open_entries.mapped("state") or self.env["ev.charger"].sudo().search_count(
+            [("user_id", "=", user.id)],
+        ):
+            raise UserError(self.env._("You are already charging."))
+        if len(open_entries) >= max(self.env.company.ev_max_queues, 1):
+            raise UserError(self.env._("You are already in a queue."))
         if location_id:
             location = self.env["hr.work.location"].browse(location_id).exists()
         else:
@@ -131,6 +135,10 @@ class EvChargeQueue(models.Model):
             or not self.env["ev.charger"].search_count([("location_id", "=", location.id)])
         ):
             raise UserError(self.env._("There is no EV charger queue at this location."))
+        if location in open_entries.location_id:
+            raise UserError(self.env._("You are already in the queue of %s.", location.name))
+        if not user._ev_can_charge_at(location):
+            raise UserError(self.env._("You are not allowed to charge at %s.", location.name))
         entry = self.sudo().create({"user_id": self.env.uid, "location_id": location.id}).sudo(False)
         self.env["ev.charger"].sudo()._dispatch()
         if entry.state == "waiting":
@@ -198,7 +206,8 @@ class EvChargeQueue(models.Model):
                 "duration": charger.duration_display or "",
                 "full": charger.state == "full",
             }
-        entry = self.search([("user_id", "=", user.id), ("state", "in", ("waiting", "called"))], limit=1)
+        entries = self.search([("user_id", "=", user.id), ("state", "in", ("waiting", "called"))])
+        entry = entries.filtered(lambda e: e.state == "called")[:1] or entries.sorted("position")[:1]
         if entry.state == "called":
             return {
                 "type": "called",
@@ -214,6 +223,7 @@ class EvChargeQueue(models.Model):
                 "location": entry.location_id.name,
                 "wait_minutes": self._estimate_wait_minutes(entry),
                 "entry_id": entry.id,
+                "other_queues": len(entries) - 1,
             }
         watched = self.env["hr.work.location"].sudo().search([("ev_watcher_ids", "in", user.id)], limit=1)
         if watched:

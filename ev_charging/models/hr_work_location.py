@@ -7,6 +7,11 @@ class HrWorkLocation(models.Model):
 
     ev_charger_ids = fields.One2many("ev.charger", "location_id", string="EV Chargers")
     ev_channel_id = fields.Many2one("discuss.channel", string="Charging Channel", copy=False)
+    ev_open_to_all = fields.Boolean(
+        "Open to Other Employees",
+        help="When charging is restricted to the employee's own work location, "
+        "employees of other locations can still charge here.",
+    )
     ev_watcher_ids = fields.Many2many(
         "res.users",
         "ev_charging_location_watcher_rel",

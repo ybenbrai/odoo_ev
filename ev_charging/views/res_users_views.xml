@@ -9,6 +9,7 @@
                 <page string="Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
                     <group>
                         <field name="ev_card_rfid"/>
+                        <field name="ev_allowed_location_ids" widget="many2many_tags" options="{'no_create': True}"/>
                     </group>
                 </page>
             </xpath>

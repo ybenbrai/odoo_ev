@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form_ev" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.ev.charging</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <field name="vin_sn" position="after">
+                <field name="ev_charge_card_rfid"/>
+            </field>
+        </field>
+    </record>
+</odoo>

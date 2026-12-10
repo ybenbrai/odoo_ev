@@ -1,27 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="ev_charger_view_kanban" model="ir.ui.view">
-        <field name="name">ev.charger.kanban</field>
+        <field name="name">ev.charger.view.kanban</field>
         <field name="model">ev.charger</field>
         <field name="arch" type="xml">
-            <kanban create="false">
+            <kanban default_group_by="location_id" records_draggable="false" group_create="false" quick_create="false">
                 <field name="is_mine"/>
                 <field name="is_reserved_for_me"/>
                 <templates>
                     <t t-name="card">
                         <div class="d-flex justify-content-between">
-                            <field name="name" class="fw-bold fs-4"/>
+                            <field name="name" class="fw-bold fs-5"/>
                             <field name="state" widget="badge"
                                    decoration-success="state == 'free'"
                                    decoration-warning="state == 'reserved'"
                                    decoration-info="state == 'charging'"
-                                   decoration-danger="state in ('full', 'offline')"/>
+                                   decoration-danger="state == 'full'"/>
                         </div>
-                        <div invisible="not user_id" class="mt-2">
+                        <div name="user" invisible="not user_id" class="mt-2">
                             <field name="user_id" widget="many2one_avatar_user"/>
-                        </div>
-                        <div invisible="not vehicle_name" class="text-muted">
-                            <i class="fa fa-car me-1"/><field name="vehicle_name"/>
                         </div>
                         <div invisible="state not in ('charging', 'full') or user_id" class="text-warning mt-2">
                             Unknown driver, is it you?
@@ -34,12 +31,14 @@
                             <field name="duration_display"/> · <field name="energy_kwh"/> kWh
                         </div>
                         <footer class="mt-2">
-                            <button name="action_start_charging" type="object" string="I plugged in" class="btn btn-primary btn-sm"
+                            <button name="action_start_charging" type="object" string="I Plugged In" class="btn btn-primary btn-sm"
                                     invisible="not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id)"/>
                             <button name="action_leaving_soon" type="object" string="Leaving in 2 min" class="btn btn-secondary btn-sm"
                                     invisible="not is_mine"/>
-                            <button name="action_release" type="object" string="I unplugged" class="btn btn-secondary btn-sm"
+                            <button name="action_release" type="object" string="I Unplugged" class="btn btn-secondary btn-sm"
                                     invisible="not is_mine"/>
+                            <button name="action_join_queue" type="object" string="Join Queue" class="btn btn-link btn-sm"
+                                    invisible="state == 'free' or is_mine or is_reserved_for_me"/>
                         </footer>
                     </t>
                 </templates>
@@ -48,19 +47,20 @@
     </record>
 
     <record id="ev_charger_view_list" model="ir.ui.view">
-        <field name="name">ev.charger.list</field>
+        <field name="name">ev.charger.view.list</field>
         <field name="model">ev.charger</field>
         <field name="arch" type="xml">
             <list>
                 <header>
-                    <button name="action_sync_now" type="object" string="Sync now" groups="base.group_system"/>
+                    <button name="action_sync_now" type="object" string="Sync Now" groups="ev_charging.ev_charging_group_manager"/>
                 </header>
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
-                <field name="serial_number"/>
-                <field name="state"/>
-                <field name="user_id"/>
-                <field name="session_status" optional="show"/>
+                <field name="location_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="provider"/>
+                <field name="state" widget="badge"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
                 <field name="energy_kwh" optional="show"/>
                 <field name="last_sync" optional="hide"/>
             </list>
@@ -68,28 +68,29 @@
     </record>
 
     <record id="ev_charger_view_form" model="ir.ui.view">
-        <field name="name">ev.charger.form</field>
+        <field name="name">ev.charger.view.form</field>
         <field name="model">ev.charger</field>
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <field name="state" widget="statusbar" statusbar_visible="free,reserved,charging,full"/>
+                    <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
-                    <div class="oe_title"><h1><field name="name" placeholder="Charger 1"/></h1></div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Charger 1"/></h1>
+                    </div>
                     <group>
-                        <group>
-                            <field name="serial_number"/>
-                            <field name="user_id"/>
-                            <field name="vehicle_id"/>
-                            <field name="vehicle_name"/>
-                            <field name="reserved_entry_id"/>
-                            <field name="active" invisible="1"/>
+                        <group name="config">
+                            <field name="location_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="provider"/>
                         </group>
-                        <group>
-                            <field name="session_status"/>
-                            <field name="session_rfid"/>
+                        <group name="session">
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="reserved_entry_id"/>
                             <field name="session_start"/>
+                            <field name="session_rfid" groups="ev_charging.ev_charging_group_manager"/>
                             <field name="energy_kwh"/>
                             <field name="last_sync"/>
                         </group>
@@ -99,9 +100,29 @@
         </field>
     </record>
 
-    <record id="action_ev_charger" model="ir.actions.act_window">
+    <record id="ev_charger_view_search" model="ir.ui.view">
+        <field name="name">ev.charger.view.search</field>
+        <field name="model">ev.charger</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="location_id"/>
+                <field name="user_id"/>
+                <filter name="free" string="Free" domain="[('state', '=', 'free')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="groupby_location" string="Location" context="{'group_by': 'location_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ev_charger_action" model="ir.actions.act_window">
         <field name="name">Chargers</field>
         <field name="res_model">ev.charger</field>
         <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first EV charger</p>
+            <p>Link each charger to a work location so every office gets its own queue.</p>
+        </field>
     </record>
 </odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ev.charging</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="EV Charging" string="EV Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
+                    <block title="Queue" name="ev_charging_queue">
+                        <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">
+                            <field name="ev_claim_timeout"/>
+                        </setting>
+                        <setting string="Car Full Reminder" help="Ping the driver when the car has been full this long and people are waiting">
+                            <field name="ev_full_reminder"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ev_charging_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ev_charging'}</field>
+    </record>
+</odoo>

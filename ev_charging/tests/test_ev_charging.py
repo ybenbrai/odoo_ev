@@ -1,0 +1,151 @@
+from datetime import timedelta
+
+from odoo import fields
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import tagged
+
+from .common import EvChargingCommon
+
+
+@tagged("post_install", "-at_install")
+class TestEvCharging(EvChargingCommon):
+
+    def test_join_free_charger_reserves_it(self):
+        entry = self.join(self.user_1)
+        self.assertEqual(entry.location_id, self.location_a, "Default location comes from the employee")
+        self.assertEqual(entry.state, "called")
+        self.assertEqual(self.charger_a.state, "reserved")
+        self.assertEqual(self.charger_a.reserved_user_id, self.user_1)
+        channel = self.location_a.ev_channel_id
+        self.assertTrue(channel)
+        self.assertIn(self.user_1.partner_id, channel.message_ids[0].partner_ids)
+
+    def test_queue_is_per_location(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.join(self.user_2)
+        self.assertEqual(entry.state, "waiting")
+        self.assertEqual(self.charger_b.state, "free", "A free charger elsewhere must not take Office A's queue")
+        self.assertEqual(entry.position, 1)
+
+    def test_release_calls_next(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry_2 = self.join(self.user_2)
+        entry_3 = self.join(self.user_3)
+        self.assertEqual(entry_3.position, 2)
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertEqual(entry_2.state, "called")
+        self.assertEqual(entry_3.state, "waiting")
+        self.assertEqual(self.charger_a.reserved_user_id, self.user_2)
+
+    def test_reservation_expires(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry_2 = self.join(self.user_2)
+        entry_3 = self.join(self.user_3)
+        self.charger_a.with_user(self.user_1).action_release()
+        entry_2.expire_at = fields.Datetime.now() - timedelta(minutes=1)
+        self.env["ev.charger"]._cron_sync()
+        self.assertEqual(entry_2.state, "expired")
+        self.assertEqual(entry_3.state, "called")
+
+    def test_leave_frees_reservation(self):
+        entry = self.join(self.user_1)
+        entry.with_user(self.user_1).action_leave()
+        self.assertEqual(entry.state, "cancelled")
+        self.assertEqual(self.charger_a.state, "free")
+
+    def test_cannot_join_twice(self):
+        self.join(self.user_1)
+        with self.assertRaises(UserError):
+            self.join(self.user_1)
+
+    def test_cannot_touch_others_entries(self):
+        entry = self.join(self.user_1)
+        with self.assertRaises(AccessError):
+            entry.with_user(self.user_2).write({"state": "cancelled"})
+        with self.assertRaises(UserError):
+            self.charger_a.with_user(self.user_2).action_release()
+
+    def test_session_flow_and_card_learning(self):
+        self.join(self.user_1)
+        self.charger_a._apply_session({"status": "charging", "rfid": "CARD-1", "start_reading": 10.0, "current_reading": 12.5})
+        self.assertEqual(self.charger_a.state, "charging")
+        self.assertEqual(self.charger_a.user_id, self.user_1, "No known card: the reserved user is assumed")
+        self.assertAlmostEqual(self.charger_a.energy_kwh, 2.5)
+
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.assertEqual(self.user_1.ev_card_rfid, "CARD-1", "Confirming the session learns the card")
+
+        self.charger_a._apply_session({"status": "suspended", "rfid": "CARD-1"})
+        self.assertEqual(self.charger_a.state, "full")
+        self.charger_a._apply_session(None)
+        self.assertEqual(self.charger_a.state, "free")
+
+    def test_known_card_wins_over_reservation(self):
+        self.user_2.ev_card_rfid = "CARD-2"
+        entry_1 = self.join(self.user_1)
+        self.charger_a._apply_session({"status": "charging", "rfid": "CARD-2"})
+        self.assertEqual(self.charger_a.user_id, self.user_2)
+        self.assertEqual(entry_1.state, "waiting", "The skipped user keeps their place")
+
+    def test_employee_cannot_edit_queue_directly(self):
+        entry = self.join(self.user_1)
+        with self.assertRaises(AccessError):
+            entry.with_user(self.user_1).write({"queued_at": "2000-01-01 00:00:00"})
+        with self.assertRaises(AccessError):
+            self.Queue.with_user(self.user_2).create({"location_id": self.location_a.id, "state": "called"})
+
+    def test_join_menu_action_as_employee(self):
+        action = self.env.ref("ev_charging.ev_charge_queue_action_join").with_user(self.user_1)
+        self.assertEqual(action.run()["res_model"], "ev.charge.queue")
+        self.assertEqual(self.charger_a.reserved_user_id, self.user_1)
+
+    def test_cannot_join_while_charging(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        with self.assertRaises(UserError):
+            self.join(self.user_1)
+        with self.assertRaises(UserError):
+            self.charger_b.with_user(self.user_1).action_start_charging()
+
+    def test_cannot_join_location_without_chargers(self):
+        empty = self.env["hr.work.location"].create({"name": "Empty", "address_id": self.env.company.partner_id.id})
+        with self.assertRaises(UserError):
+            self.join(self.user_1, empty)
+        with self.assertRaises(UserError):
+            self.Queue.with_user(self.user_1).action_join(999999)
+
+    def test_charging_elsewhere_frees_reservation(self):
+        charger_a2 = self.env["ev.charger"].create({"name": "A2", "location_id": self.location_a.id})
+        charger_a2.with_user(self.user_2).action_start_charging()
+        entry = self.join(self.user_1)
+        self.assertEqual(self.charger_a.reserved_user_id, self.user_1)
+        charger_a2.with_user(self.user_2).action_release()
+        self.assertEqual(charger_a2.state, "free")
+        charger_a2._start_session(self.user_1, {})
+        self.assertEqual(entry.state, "charging")
+        self.assertEqual(entry.charger_id, charger_a2)
+        self.assertEqual(self.charger_a.state, "free")
+
+    def test_archive_or_delete_charger_releases_queue(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry_2 = self.join(self.user_2)
+        self.charger_a.action_archive()
+        self.assertEqual(self.charger_a.state, "free")
+        self.assertEqual(entry_2.state, "waiting")
+        charger_a2 = self.env["ev.charger"].create({"name": "A2", "location_id": self.location_a.id})
+        self.env["ev.charger"]._dispatch()
+        self.assertEqual(entry_2.state, "called")
+        charger_a2.unlink()
+        self.assertEqual(entry_2.state, "waiting", "Losing the charger must not cost the turn")
+
+    def test_full_reminder_waits_for_someone_in_queue(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.charger_a.write({"state": "full", "full_since": fields.Datetime.now() - timedelta(hours=1)})
+        self.env["ev.charger"]._remind_full()
+        self.assertFalse(self.charger_a.full_reminded)
+        self.join(self.user_2)
+        self.env["ev.charger"]._remind_full()
+        self.assertTrue(self.charger_a.full_reminded)
+
+    def test_sync_now_is_for_managers(self):
+        with self.assertRaises(AccessError):
+            self.charger_a.with_user(self.user_1).action_sync_now()

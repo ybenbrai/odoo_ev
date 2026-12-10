@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charger_view_kanban" model="ir.ui.view">
+        <field name="name">ev.charger.view.kanban.inherit.fleet</field>
+        <field name="model">ev.charger</field>
+        <field name="inherit_id" ref="ev_charging.ev_charger_view_kanban"/>
+        <field name="arch" type="xml">
+            <div name="user" position="after">
+                <div invisible="not vehicle_name" class="text-muted">
+                    <i class="fa fa-car me-1" title="Car"/><field name="vehicle_name"/>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <record id="ev_charger_view_form" model="ir.ui.view">
+        <field name="name">ev.charger.view.form.inherit.fleet</field>
+        <field name="model">ev.charger</field>
+        <field name="inherit_id" ref="ev_charging.ev_charger_view_form"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="vehicle_id" groups="fleet.fleet_group_user"/>
+                <field name="vehicle_name"/>
+            </field>
+        </field>
+    </record>
+</odoo>

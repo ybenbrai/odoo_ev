@@ -1,0 +1,19 @@
+{
+    "name": "EV Charging - Fleet",
+    "summary": "Identify EV charging drivers from their company car charge card",
+    "description": """
+Store the charge card of each company car on the Fleet vehicle. When a session
+starts with that card, the vehicle's driver is identified and the car is shown
+on the charger.
+""",
+    "version": "1.0",
+    "category": "Human Resources/EV Charging",
+    "author": "Youness",
+    "license": "LGPL-3",
+    "depends": ["ev_charging", "hr_fleet"],
+    "data": [
+        "views/ev_charger_views.xml",
+        "views/fleet_vehicle_views.xml",
+    ],
+    "auto_install": True,
+}

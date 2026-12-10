@@ -95,7 +95,7 @@ class TestEvCharging(EvChargingCommon):
 
     def test_join_menu_action_as_employee(self):
         action = self.env.ref("ev_charging.ev_charge_queue_action_join").with_user(self.user_1)
-        self.assertEqual(action.run()["res_model"], "ev.charge.queue")
+        self.assertEqual(action.run()["params"]["next"]["res_model"], "ev.charger")
         self.assertEqual(self.charger_a.reserved_user_id, self.user_1)
 
     def test_cannot_join_while_charging(self):
@@ -298,3 +298,13 @@ class TestEvCharging(EvChargingCommon):
         history = self.charger_a.message_ids.filtered(lambda message: message.message_type == "tracking")
         self.assertTrue(history, "the session start is logged in the chatter")
         self.assertFalse(self.charger_a.message_ids.filtered(lambda message: message.message_type == "user_notification"))
+
+    def test_join_confirms_with_a_notification(self):
+        self.charger_a.with_user(self.user_3).action_start_charging()
+        action = self.Queue.with_user(self.user_1).with_context(ev_open_chargers=True).action_join()
+        self.assertEqual(action["tag"], "display_notification")
+        self.assertIn("#1 at Office A", action["params"]["message"])
+        self.assertEqual(action["params"]["next"]["res_model"], "ev.charger")
+        action = self.charger_b.with_user(self.user_2).action_join_queue()
+        self.assertEqual(action["params"]["title"], "It's your turn!")
+        self.assertEqual(action["params"]["next"]["type"], "ir.actions.act_window_close")

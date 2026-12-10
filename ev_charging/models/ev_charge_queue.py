@@ -147,7 +147,35 @@ class EvChargeQueue(models.Model):
                 self.env._("%(user)s joined the queue (position %(position)s).",
                            user=self.env.user.name, position=entry.position),
             )
-        return self.env["ir.actions.act_window"]._for_xml_id("ev_charging.ev_charge_queue_action")
+        return entry._get_join_notification()
+
+    def _get_join_notification(self):
+        """Confirm the join with a notification, then show the chargers when coming from the menu."""
+        self.ensure_one()
+        if self.state == "called":
+            title = self.env._("It's your turn!")
+            message = self.env._(
+                "Go to %(charger)s, you have %(minutes)s min to plug in.",
+                charger=self.charger_id.display_name,
+                minutes=self.env["ev.charger"]._get_claim_timeout(),
+            )
+        else:
+            title = self.env._("You're in the queue")
+            message = self.env._(
+                "#%(position)s at %(location)s, about %(minutes)s min wait. We'll notify you when it's your turn.",
+                position=self.position,
+                location=self.location_id.name,
+                minutes=self._estimate_wait_minutes(self),
+            )
+        if self.env.context.get("ev_open_chargers"):
+            next_action = self.env["ir.actions.act_window"]._for_xml_id("ev_charging.ev_charger_action")
+        else:
+            next_action = {"type": "ir.actions.act_window_close"}
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {"type": "success", "title": title, "message": message, "next": next_action},
+        }
 
     def action_leave(self):
         """Leave the queue; a pending reservation goes to the next person."""

@@ -95,6 +95,6 @@
         <field name="model_id" ref="model_ev_charge_queue"/>
         <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
         <field name="state">code</field>
-        <field name="code">action = model.action_join()</field>
+        <field name="code">action = model.with_context(ev_open_chargers=True).action_join()</field>
     </record>
 </odoo>

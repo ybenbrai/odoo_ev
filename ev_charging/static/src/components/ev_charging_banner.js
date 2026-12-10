@@ -34,7 +34,7 @@ export class EvChargingBanner extends Component {
 
     async joinQueue() {
         const action = await this.orm.call("ev.charge.queue", "action_join", []);
-        if (action && action.res_model === "ev.charge.queue.join") {
+        if (action) {
             await this.action.doAction(action, { onClose: () => this.load() });
         }
         await this.load();

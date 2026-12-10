@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ev_root" name="EV Charging" web_icon="ev_charging_queue,static/description/icon.png" sequence="90"/>
+    <menuitem id="menu_ev_chargers" name="Chargers" parent="menu_ev_root" action="action_ev_charger" sequence="10"/>
+    <menuitem id="menu_ev_queue" name="Queue" parent="menu_ev_root" action="action_ev_charge_queue" sequence="20"/>
+    <menuitem id="menu_ev_join" name="Join the queue" parent="menu_ev_root" action="action_ev_join_queue" sequence="30"/>
+    <menuitem id="menu_ev_settings" name="Settings" parent="menu_ev_root" action="action_ev_settings" sequence="90" groups="base.group_system"/>
+</odoo>

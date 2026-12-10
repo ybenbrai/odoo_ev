@@ -9,9 +9,12 @@
     "data": [
         "security/ir.access.csv",
         "data/ev_data.xml",
+        "views/ev_charger_views.xml",
+        "views/ev_charge_queue_views.xml",
         "views/res_config_settings_views.xml",
         "views/res_users_views.xml",
         "views/fleet_vehicle_views.xml",
+        "views/menus.xml",
     ],
     "application": True,
 }

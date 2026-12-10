@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charger_view_kanban" model="ir.ui.view">
+        <field name="name">ev.charger.kanban</field>
+        <field name="model">ev.charger</field>
+        <field name="arch" type="xml">
+            <kanban create="false">
+                <field name="is_mine"/>
+                <field name="is_reserved_for_me"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-4"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'free'"
+                                   decoration-warning="state == 'reserved'"
+                                   decoration-info="state == 'charging'"
+                                   decoration-danger="state in ('full', 'offline')"/>
+                        </div>
+                        <div invisible="not user_id" class="mt-2">
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                        <div invisible="not vehicle_name" class="text-muted">
+                            <i class="fa fa-car me-1"/><field name="vehicle_name"/>
+                        </div>
+                        <div invisible="state not in ('charging', 'full') or user_id" class="text-warning mt-2">
+                            Unknown driver, is it you?
+                        </div>
+                        <div invisible="state != 'reserved'" class="mt-2">
+                            Reserved for <field name="reserved_user_id" widget="many2one_avatar_user"/>
+                            until <field name="reserved_until" widget="datetime"/>
+                        </div>
+                        <div invisible="state not in ('charging', 'full')" class="text-muted mt-1">
+                            <field name="duration_display"/> · <field name="energy_kwh"/> kWh
+                        </div>
+                        <footer class="mt-2">
+                            <button name="action_start_charging" type="object" string="I plugged in" class="btn btn-primary btn-sm"
+                                    invisible="not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id)"/>
+                            <button name="action_leaving_soon" type="object" string="Leaving in 2 min" class="btn btn-secondary btn-sm"
+                                    invisible="not is_mine"/>
+                            <button name="action_release" type="object" string="I unplugged" class="btn btn-secondary btn-sm"
+                                    invisible="not is_mine"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="ev_charger_view_list" model="ir.ui.view">
+        <field name="name">ev.charger.list</field>
+        <field name="model">ev.charger</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_sync_now" type="object" string="Sync now" groups="base.group_system"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="state"/>
+                <field name="user_id"/>
+                <field name="session_status" optional="show"/>
+                <field name="energy_kwh" optional="show"/>
+                <field name="last_sync" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ev_charger_view_form" model="ir.ui.view">
+        <field name="name">ev.charger.form</field>
+        <field name="model">ev.charger</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="free,reserved,charging,full"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Charger 1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="serial_number"/>
+                            <field name="user_id"/>
+                            <field name="vehicle_id"/>
+                            <field name="vehicle_name"/>
+                            <field name="reserved_entry_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="session_status"/>
+                            <field name="session_rfid"/>
+                            <field name="session_start"/>
+                            <field name="energy_kwh"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ev_charger" model="ir.actions.act_window">
+        <field name="name">Chargers</field>
+        <field name="res_model">ev.charger</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

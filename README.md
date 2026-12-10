@@ -32,12 +32,27 @@ and pings drivers when their car is full. It can sync with the charging hardware
 
 ## Why
 
-When an office has more electric cars than chargers, people usually organise in a chat channel:
-`youness > mark > amine`, then *"@mark you can go, leaving in 2 min"*. This has some problems:
+When an office has more electric cars than chargers, people usually organise in a chat channel.
+A normal morning looks like this:
+
+```text
+08:02  Sofia   queue: sofia > lucas > emma
+08:05  Lucas   lucas > emma > sofia?? I was first, I wrote it in the other thread
+08:31  Emma    who is on charger 3?? not on the list
+08:47  Sofia   @Lucas leaving in 2 min
+08:58  Lucas   went out, it's raining, and someone already took the spot 🙃
+09:10  Noah    my card is not working, anyone else?
+09:12  Emma    can the white Polestar move? it's been full since 8
+09:40  Léa     is someone still waiting or can I go?
+```
+
+This has some problems:
 
 - someone has to watch the chat and tag the next person;
 - a charger stays blocked when its driver forgets to move a full car;
 - nobody knows how long the wait is;
+- the list lives in several messages, so people disagree about who is next;
+- the next person walks out (sometimes in the rain) and finds the spot already taken;
 - there is no history, so nobody can tell who charges how much.
 
 This module turns that habit into a workflow inside Odoo, where employees already work.
@@ -81,6 +96,13 @@ Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not requ
 Or install **Charging** from *Apps* (update the apps list first). Python dependencies: none
 beyond Odoo's own (`requests` is already required by Odoo).
 
+### Demo data
+
+On a database created with demo data (`--with-demo`), the module adds a ready-to-show setup:
+offices **GR1** (3 chargers, all busy, one car full) and **LLN** (zones LLN1 and LLN2, 3 chargers),
+5 employees, 2 people waiting at GR1 (including *Marc Demo*, so his banner shows *#2 in line*), and
+about 90 finished sessions over the last 30 days, so the reporting already has data.
+
 ## Configuration
 
 All configuration is under **Charging → Configuration** and needs the
@@ -110,12 +132,28 @@ work location on their employee record.
 
 | Setting | Default | Meaning |
 |---|---|---|
+| Where Employees Can Charge | Any location | **Any location**: everyone can charge and queue at every office. **Own work location only**: employees use their own office, plus the locations marked *Open to Other Employees* and the extra locations set on their user. Set per company. |
+| Max Queues per Person | 1 | How many location queues one person can wait in at the same time. As soon as they plug in somewhere, their other places are released automatically. Set per company. |
 | Plug-in Timeout | 10 min | Time the called person has to plug in before the next one is called. |
 | Leaving Delay | 2 min | Time between *I'm leaving soon* and the automatic release. |
 | Car Full Reminder | 15 min | How long a car can stay full while people wait before its driver is reminded. |
 | Smappee API Credentials | | Client ID, secret, username, password. See [Smappee integration](#smappee-integration). |
 
-### 4. Charge cards (optional, for synced chargers)
+### 4. Access exceptions (only with "Own work location only")
+
+- **Per location**: *Work Location → Open to Other Employees* lets everybody charge there (e.g. the
+  head office is open to all, satellite offices are not).
+- **Per person**: *Users → user → Charging → Can Also Charge At* lists the extra locations
+  allowed for that person (e.g. someone who works between two offices).
+
+| Organisation | Setup |
+|---|---|
+| Fully flexible (work and charge anywhere) | *Any location*, max queues 2 or more |
+| Each office keeps its chargers | *Own work location only*, max queues 1 |
+| Some offices open to all | *Own work location only* + *Open to Other Employees* on those locations |
+| A few travelling employees | *Own work location only* + *Can Also Charge At* on their users |
+
+### 5. Charge cards (optional, for synced chargers)
 
 The card used to start a session tells Odoo who is charging. The module looks for the card in
 this order:
@@ -126,7 +164,7 @@ this order:
 Nobody has to type card numbers: the first time a driver confirms an unknown session with
 *I Plugged In*, the card is **learned** and saved on their only company car, or on their user.
 
-### 5. QR labels
+### 6. QR labels
 
 Select chargers in the list view, then *Print → Charger QR Labels*. Stick each label on its
 charger.
@@ -159,14 +197,14 @@ to internal users. Each person concerned is @mentioned, so they also get a notif
 
 | Event | Message |
 |---|---|
-| Your turn | *@Mark you can go charge on LLN2 - Charger 3! You have 10 min to plug in.* |
-| Someone leaves | *Youness is leaving LLN1 - Charger 1 in 2 min, get ready @Mark!* |
-| Turn missed | *Mark didn't plug in on time, their turn goes to the next one.* |
-| Charger taken by someone else | *Charger 3 was taken by Amine, @Mark you keep your place at the top.* |
-| Car full | *@Youness your car on Charger 1 looks full (32.4 kWh).* |
-| Car full while people wait | *@Youness your car on Charger 1 has been full for 15 min, please move it.* |
-| Still plugged in after leaving | *@Youness your car is still plugged in on Charger 1, please unplug it.* |
-| Charger free (watchers) | *@Nini a charger is free at LLN!* |
+| Your turn | *@Lucas you can go charge on LLN2 - Charger 3! You have 10 min to plug in.* |
+| Someone leaves | *Sofia is leaving LLN1 - Charger 1 in 2 min, get ready @Lucas!* |
+| Turn missed | *Lucas didn't plug in on time, their turn goes to the next one.* |
+| Charger taken by someone else | *Charger 3 was taken by Noah, @Lucas you keep your place at the top.* |
+| Car full | *@Sofia your car on Charger 1 looks full (32.4 kWh).* |
+| Car full while people wait | *@Sofia your car on Charger 1 has been full for 15 min, please move it.* |
+| Still plugged in after leaving | *@Sofia your car is still plugged in on Charger 1, please unplug it.* |
+| Charger free (watchers) | *@Léa a charger is free at LLN!* |
 
 ## How it works
 
@@ -252,7 +290,7 @@ to them.
 
 | Who | Can |
 |---|---|
-| **Employee** (`base.group_user`) | See the chargers and queues of their companies. Join or leave the queue, and use the buttons on their own charger. They cannot edit queue entries or chargers directly. |
+| **Employee** (`base.group_user`) | See the chargers and queues of their companies. Join or leave the queues they are allowed to use (see the access policy), and use the buttons on their own charger. They cannot edit queue entries or chargers directly. |
 | **Charging / Administrator** | Create, edit and archive chargers. Act on any charger. Access reporting. |
 | **Settings administrator** | Charging settings and Smappee credentials. |
 
@@ -299,9 +337,9 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet --stop-after-init
 ```
 
-The suite has 35 tests:
+The suite has 40 tests:
 
-- **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history.
+- **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
 - **Fleet:** driver from vehicle, partner-only driver, card learning, pool cars.
@@ -317,7 +355,8 @@ ev_charging/
 │   ├── ev_charger.py           # charger, state machine, dispatch, cron, provider hooks
 │   ├── ev_charge_queue.py      # queue entries, session history, status banner data
 │   ├── hr_work_location.py     # per-location channel and watchers
-│   ├── res_users.py            # charge card on the user
+│   ├── res_users.py            # charge card, allowed locations, access policy check
+│   ├── res_company.py          # access policy and max queues per company
 │   └── res_config_settings.py  # delays
 ├── wizard/                     # location picker for "Join the Queue"
 ├── views/                      # kanban, list, form, search, pivot, graph, settings, menus

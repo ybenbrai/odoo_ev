@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ev_charger_user,ev.charger user,ev.charger,base.group_user,r,
+access_ev_charger_admin,ev.charger admin,ev.charger,base.group_system,crud,
+access_ev_charge_queue_user,ev.charge.queue user,ev.charge.queue,base.group_user,r,
+access_ev_charge_queue_admin,ev.charge.queue admin,ev.charge.queue,base.group_system,crud,

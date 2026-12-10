@@ -7,6 +7,7 @@
     "license": "LGPL-3",
     "depends": ["mail"],
     "data": [
+        "security/ir.access.csv",
     ],
     "application": True,
 }

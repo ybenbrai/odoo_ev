@@ -21,6 +21,15 @@ class EvChargingCommon(TransactionCase):
         ])
         cls.Queue = cls.env["ev.charge.queue"]
 
+    def assertNotified(self, user, text=""):
+        """Check that ``user`` got a personal notice (email or in Odoo) containing ``text``."""
+        notices = self.env["mail.message"].search([
+            ("model", "=", "ev.charger"),
+            ("message_type", "=", "user_notification"),
+            ("partner_ids", "in", user.partner_id.ids),
+        ])
+        self.assertTrue(notices.filtered(lambda notice: text in str(notice.body)), f"{user.name} was not notified")
+
     def join(self, user, location=None):
         self.Queue.with_user(user).action_join(location.id if location else False)
         return self.Queue.search([("user_id", "=", user.id)], order="id desc", limit=1)

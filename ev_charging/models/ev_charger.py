@@ -20,6 +20,7 @@ class EvCharger(models.Model):
     chargers rely on the buttons.
     """
     _name = "ev.charger"
+    _inherit = ["mail.thread"]
     _description = "EV Charger"
     _order = "location_id, zone, sequence, id"
 
@@ -44,9 +45,10 @@ class EvCharger(models.Model):
         ],
         default="free",
         required=True,
+        tracking=True,
     )
-    user_id = fields.Many2one("res.users", string="Used By")
-    reserved_entry_id = fields.Many2one("ev.charge.queue", string="Reserved For")
+    user_id = fields.Many2one("res.users", string="Used By", tracking=True)
+    reserved_entry_id = fields.Many2one("ev.charge.queue", string="Reserved For", tracking=True)
     reserved_user_id = fields.Many2one(related="reserved_entry_id.user_id", string="Reserved User")
     reserved_until = fields.Datetime(related="reserved_entry_id.expire_at")
     session_start = fields.Datetime()
@@ -56,7 +58,7 @@ class EvCharger(models.Model):
     energy_kwh = fields.Float("Energy (kWh)", compute="_compute_energy_kwh", digits=(16, 2))
     full_since = fields.Datetime()
     full_reminded = fields.Boolean()
-    leaving_at = fields.Datetime("Leaving At", help="The driver announced they leave; the charger is released then.")
+    leaving_at = fields.Datetime("Leaving At", help="The driver announced they leave; the charger is released then.", tracking=True)
     leaving_reminded = fields.Boolean()
     last_sync = fields.Datetime()
     is_mine = fields.Boolean(compute="_compute_is_mine")
@@ -634,11 +636,19 @@ class EvCharger(models.Model):
 
     @api.model
     def _notify_location(self, location, body, users=None):
-        """Post ``body`` in the location's EV channel and notify ``users``."""
-        users = users or self.env["res.users"]
-        location._ev_get_channel().message_post(
-            body=body,
+        """Post ``body`` in the location's channel, the shared live feed, and notify ``users`` personally.
+
+        The personal notice goes through the charger, so each person gets it the way they chose in
+        their preferences: by email or in Odoo.
+        """
+        location._ev_get_channel().message_post(body=body, message_type="comment", subtype_xmlid="mail.mt_comment")
+        if not users:
+            return
+        charger = self if len(self) == 1 else (
+            location.ev_charger_ids.filtered(lambda charger: charger.state == "free")[:1] or location.ev_charger_ids[:1]
+        )
+        charger.sudo().message_notify(
             partner_ids=users.partner_id.ids,
-            message_type="comment",
-            subtype_xmlid="mail.mt_comment",
+            body=body,
+            subject=self.env._("Charging: %s", charger.display_name),
         )

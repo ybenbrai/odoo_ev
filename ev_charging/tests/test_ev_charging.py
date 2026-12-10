@@ -16,9 +16,8 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual(entry.state, "called")
         self.assertEqual(self.charger_a.state, "reserved")
         self.assertEqual(self.charger_a.reserved_user_id, self.user_1)
-        channel = self.location_a.ev_channel_id
-        self.assertTrue(channel)
-        self.assertIn(self.user_1.partner_id, channel.message_ids[0].partner_ids)
+        self.assertIn("you can go charge", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertNotified(self.user_1, "you can go charge")
 
     def test_queue_is_per_location(self):
         self.charger_a.with_user(self.user_1).action_start_charging()
@@ -201,8 +200,7 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual(self.Queue.with_user(self.user_2).get_my_status()["type"], "watching")
         self.charger_a.with_user(self.user_1).action_release()
         self.assertFalse(self.location_a.ev_watcher_ids)
-        message = self.location_a.ev_channel_id.message_ids[0]
-        self.assertIn(self.user_2.partner_id, message.partner_ids)
+        self.assertNotified(self.user_2, "a charger is free")
         with self.assertRaises(UserError):
             self.charger_b.with_user(self.user_2).action_notify_when_free()
 
@@ -293,3 +291,10 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual([person["name"] for person in locations[self.location_a.id]["queue"]], [self.user_2.name])
         with self.assertRaises(AccessError):
             self.charger_a.with_user(self.user_2).write({"map_position_x": 10.0})
+
+    def test_chatter_tracks_sessions(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.env.cr.precommit.run()
+        history = self.charger_a.message_ids.filtered(lambda message: message.message_type == "tracking")
+        self.assertTrue(history, "the session start is logged in the chatter")
+        self.assertFalse(self.charger_a.message_ids.filtered(lambda message: message.message_type == "user_notification"))

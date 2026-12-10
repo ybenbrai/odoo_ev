@@ -204,8 +204,13 @@ charger.
 
 ### Notifications
 
-All notifications are posted in one Discuss channel per location, created automatically and open
-to internal users. Each person concerned is @mentioned, so they also get a notification.
+Every event is posted in one Discuss channel per location, created automatically and open to
+internal users: the shared live feed. The person concerned also gets a **personal notice**, the way
+they chose in their preferences (*Notification: By Emails* or *In Odoo*, which also reaches the
+mobile app).
+
+Each charger also has a **chatter** with its history (who plugged in, reservations, departures),
+logged as notes that are never emailed.
 
 | Event | Message |
 |---|---|
@@ -307,7 +312,7 @@ to them.
 | Who | Can |
 |---|---|
 | **Employee** (`base.group_user`) | See the chargers and queues of their companies. Join or leave the queues they are allowed to use (see the access policy), and use the buttons on their own charger. They cannot edit queue entries or chargers directly. |
-| **Charging / Administrator** | Create, edit and archive chargers. Act on any charger. Access reporting. |
+| **Charging / Administrator** (and Fleet managers, with `ev_charging_fleet`) | Create, edit and archive chargers. Act on any charger. Access reporting. |
 | **Settings administrator** | Charging settings and Smappee credentials. |
 
 Access rules use Odoo 20 `ir.access` records, including company isolation. Employees act only
@@ -353,7 +358,7 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet --stop-after-init
 ```
 
-The suite has 42 tests:
+The suite has 47 tests:
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.

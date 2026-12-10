@@ -286,5 +286,10 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual(status["session_start"], charger["session_start"])
         self.assertFalse(locations[self.location_a.id]["can_move"])
         self.assertFalse(locations[self.location_a.id]["image_unique"])
+        self.assertEqual(locations[self.location_a.id]["counts"]["charging"], 1)
+        self.assertFalse(locations[self.location_a.id]["can_edit_plan"])
+        self.join(self.user_2, self.location_a)
+        locations = {location["id"]: location for location in self.env["ev.charger"].with_user(self.user_3).get_map_data()}
+        self.assertEqual([person["name"] for person in locations[self.location_a.id]["queue"]], [self.user_2.name])
         with self.assertRaises(AccessError):
             self.charger_a.with_user(self.user_2).write({"map_position_x": 10.0})

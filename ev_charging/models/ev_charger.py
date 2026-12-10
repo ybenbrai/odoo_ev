@@ -567,34 +567,54 @@ class EvCharger(models.Model):
 
     @api.model
     def get_map_data(self):
-        """Return the locations and chargers shown by the map view, in the user's access rights."""
+        """Return the locations, chargers and queues shown by the map view, in the user's access rights."""
         chargers = self.search([])
         can_move = self.env.user.has_group(MANAGER_GROUP)
+        entries = self.env["ev.charge.queue"].search([
+            ("location_id", "in", chargers.location_id.ids),
+            ("state", "in", ("waiting", "called")),
+        ]).grouped("location_id")
         return [
             {
                 "id": location.id,
                 "name": location.name,
                 "image_unique": location.ev_map_image and str(location.sudo().write_date.timestamp()),
                 "can_move": can_move,
-                "chargers": [
-                    {
-                        "id": charger.id,
-                        "name": charger.name,
-                        "zone": charger.zone or "",
-                        "state": charger.state,
-                        "user": charger.user_id.name or "",
-                        "reserved_user": charger.reserved_user_id.name or "",
-                        "session_start": fields.Datetime.to_string(charger.session_start)
-                        if charger.state in ("charging", "full") and charger.session_start else "",
-                        "leaving_at": fields.Datetime.to_string(charger.leaving_at) if charger.leaving_at else "",
-                        "is_mine": charger.is_mine or charger.is_reserved_for_me,
-                        "x": charger.map_position_x,
-                        "y": charger.map_position_y,
-                    }
-                    for charger in location_chargers
+                "can_edit_plan": location.has_access("write"),
+                "counts": {
+                    state: len(location_chargers.filtered(lambda charger, state=state: charger.state == state))
+                    for state in ("free", "reserved", "charging", "full")
+                },
+                "queue": [
+                    {"user_id": entry.user_id.id, "name": entry.user_id.name, "state": entry.state}
+                    for entry in entries.get(location, self.env["ev.charge.queue"]).sorted(
+                        lambda entry: (entry.state != "called", entry.queued_at, entry.id),
+                    )
                 ],
+                "chargers": location_chargers._get_map_charger_data(),
             }
             for location, location_chargers in chargers.grouped("location_id").items()
+        ]
+
+    def _get_map_charger_data(self):
+        """Return what the map shows of each charger."""
+        return [
+            {
+                "id": charger.id,
+                "name": charger.name,
+                "zone": charger.zone or "",
+                "state": charger.state,
+                "user_id": (charger.user_id or charger.reserved_user_id).id or False,
+                "user": charger.user_id.name or "",
+                "reserved_user": charger.reserved_user_id.name or "",
+                "session_start": fields.Datetime.to_string(charger.session_start)
+                if charger.state in ("charging", "full") and charger.session_start else "",
+                "leaving_at": fields.Datetime.to_string(charger.leaving_at) if charger.leaving_at else "",
+                "is_mine": charger.is_mine or charger.is_reserved_for_me,
+                "x": charger.map_position_x,
+                "y": charger.map_position_y,
+            }
+            for charger in self
         ]
 
     def _notify_refresh(self):

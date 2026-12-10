@@ -167,6 +167,52 @@ export class EvChargingMap extends Component {
         this.state.drag = null;
     }
 
+    getAvatarUrl(userId) {
+        return `/web/image/res.users/${userId}/avatar_128`;
+    }
+
+    get stats() {
+        const counts = this.location.counts;
+        return [
+            { state: "free", label: _t("Free"), value: counts.free },
+            { state: "charging", label: _t("Charging"), value: counts.charging },
+            { state: "full", label: _t("Car Full"), value: counts.full },
+            { state: "waiting", label: _t("Waiting"), value: this.location.queue.length },
+        ];
+    }
+
+    async addCharger() {
+        await this.action.doAction(
+            {
+                type: "ir.actions.act_window",
+                name: _t("New Charger"),
+                res_model: "ev.charger",
+                views: [[false, "form"]],
+                target: "new",
+                context: {
+                    default_location_id: this.location.id,
+                    default_map_position_x: 50,
+                    default_map_position_y: 50,
+                },
+            },
+            { onClose: () => this.load() }
+        );
+    }
+
+    async editPlan() {
+        await this.action.doAction(
+            {
+                type: "ir.actions.act_window",
+                name: _t("Parking Plan"),
+                res_model: "hr.work.location",
+                res_id: this.location.id,
+                views: [[false, "form"]],
+                target: "new",
+            },
+            { onClose: () => this.load() }
+        );
+    }
+
     async onChargerClick(charger) {
         if (this.preventClick) {
             this.preventClick = false;

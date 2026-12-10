@@ -3,6 +3,11 @@
     <t t-name="ev_charging.EvChargingMap">
         <div class="o_action o_ev_charging_map">
             <Layout display="{ controlPanel: {} }">
+                <t t-set-slot="control-panel-buttons">
+                    <button t-if="this.location?.can_move" class="btn btn-primary" t-on-click="() => this.addCharger()">
+                        <i class="oi me-1" data-icon="add"/>New Charger
+                    </button>
+                </t>
                 <EvChargingBanner/>
                 <div class="p-3">
                     <div t-if="!this.state.locations.length" class="o_view_nocontent">
@@ -14,41 +19,88 @@
                     <t t-else="">
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                             <button t-foreach="this.state.locations" t-as="location" t-key="location.id"
-                                    class="btn"
+                                    class="btn d-flex align-items-center gap-2"
                                     t-att-class="location.id === this.state.locationId ? 'btn-primary' : 'btn-secondary'"
-                                    t-on-click="() => this.selectLocation(location.id)"
-                                    t-out="location.name"/>
-                            <div class="ms-auto d-flex flex-wrap gap-3 small">
-                                <span t-foreach="this.legend" t-as="item" t-key="item.state">
-                                    <span class="o_ev_charging_map_dot me-1" t-att-class="'o_ev_charging_map_' + item.state"/>
-                                    <t t-out="item.label"/>
+                                    t-on-click="() => this.selectLocation(location.id)">
+                                <i class="oi" data-icon="location_on"/>
+                                <t t-out="location.name"/>
+                                <span class="badge rounded-pill"
+                                      t-att-class="location.counts.free ? 'text-bg-success' : 'text-bg-secondary'">
+                                    <t t-out="location.counts.free"/>/<t t-out="location.chargers.length"/>
                                 </span>
+                            </button>
+                            <button t-if="this.location.can_edit_plan" class="btn btn-link ms-auto" t-on-click="() => this.editPlan()">
+                                <i class="oi me-1" data-icon="image"/>Parking Plan
+                            </button>
+                        </div>
+                        <div class="d-flex flex-column flex-lg-row gap-3">
+                            <div class="flex-grow-1">
+                                <div class="o_ev_charging_map_plan position-relative rounded-4 overflow-hidden"
+                                     t-att-class="{ 'o_ev_charging_map_has_image': this.location.image_unique }"
+                                     t-att-style="this.planStyle"
+                                     t-on-pointermove="(ev) => this.onPointerMove(ev)"
+                                     t-on-pointerup="() => this.onPointerUp()">
+                                    <div t-foreach="this.location.chargers" t-as="charger" t-key="charger.id"
+                                         class="o_ev_charging_map_charger position-absolute d-flex flex-column align-items-center text-center rounded-4 px-2 pt-3 pb-2"
+                                         t-att-class="this.getChargerClass(charger)"
+                                         t-att-style="this.getChargerStyle(charger, charger_index)"
+                                         t-att-data-charger-id="charger.id"
+                                         t-on-pointerdown="(ev) => this.onPointerDown(ev, charger, charger_index)"
+                                         t-on-click="() => this.onChargerClick(charger)">
+                                        <span t-if="charger.zone" class="o_ev_charging_map_zone badge position-absolute top-0 start-0 m-1" t-out="charger.zone"/>
+                                        <span t-if="charger.state === 'charging'" class="o_ev_charging_pulse position-absolute top-0 end-0 m-2"/>
+                                        <div class="o_ev_charging_map_badge position-relative mb-1">
+                                            <img t-if="charger.user_id" class="o_ev_charging_map_avatar rounded-circle"
+                                                 t-att-src="this.getAvatarUrl(charger.user_id)" alt=""/>
+                                            <span t-else="" class="o_ev_charging_map_icon rounded-circle d-flex align-items-center justify-content-center">
+                                                <i class="oi oi-lg" t-att-data-icon="this.getChargerIcon(charger)"/>
+                                            </span>
+                                            <span t-if="charger.user_id" class="o_ev_charging_map_state_icon rounded-circle position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center">
+                                                <i class="oi oi-sm" t-att-data-icon="this.getChargerIcon(charger)"/>
+                                            </span>
+                                        </div>
+                                        <span class="fw-bold text-truncate w-100" t-out="charger.name"/>
+                                        <span class="small text-truncate w-100 opacity-75" t-out="charger.user || charger.reserved_user || this.stateLabels[charger.state]"/>
+                                        <span t-if="charger.leaving_at" class="o_ev_charging_map_leaving badge rounded-pill mt-1">
+                                            <i class="oi me-1" data-icon="logout"/><t t-out="this.formatTime(charger.leaving_at)"/>
+                                        </span>
+                                        <span t-elif="charger.session_start" class="small fw-bold o_ev_charging_timer mt-1" t-out="this.getElapsed(charger)"/>
+                                    </div>
+                                </div>
+                                <div t-if="this.location.can_move" class="text-muted small mt-2">
+                                    <i class="oi me-1" data-icon="open_with"/>Drag the chargers to place them on the plan.
+                                </div>
                             </div>
-                        </div>
-                        <div t-if="this.location.can_move" class="text-muted small mb-2">
-                            <i class="oi me-1" data-icon="open_with"/>Drag the chargers to place them on the plan. Add a parking plan on the work location.
-                        </div>
-                        <div class="o_ev_charging_map_plan position-relative rounded border"
-                             t-att-class="{ 'o_ev_charging_map_has_image': this.location.image_unique }"
-                             t-att-style="this.planStyle"
-                             t-on-pointermove="(ev) => this.onPointerMove(ev)"
-                             t-on-pointerup="() => this.onPointerUp()">
-                            <div t-foreach="this.location.chargers" t-as="charger" t-key="charger.id"
-                                 class="o_ev_charging_map_charger position-absolute d-flex flex-column align-items-center text-center rounded-3 p-2"
-                                 t-att-class="this.getChargerClass(charger)"
-                                 t-att-style="this.getChargerStyle(charger, charger_index)"
-                                 t-att-data-charger-id="charger.id"
-                                 t-on-pointerdown="(ev) => this.onPointerDown(ev, charger, charger_index)"
-                                 t-on-click="() => this.onChargerClick(charger)">
-                                <span t-if="charger.state === 'charging'" class="o_ev_charging_pulse position-absolute top-0 end-0 m-2"/>
-                                <span t-if="charger.zone" class="badge text-bg-light mb-1" t-out="charger.zone"/>
-                                <i class="oi oi-2x" t-att-data-icon="this.getChargerIcon(charger)"/>
-                                <span class="fw-bold text-truncate w-100" t-out="charger.name"/>
-                                <span class="small text-truncate w-100" t-out="charger.user || charger.reserved_user || this.stateLabels[charger.state]"/>
-                                <span t-if="charger.leaving_at" class="small">
-                                    <i class="oi me-1" data-icon="logout"/><t t-out="this.formatTime(charger.leaving_at)"/>
-                                </span>
-                                <span t-elif="charger.session_start" class="small o_ev_charging_timer" t-out="this.getElapsed(charger)"/>
+                            <div class="o_ev_charging_map_panel d-flex flex-column gap-3">
+                                <div class="row g-2">
+                                    <div t-foreach="this.stats" t-as="stat" t-key="stat.state" class="col-6">
+                                        <div class="o_ev_charging_map_stat rounded-3 p-2 h-100" t-att-class="'o_ev_charging_map_stat_' + stat.state">
+                                            <div class="fs-3 fw-bold lh-1" t-out="stat.value"/>
+                                            <div class="small" t-out="stat.label"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header fw-bold d-flex align-items-center">
+                                        <i class="oi me-2" data-icon="hourglass_top"/>Next up
+                                    </div>
+                                    <ul class="list-group list-group-flush">
+                                        <li t-if="!this.location.queue.length" class="list-group-item text-muted small">Nobody is waiting.</li>
+                                        <li t-foreach="this.location.queue" t-as="person" t-key="person.user_id"
+                                            class="list-group-item d-flex align-items-center gap-2">
+                                            <span class="o_ev_charging_map_rank badge rounded-pill text-bg-secondary" t-out="person_index + 1"/>
+                                            <img class="o_ev_charging_map_avatar_sm rounded-circle" t-att-src="this.getAvatarUrl(person.user_id)" alt=""/>
+                                            <span class="text-truncate" t-out="person.name"/>
+                                            <span t-if="person.state === 'called'" class="badge text-bg-warning ms-auto">Their turn</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="d-flex flex-wrap gap-3 small text-muted">
+                                    <span t-foreach="this.legend" t-as="item" t-key="item.state">
+                                        <span class="o_ev_charging_map_dot me-1" t-att-class="'o_ev_charging_map_' + item.state"/>
+                                        <t t-out="item.label"/>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </t>

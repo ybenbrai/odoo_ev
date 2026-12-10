@@ -1,0 +1,78 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging_fleet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 23:04+0000\n"
+"PO-Revision-Date: 2026-12-10 23:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ev_charging_fleet
+#: model:ir.module.module,description:base.module_ev_charging_fleet
+msgid ""
+"\n"
+"Store the charge card of each company car on the Fleet vehicle. When a session\n"
+"starts with that card, the vehicle's driver is identified and the car is shown\n"
+"on the charger.\n"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model_terms:ir.ui.view,arch_db:ev_charging_fleet.ev_charger_view_kanban
+msgid "<i class=\"fa fa-car me-1\" title=\"Car\"/>"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__vehicle_name
+msgid "Car"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__ev_card_rfid
+msgid "Charge Card RFID"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.module.module,shortdesc:base.module_ev_charging_fleet
+msgid "Charging - Fleet"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__display_name
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model,name:ev_charging_fleet.model_ev_charger
+msgid "EV Charger"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__id
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__id
+msgid "ID"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.module.module,summary:base.module_ev_charging_fleet
+msgid "Identify EV charging drivers from their company car charge card"
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model.constraint,message:ev_charging_fleet.constraint_fleet_vehicle_ev_card_rfid_unique
+msgid "This charge card is already registered on another vehicle."
+msgstr ""
+
+#. module: ev_charging_fleet
+#: model:ir.model,name:ev_charging_fleet.model_fleet_vehicle
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__vehicle_id
+msgid "Vehicle"
+msgstr ""

@@ -8,6 +8,7 @@
     "depends": ["mail"],
     "data": [
         "security/ir.access.csv",
+        "data/ev_data.xml",
     ],
     "application": True,
 }

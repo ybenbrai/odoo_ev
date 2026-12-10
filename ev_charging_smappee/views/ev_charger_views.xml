@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charger_view_form" model="ir.ui.view">
+        <field name="name">ev.charger.view.form.inherit.smappee</field>
+        <field name="model">ev.charger</field>
+        <field name="inherit_id" ref="ev_charging.ev_charger_view_form"/>
+        <field name="arch" type="xml">
+            <field name="provider" position="after">
+                <field name="smappee_serial_number" invisible="provider != 'smappee'" required="provider == 'smappee'"/>
+                <field name="smappee_status" invisible="provider != 'smappee'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="ev_charger_view_list" model="ir.ui.view">
+        <field name="name">ev.charger.view.list.inherit.smappee</field>
+        <field name="model">ev.charger</field>
+        <field name="inherit_id" ref="ev_charging.ev_charger_view_list"/>
+        <field name="arch" type="xml">
+            <field name="provider" position="after">
+                <field name="smappee_serial_number" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

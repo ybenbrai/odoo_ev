@@ -1,0 +1,44 @@
+from datetime import UTC, datetime
+
+from odoo import fields, models
+
+STATUS_MAP = {
+    "INITIAL": "charging",
+    "STARTED": "charging",
+    "CHARGING": "charging",
+    "SUSPENDED": "suspended",
+}
+
+
+class EvCharger(models.Model):
+    _inherit = "ev.charger"
+
+    provider = fields.Selection(selection_add=[("smappee", "Smappee")], ondelete={"smappee": "set default"})
+    smappee_serial_number = fields.Char("Smappee Serial Number", copy=False)
+    smappee_status = fields.Char("Smappee Status", readonly=True)
+
+    _smappee_serial_required = models.Constraint(
+        "CHECK(provider != 'smappee' OR COALESCE(smappee_serial_number, '') != '')",
+        "A Smappee charger needs its serial number.",
+    )
+
+    def _fetch_session(self):
+        if self.provider != "smappee":
+            return super()._fetch_session()
+        raw = self.env["ev.smappee.api"]._get_active_session(self.smappee_serial_number)
+        self.smappee_status = raw.get("status") if raw else False
+        if not raw:
+            return None
+        start = raw.get("from")
+        return {
+            "status": STATUS_MAP.get(raw.get("status"), "unchanged"),
+            "rfid": raw.get("rfid"),
+            "start": datetime.fromtimestamp(start / 1000, tz=UTC).replace(tzinfo=None)
+            if isinstance(start, (int, float))
+            else None,
+            "start_reading": raw.get("startReading"),
+            "current_reading": raw.get("stopReading"),
+        }
+
+    def _end_session_vals(self):
+        return {**super()._end_session_vals(), "smappee_status": False}

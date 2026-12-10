@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ev.charging.smappee</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="ev_charging.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="ev_charging_queue" position="before">
+                <block title="Smappee" name="ev_charging_smappee">
+                    <setting string="API Credentials" help="Request a client ID and secret from Smappee support">
+                        <div class="row mt-2">
+                            <label for="ev_smappee_client_id" class="col-lg-4 o_light_label"/>
+                            <field name="ev_smappee_client_id"/>
+                        </div>
+                        <div class="row">
+                            <label for="ev_smappee_client_secret" class="col-lg-4 o_light_label"/>
+                            <field name="ev_smappee_client_secret" password="True"/>
+                        </div>
+                        <div class="row">
+                            <label for="ev_smappee_username" class="col-lg-4 o_light_label"/>
+                            <field name="ev_smappee_username"/>
+                        </div>
+                        <div class="row">
+                            <label for="ev_smappee_password" class="col-lg-4 o_light_label"/>
+                            <field name="ev_smappee_password" password="True"/>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

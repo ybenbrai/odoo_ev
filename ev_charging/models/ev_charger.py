@@ -47,20 +47,31 @@ class EvCharger(models.Model):
         required=True,
         tracking=True,
     )
-    user_id = fields.Many2one("res.users", string="Used By", tracking=True)
-    reserved_entry_id = fields.Many2one("ev.charge.queue", string="Reserved For", tracking=True)
+    user_id = fields.Many2one("res.users", string="Used By", readonly=True, tracking=True)
+    reserved_entry_id = fields.Many2one(
+        "ev.charge.queue",
+        string="Reserved For",
+        readonly=True,
+        tracking=True,
+        help="Person whose turn it is on this charger; they must plug in before the reservation ends.",
+    )
     reserved_user_id = fields.Many2one(related="reserved_entry_id.user_id", string="Reserved User")
     reserved_until = fields.Datetime(related="reserved_entry_id.expire_at")
-    session_start = fields.Datetime()
-    session_rfid = fields.Char("Session RFID", groups=MANAGER_GROUP)
-    start_reading = fields.Float()
-    current_reading = fields.Float()
+    session_start = fields.Datetime(readonly=True)
+    session_rfid = fields.Char("Session RFID", readonly=True, groups=MANAGER_GROUP)
+    start_reading = fields.Float(readonly=True)
+    current_reading = fields.Float(readonly=True)
     energy_kwh = fields.Float("Energy (kWh)", compute="_compute_energy_kwh", digits=(16, 2))
     full_since = fields.Datetime()
     full_reminded = fields.Boolean()
-    leaving_at = fields.Datetime("Leaving At", help="The driver announced they leave; the charger is released then.", tracking=True)
+    leaving_at = fields.Datetime(
+        "Leaving At",
+        readonly=True,
+        tracking=True,
+        help="The driver announced they leave; the charger is released then.",
+    )
     leaving_reminded = fields.Boolean()
-    last_sync = fields.Datetime()
+    last_sync = fields.Datetime(readonly=True)
     is_mine = fields.Boolean(compute="_compute_is_mine")
     is_reserved_for_me = fields.Boolean(compute="_compute_is_mine")
     qr_url = fields.Char("QR Code URL", compute="_compute_qr_url")

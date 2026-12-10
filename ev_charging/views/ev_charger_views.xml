@@ -106,14 +106,15 @@
                             <field name="provider"/>
                         </group>
                         <group name="session">
-                            <field name="user_id" widget="many2one_avatar_user"/>
-                            <field name="reserved_entry_id"/>
-                            <field name="session_start"/>
+                            <field name="user_id" widget="many2one_avatar_user" invisible="not user_id"/>
+                            <field name="reserved_entry_id" invisible="not reserved_entry_id"/>
+                            <field name="reserved_until" invisible="not reserved_entry_id"/>
+                            <field name="session_start" invisible="state not in ('charging', 'full')"/>
                             <field name="session_start" widget="ev_charging_timer" string="Charging For" invisible="state not in ('charging', 'full')"/>
                             <field name="leaving_at" invisible="not leaving_at"/>
-                            <field name="session_rfid" groups="ev_charging.ev_charging_group_manager"/>
-                            <field name="energy_kwh"/>
-                            <field name="last_sync"/>
+                            <field name="session_rfid" invisible="not session_rfid" groups="ev_charging.ev_charging_group_manager"/>
+                            <field name="energy_kwh" invisible="state not in ('charging', 'full')"/>
+                            <field name="last_sync" invisible="provider == 'manual'"/>
                         </group>
                     </group>
                 </sheet>

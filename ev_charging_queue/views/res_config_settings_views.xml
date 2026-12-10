@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ev.charging</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="EV Charging" string="EV Charging" name="ev_charging_queue" groups="base.group_system">
+                    <block title="Smappee">
+                        <setting string="API credentials" help="Ask support@smappee.com for a client id/secret">
+                            <div class="row"><label for="ev_smappee_client_id" class="col-lg-4"/><field name="ev_smappee_client_id"/></div>
+                            <div class="row"><label for="ev_smappee_client_secret" class="col-lg-4"/><field name="ev_smappee_client_secret" password="True"/></div>
+                            <div class="row"><label for="ev_smappee_username" class="col-lg-4"/><field name="ev_smappee_username"/></div>
+                            <div class="row"><label for="ev_smappee_password" class="col-lg-4"/><field name="ev_smappee_password" password="True"/></div>
+                        </setting>
+                    </block>
+                    <block title="Queue">
+                        <setting string="Plug-in timeout" help="Minutes the called person has before the next one is called">
+                            <field name="ev_claim_timeout"/>
+                        </setting>
+                        <setting string="Car full reminder" help="Ping the owner when the car has been full this long and people wait">
+                            <field name="ev_full_reminder"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ev_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ev_charging_queue'}</field>
+    </record>
+</odoo>

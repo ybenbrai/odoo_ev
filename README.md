@@ -256,6 +256,10 @@ location, or 90 minutes when there is no history yet. It is an estimate, not a p
 The provider uses the **public Smappee API v3**, read only:
 
 | Call | Use |
+The cron is light on databases that don't use it. It is active only while there are chargers, and
+each run stops at once when there is nothing to do (no synced charger, no pending turn, no
+announced departure, no full car).
+
 |---|---|
 | `POST /dev/v3/oauth2/token` (password grant) | Access token, cached until it expires. Renewed and retried once on a `401`. |
 | `GET /dev/v3/chargingstations/{serial}/sessions?range=…&active=true` | Active session of a charging station (7-day look-back). |

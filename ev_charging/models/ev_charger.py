@@ -104,7 +104,9 @@ class EvCharger(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         self._notify_refresh()
-        return super().create(vals_list)
+        chargers = super().create(vals_list)
+        self._update_cron()
+        return chargers
 
     def write(self, vals):
         if vals.get("active") is False:
@@ -112,7 +114,14 @@ class EvCharger(models.Model):
         res = super().write(vals)
         if vals.get("active") is False:
             self.env["ev.charger"].sudo()._dispatch()
+        if "active" in vals:
+            self._update_cron()
         self._notify_refresh()
+        return res
+
+    def unlink(self):
+        res = super().unlink()
+        self._update_cron()
         return res
 
     @api.ondelete(at_uninstall=False)
@@ -492,7 +501,19 @@ class EvCharger(models.Model):
 
     @api.model
     def _cron_sync(self):
-        """Every minute: sync providers, expire turns, remind full cars, release leavers, dispatch."""
+        """Every minute: sync providers, expire turns, remind full cars, release leavers, dispatch.
+
+        Manual chargers dispatch on every user action, so without synced chargers, pending
+        turns, announced departures or full cars there is nothing to do.
+        """
+        if not (
+            self.search_count(
+                ["|", "|", ("provider", "!=", "manual"), ("leaving_at", "!=", False), ("state", "=", "full")],
+                limit=1,
+            )
+            or self.env["ev.charge.queue"].search_count([("state", "=", "called")], limit=1)
+        ):
+            return
         for charger in self.search([("provider", "!=", "manual")]):
             try:
                 with self.env.cr.savepoint():
@@ -546,6 +567,13 @@ class EvCharger(models.Model):
             charger.full_reminded = True
 
     @api.model
+    def _update_cron(self):
+        """Run the sync cron only while there are active chargers."""
+        cron = self.env.ref("ev_charging.ir_cron_ev_charging_sync", raise_if_not_found=False)
+        active = bool(self.sudo().search_count([], limit=1))
+        if cron and cron.active != active:
+            cron.sudo().active = active
+
     def _notify_refresh(self):
         """Ask open charger and queue views to reload, once per transaction."""
         if self.env.cr.precommit.data.get("ev_charging.refresh"):

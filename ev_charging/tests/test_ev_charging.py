@@ -263,3 +263,13 @@ class TestEvCharging(EvChargingCommon):
         self.join(self.user_1, self.location_a)
         with self.assertRaises(UserError):
             self.join(self.user_1, self.location_b)
+
+    def test_cron_runs_only_with_chargers(self):
+        cron = self.env.ref("ev_charging.ir_cron_ev_charging_sync")
+        chargers = self.env["ev.charger"].search([])
+        self.assertTrue(cron.active)
+        chargers.action_archive()
+        self.assertFalse(cron.active)
+        chargers.action_unarchive()
+        self.assertTrue(cron.active)
+

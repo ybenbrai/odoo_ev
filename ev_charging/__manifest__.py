@@ -3,7 +3,7 @@
     "summary": "Share EV chargers with a fair queue per office",
     "description": """
 Charging
-===========
+========
 Share the electric vehicle chargers of your offices fairly.
 
 * One queue per work location, with charging zones (e.g. P-1, P-2)

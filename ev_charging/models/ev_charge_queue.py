@@ -14,7 +14,7 @@ class EvChargeQueue(models.Model):
     ``action_leave``. Finished entries keep the session history used by the reporting.
     """
     _name = "ev.charge.queue"
-    _description = "EV Charging Queue Entry"
+    _description = "Charging Queue Entry"
     _order = "queued_at, id"
     _rec_name = "user_id"
 

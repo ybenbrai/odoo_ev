@@ -1,8 +1,8 @@
 {
-    "name": "EV Charging",
-    "summary": "Share office EV chargers with a fair queue per work location",
+    "name": "Charging",
+    "summary": "Share EV chargers with a fair queue per office",
     "description": """
-EV Charging
+Charging
 ===========
 Share the electric vehicle chargers of your offices fairly.
 
@@ -14,10 +14,10 @@ Share the electric vehicle chargers of your offices fairly.
 * QR code labels to act from the charger with a phone
 * Reporting: energy, duration and waiting time per employee and per hour
 
-Install a provider module (e.g. EV Charging - Smappee) to sync chargers automatically.
+Install a provider module (e.g. Charging - Smappee) to sync chargers automatically.
 """,
     "version": "1.0",
-    "category": "Human Resources/EV Charging",
+    "category": "Human Resources/Charging",
     "author": "Youness",
     "license": "LGPL-3",
     "depends": ["hr", "mail"],

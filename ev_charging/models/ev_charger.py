@@ -199,7 +199,7 @@ class EvCharger(models.Model):
     def action_sync_now(self):
         """Run the provider sync immediately (managers only)."""
         if not self.env.user.has_group(MANAGER_GROUP):
-            raise AccessError(self.env._("Only EV Charging administrators can sync chargers."))
+            raise AccessError(self.env._("Only Charging administrators can sync chargers."))
         self.env["ev.charger"].sudo()._cron_sync()
 
     def _check_is_mine(self):

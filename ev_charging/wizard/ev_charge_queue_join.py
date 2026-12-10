@@ -4,7 +4,7 @@ from odoo import api, fields, models
 class EvChargeQueueJoin(models.TransientModel):
     """Pick a location when it cannot be guessed from the employee."""
     _name = "ev.charge.queue.join"
-    _description = "Join an EV Charging Queue"
+    _description = "Join an Charging Queue"
 
     location_id = fields.Many2one(
         "hr.work.location",

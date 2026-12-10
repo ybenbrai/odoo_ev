@@ -38,7 +38,7 @@ class EvSmappeeApi(models.AbstractModel):
         if token and time.time() < float(self._get_param("token_expiry") or 0) - 60:
             return token
         if not self._is_configured():
-            raise UserError(self.env._("Smappee credentials are missing in the EV Charging settings."))
+            raise UserError(self.env._("Smappee credentials are missing in the Charging settings."))
         try:
             response = requests.post(f"{SMAPPEE_URL}/v3/oauth2/token", data={
                 "grant_type": "password",

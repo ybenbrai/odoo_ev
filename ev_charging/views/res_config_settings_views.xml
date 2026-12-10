@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="EV Charging" string="EV Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
+                <app data-string="Charging" string="Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
                     <block title="Queue" name="ev_charging_queue">
                         <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">
                             <field name="ev_claim_timeout"/>

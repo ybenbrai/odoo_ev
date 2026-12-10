@@ -6,7 +6,7 @@ class HrWorkLocation(models.Model):
     _inherit = "hr.work.location"
 
     ev_charger_ids = fields.One2many("ev.charger", "location_id", string="EV Chargers")
-    ev_channel_id = fields.Many2one("discuss.channel", string="EV Charging Channel", copy=False)
+    ev_channel_id = fields.Many2one("discuss.channel", string="Charging Channel", copy=False)
     ev_watcher_ids = fields.Many2many(
         "res.users",
         "ev_charging_location_watcher_rel",
@@ -22,7 +22,7 @@ class HrWorkLocation(models.Model):
         location = self.sudo()
         if not location.ev_channel_id:
             location.ev_channel_id = self.env["discuss.channel"].sudo().create({
-                "name": self.env._("EV Charging - %s", location.name),
+                "name": self.env._("Charging - %s", location.name),
                 "channel_type": "channel",
                 "group_public_id": self.env.ref("base.group_user").id,
             })

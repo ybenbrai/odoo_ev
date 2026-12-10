@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="EV Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
+                <page string="Charging" name="ev_charging" groups="ev_charging.ev_charging_group_manager">
                     <group>
                         <field name="ev_card_rfid"/>
                     </group>
@@ -21,7 +21,7 @@
         <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='preferences_page']" position="inside">
-                <group string="EV Charging" name="ev_charging">
+                <group string="Charging" name="ev_charging">
                     <field name="ev_card_rfid" readonly="0"/>
                 </group>
             </xpath>

@@ -1,10 +1,12 @@
-# EV Charging for Odoo 20
+# Charging
+
+**Fair sharing for chargers you share.**
 
 Share office EV chargers fairly. The module replaces "who's next?" messages in chat with a real
 queue per office: it calls the next person automatically, frees chargers that people forgot,
 and pings drivers when their car is full. It can sync with the charging hardware.
 
-<p align="center"><img src="ev_charging/static/description/icon_hi.png" width="120" alt="EV Charging"/></p>
+<p align="center"><img src="ev_charging/static/description/icon_hi.png" width="120" alt="Charging"/></p>
 
 ---
 
@@ -62,7 +64,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 |---|---|---|
 | `ev_charging` | `hr`, `mail` | Core: chargers, zones, queues, notifications, banner, QR labels, reporting. Works on its own in **manual mode** (people use the buttons). |
 | `ev_charging_smappee` | `ev_charging` | Smappee provider: syncs charger state, card RFID and energy from the Smappee cloud. |
-| `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and EV Charging are both installed. |
+| `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and Charging are both installed. |
 
 Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not required).
 
@@ -76,23 +78,23 @@ Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not requ
 ./odoo-bin -d <db> --addons-path=... -i ev_charging_smappee
 ```
 
-Or install **EV Charging** from *Apps* (update the apps list first). Python dependencies: none
+Or install **Charging** from *Apps* (update the apps list first). Python dependencies: none
 beyond Odoo's own (`requests` is already required by Odoo).
 
 ## Configuration
 
-All configuration is under **EV Charging → Configuration** and needs the
-**EV Charging / Administrator** group (admins have it by default).
+All configuration is under **Charging → Configuration** and needs the
+**Charging / Administrator** group (admins have it by default).
 
 ### 1. Work locations
 
 Chargers belong to an HR **work location** (*Employees → Configuration → Work Locations*, or
-*EV Charging → Configuration → Work Locations*). Employees automatically use the queue of the
+*Charging → Configuration → Work Locations*). Employees automatically use the queue of the
 work location on their employee record.
 
 ### 2. Chargers
 
-*EV Charging → Chargers → New*
+*Charging → Chargers → New*
 
 | Field | Example | Notes |
 |---|---|---|
@@ -104,7 +106,7 @@ work location on their employee record.
 
 ### 3. Settings
 
-*EV Charging → Configuration → Settings* (needs the *Administration / Settings* right)
+*Charging → Configuration → Settings* (needs the *Administration / Settings* right)
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -119,7 +121,7 @@ The card used to start a session tells Odoo who is charging. The module looks fo
 this order:
 
 1. on a **Fleet vehicle** (*Fleet → vehicle → Charge Card RFID*), which gives the vehicle's driver;
-2. on the **user** (*My Preferences → EV Charging*, or the user form for admins).
+2. on the **user** (*My Preferences → Charging*, or the user form for admins).
 
 Nobody has to type card numbers: the first time a driver confirms an unknown session with
 *I Plugged In*, the card is **learned** and saved on their only company car, or on their user.
@@ -137,7 +139,7 @@ charger.
 |---|---|---|
 | Charge, and a charger is free | Charger card → **I Plugged In** (or plug in a synced charger) | The charger is yours. A charging session is recorded. |
 | Charge, but all chargers are taken | Banner or menu → **Join the Queue** (or **Join Queue** on a busy charger) | You get a place in your office's queue. The banner shows your position and estimated wait. |
-| Know when it's my turn | Discuss → **EV Charging - \<location\>** | *"@you you can go charge on LLN2 - Charger 3! You have 10 min to plug in."* |
+| Know when it's my turn | Discuss → **Charging - \<location\>** | *"@you you can go charge on LLN2 - Charger 3! You have 10 min to plug in."* |
 | Leave | Charger card → **I'm Leaving Soon** | The next person is told to get ready. The charger is released after the leaving delay. |
 | Free the charger now | Charger card → **I Unplugged** | The next person is called right away. |
 | Be pinged without queueing | Busy charger card → **Notify Me** | You get a ping as soon as a charger is free at your location. |
@@ -191,7 +193,7 @@ Entries are never deleted: finished entries make up the session history (`starte
 
 ### The one-minute cron
 
-`EV Charging: sync chargers and dispatch queues` runs `ev.charger._cron_sync()` every minute:
+`Charging: sync chargers and dispatch queues` runs `ev.charger._cron_sync()` every minute:
 
 1. **Sync** each non-manual charger with its provider. Each charger runs in its own savepoint,
    so one failing charger never blocks the others.
@@ -251,8 +253,8 @@ to them.
 | Who | Can |
 |---|---|
 | **Employee** (`base.group_user`) | See the chargers and queues of their companies. Join or leave the queue, and use the buttons on their own charger. They cannot edit queue entries or chargers directly. |
-| **EV Charging / Administrator** | Create, edit and archive chargers. Act on any charger. Access reporting. |
-| **Settings administrator** | EV Charging settings and Smappee credentials. |
+| **Charging / Administrator** | Create, edit and archive chargers. Act on any charger. Access reporting. |
+| **Settings administrator** | Charging settings and Smappee credentials. |
 
 Access rules use Odoo 20 `ir.access` records, including company isolation. Employees act only
 through checked methods (`action_*`). Every privileged write is done server-side after an explicit

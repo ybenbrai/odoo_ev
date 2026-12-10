@@ -1,6 +1,7 @@
 import { Component, onWillDestroy, onWillStart, proxy } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
+import { formatElapsed, useClock } from "@ev_charging/components/ev_charging_timer";
 
 export class EvChargingBanner extends Component {
     static template = "ev_charging.EvChargingBanner";
@@ -9,6 +10,7 @@ export class EvChargingBanner extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.state = proxy({ status: { type: "none" } });
+        this.clock = useClock();
         const bus = useService("bus_service");
         const reload = () => this.load();
         const unsubscribe = bus.subscribe("ev_charging/refresh", reload);
@@ -19,6 +21,11 @@ export class EvChargingBanner extends Component {
 
     async load() {
         this.state.status = await this.orm.call("ev.charge.queue", "get_my_status", []);
+    }
+
+    get elapsed() {
+        const start = this.state.status.session_start;
+        return start ? formatElapsed(deserializeDateTime(start), this.clock.now) : "";
     }
 
     formatTime(value) {

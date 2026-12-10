@@ -10,8 +10,9 @@
                 'bg-info-subtle': status.type === 'waiting' or status.type === 'watching',
              }">
             <t t-if="status.type === 'charging'">
-                <i class="fa fa-bolt fa-lg"/>
-                <span t-if="!status.full">You're charging on <b t-out="status.charger"/> at <t t-out="status.location"/> · <t t-out="status.duration"/></span>
+                <span t-if="!status.full" class="o_ev_charging_pulse"/>
+                <i t-else="" class="fa fa-battery-full fa-lg"/>
+                <span t-if="!status.full">You're charging on <b t-out="status.charger"/> at <t t-out="status.location"/> · <b class="o_ev_charging_timer" t-out="this.elapsed"/></span>
                 <span t-else="">Your car on <b t-out="status.charger"/> looks full, please move it when you can.</span>
             </t>
             <t t-elif="status.type === 'called'">

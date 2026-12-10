@@ -281,6 +281,9 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual((charger["x"], charger["y"], charger["zone"]), (25.0, 60.0, "P-1"))
         self.assertEqual((charger["state"], charger["user"]), ("charging", self.user_1.name))
         self.assertTrue(charger["is_mine"])
+        self.assertEqual(charger["session_start"], fields.Datetime.to_string(self.charger_a.session_start))
+        status = self.Queue.with_user(self.user_1).get_my_status()
+        self.assertEqual(status["session_start"], charger["session_start"])
         self.assertFalse(locations[self.location_a.id]["can_move"])
         self.assertFalse(locations[self.location_a.id]["image_unique"])
         with self.assertRaises(AccessError):

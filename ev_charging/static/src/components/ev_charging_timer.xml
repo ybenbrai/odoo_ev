@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ev_charging.EvChargingTimerField">
+        <span class="o_ev_charging_timer">
+            <span t-if="this.isCharging" class="o_ev_charging_pulse me-2"/>
+            <t t-out="this.elapsed"/>
+        </span>
+    </t>
+</templates>

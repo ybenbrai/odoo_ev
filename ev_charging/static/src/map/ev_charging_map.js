@@ -6,6 +6,7 @@ import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { EvChargingBanner } from "@ev_charging/components/ev_charging_banner";
+import { formatElapsed, useClock } from "@ev_charging/components/ev_charging_timer";
 
 const GRID_COLUMNS = 6;
 const DRAG_THRESHOLD = 4;
@@ -20,6 +21,7 @@ export class EvChargingMap extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.state = proxy({ locations: [], locationId: false, drag: null });
+        this.clock = useClock();
         this.dragPlan = null;
         this.preventClick = false;
         const bus = useService("bus_service");
@@ -107,6 +109,10 @@ export class EvChargingMap extends Component {
     getChargerStyle(charger, index) {
         const { x, y } = this.getPosition(charger, index);
         return `left: ${x}%; top: ${y}%;`;
+    }
+
+    getElapsed(charger) {
+        return charger.session_start ? formatElapsed(deserializeDateTime(charger.session_start), this.clock.now) : "";
     }
 
     formatTime(value) {

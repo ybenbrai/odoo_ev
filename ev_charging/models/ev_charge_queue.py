@@ -203,7 +203,7 @@ class EvChargeQueue(models.Model):
                 "type": "charging",
                 "charger": charger.display_name,
                 "location": charger.location_id.name,
-                "duration": charger.duration_display or "",
+                "session_start": fields.Datetime.to_string(charger.session_start) if charger.session_start else "",
                 "full": charger.state == "full",
             }
         entries = self.search([("user_id", "=", user.id), ("state", "in", ("waiting", "called"))])

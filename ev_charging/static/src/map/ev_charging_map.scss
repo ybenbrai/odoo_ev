@@ -5,6 +5,16 @@ $o-ev-charging-map-colors: (
     full: $danger,
 );
 
+@keyframes o-ev-charging-map-glow {
+    0%,
+    100% {
+        box-shadow: 0 0 0.25rem rgba($info, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 1.25rem rgba($info, 0.9);
+    }
+}
+
 .o_ev_charging_map {
     .o_ev_charging_map_plan {
         aspect-ratio: 16 / 9;
@@ -28,10 +38,11 @@ $o-ev-charging-map-colors: (
         cursor: pointer;
         color: $white;
         user-select: none;
+        box-shadow: $box-shadow-sm;
         transition: box-shadow 0.15s;
 
         &:hover {
-            box-shadow: $box-shadow !important;
+            box-shadow: $box-shadow;
         }
         &.o_ev_charging_map_movable {
             cursor: grab;
@@ -40,6 +51,9 @@ $o-ev-charging-map-colors: (
             cursor: grabbing;
             opacity: 0.8;
             z-index: 1;
+        }
+        &.o_ev_charging_map_charging {
+            animation: o-ev-charging-map-glow 2.4s ease-in-out infinite;
         }
         &.o_ev_charging_map_mine {
             outline: 3px solid $o-black;
@@ -62,5 +76,11 @@ $o-ev-charging-map-colors: (
         height: 0.75rem;
         border-radius: 50%;
         vertical-align: middle;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_ev_charging_map .o_ev_charging_map_charger.o_ev_charging_map_charging {
+        animation: none;
     }
 }

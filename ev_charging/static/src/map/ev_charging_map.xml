@@ -34,12 +34,13 @@
                              t-on-pointermove="(ev) => this.onPointerMove(ev)"
                              t-on-pointerup="() => this.onPointerUp()">
                             <div t-foreach="this.location.chargers" t-as="charger" t-key="charger.id"
-                                 class="o_ev_charging_map_charger position-absolute d-flex flex-column align-items-center text-center rounded-3 shadow-sm p-2"
+                                 class="o_ev_charging_map_charger position-absolute d-flex flex-column align-items-center text-center rounded-3 p-2"
                                  t-att-class="this.getChargerClass(charger)"
                                  t-att-style="this.getChargerStyle(charger, charger_index)"
                                  t-att-data-charger-id="charger.id"
                                  t-on-pointerdown="(ev) => this.onPointerDown(ev, charger, charger_index)"
                                  t-on-click="() => this.onChargerClick(charger)">
+                                <span t-if="charger.state === 'charging'" class="o_ev_charging_pulse position-absolute top-0 end-0 m-2"/>
                                 <span t-if="charger.zone" class="badge text-bg-light mb-1" t-out="charger.zone"/>
                                 <i class="fa fa-2x" t-att-class="this.getChargerIcon(charger)"/>
                                 <span class="fw-bold text-truncate w-100" t-out="charger.name"/>
@@ -47,7 +48,7 @@
                                 <span t-if="charger.leaving_at" class="small">
                                     <i class="fa fa-sign-out me-1"/><t t-out="this.formatTime(charger.leaving_at)"/>
                                 </span>
-                                <span t-elif="charger.duration" class="small opacity-75" t-out="charger.duration"/>
+                                <span t-elif="charger.session_start" class="small o_ev_charging_timer" t-out="this.getElapsed(charger)"/>
                             </div>
                         </div>
                     </t>

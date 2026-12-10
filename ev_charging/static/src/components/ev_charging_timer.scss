@@ -1,0 +1,31 @@
+@keyframes o-ev-charging-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba($success, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 0.5rem rgba($success, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba($success, 0);
+    }
+}
+
+.o_ev_charging_timer {
+    font-variant-numeric: tabular-nums;
+}
+
+.o_ev_charging_pulse {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    vertical-align: middle;
+    background-color: $success;
+    animation: o-ev-charging-pulse 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_ev_charging_pulse {
+        animation: none;
+    }
+}

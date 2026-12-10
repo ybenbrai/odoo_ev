@@ -54,7 +54,6 @@ class EvCharger(models.Model):
     start_reading = fields.Float()
     current_reading = fields.Float()
     energy_kwh = fields.Float("Energy (kWh)", compute="_compute_energy_kwh", digits=(16, 2))
-    duration_display = fields.Char("Duration", compute="_compute_duration_display")
     full_since = fields.Datetime()
     full_reminded = fields.Boolean()
     leaving_at = fields.Datetime("Leaving At", help="The driver announced they leave; the charger is released then.")
@@ -77,16 +76,6 @@ class EvCharger(models.Model):
             charger.energy_kwh = (
                 max(charger.current_reading - charger.start_reading, 0.0) if charger.current_reading else 0.0
             )
-
-    @api.depends("session_start", "state")
-    def _compute_duration_display(self):
-        now = fields.Datetime.now()
-        for charger in self:
-            if charger.session_start and charger.state in ("charging", "full"):
-                minutes = int((now - charger.session_start).total_seconds() // 60)
-                charger.duration_display = f"{minutes // 60}h{minutes % 60:02d}"
-            else:
-                charger.duration_display = False
 
     @api.depends_context("uid")
     @api.depends("user_id", "reserved_entry_id")
@@ -595,7 +584,8 @@ class EvCharger(models.Model):
                         "state": charger.state,
                         "user": charger.user_id.name or "",
                         "reserved_user": charger.reserved_user_id.name or "",
-                        "duration": charger.duration_display or "",
+                        "session_start": fields.Datetime.to_string(charger.session_start)
+                        if charger.state in ("charging", "full") and charger.session_start else "",
                         "leaving_at": fields.Datetime.to_string(charger.leaving_at) if charger.leaving_at else "",
                         "is_mine": charger.is_mine or charger.is_reserved_for_me,
                         "x": charger.map_position_x,

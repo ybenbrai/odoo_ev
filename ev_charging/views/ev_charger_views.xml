@@ -31,7 +31,7 @@
                             until <field name="reserved_until" widget="datetime"/>
                         </div>
                         <div invisible="state not in ('charging', 'full')" class="text-muted mt-1">
-                            <field name="duration_display"/> · <field name="energy_kwh"/> kWh
+                            <field name="session_start" widget="ev_charging_timer"/> · <field name="energy_kwh"/> kWh
                         </div>
                         <div invisible="not leaving_at" class="text-warning mt-1">
                             <i class="fa fa-sign-out me-1" title="Leaving"/>Leaving at <field name="leaving_at" widget="datetime" options="{'show_date': False}"/>
@@ -109,6 +109,7 @@
                             <field name="user_id" widget="many2one_avatar_user"/>
                             <field name="reserved_entry_id"/>
                             <field name="session_start"/>
+                            <field name="session_start" widget="ev_charging_timer" string="Charging For" invisible="state not in ('charging', 'full')"/>
                             <field name="leaving_at" invisible="not leaving_at"/>
                             <field name="session_rfid" groups="ev_charging.ev_charging_group_manager"/>
                             <field name="energy_kwh"/>

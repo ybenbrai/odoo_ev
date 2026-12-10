@@ -1,4 +1,4 @@
-import { onWillUnmount } from "@odoo/owl";
+import { onWillDestroy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { KanbanController } from "@web/views/kanban/kanban_controller";
@@ -13,7 +13,7 @@ function useEvChargingRefresh(controller) {
     const reload = () => controller.model.load();
     const unsubscribe = bus.subscribe("ev_charging/refresh", reload);
     bus.start();
-    onWillUnmount(unsubscribe);
+    onWillDestroy(unsubscribe);
 }
 
 export class EvChargerKanbanController extends KanbanController {

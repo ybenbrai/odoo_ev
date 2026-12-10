@@ -1,4 +1,4 @@
-import { Component, onWillStart, onWillUnmount, proxy, useProps } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
 import { registry } from "@web/core/registry";
@@ -25,7 +25,7 @@ export class EvChargingMap extends Component {
         const bus = useService("bus_service");
         const unsubscribe = bus.subscribe("ev_charging/refresh", () => this.load());
         bus.start();
-        onWillUnmount(unsubscribe);
+        onWillDestroy(unsubscribe);
         onWillStart(() => this.load());
     }
 

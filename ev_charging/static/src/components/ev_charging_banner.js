@@ -1,4 +1,4 @@
-import { Component, onWillStart, onWillUnmount, proxy } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, proxy } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
 
@@ -13,7 +13,7 @@ export class EvChargingBanner extends Component {
         const reload = () => this.load();
         const unsubscribe = bus.subscribe("ev_charging/refresh", reload);
         bus.start();
-        onWillUnmount(unsubscribe);
+        onWillDestroy(unsubscribe);
         onWillStart(() => this.load());
     }
 

@@ -4,7 +4,7 @@
         <field name="name">ev.charge.queue.view.list</field>
         <field name="model">ev.charge.queue</field>
         <field name="arch" type="xml">
-            <list create="false" decoration-warning="state == 'called'" decoration-bf="is_mine">
+            <list js_class="ev_charge_queue_list" create="false" decoration-warning="state == 'called'" decoration-bf="is_mine">
                 <field name="is_mine" column_invisible="1"/>
                 <field name="position"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
@@ -12,7 +12,11 @@
                 <field name="state" widget="badge"/>
                 <field name="charger_id"/>
                 <field name="queued_at"/>
-                <field name="expire_at"/>
+                <field name="expire_at" optional="show"/>
+                <field name="started_at" optional="hide"/>
+                <field name="energy_kwh" optional="hide" sum="Total"/>
+                <field name="duration_minutes" optional="hide"/>
+                <field name="wait_minutes" optional="hide"/>
                 <button name="action_leave" type="object" string="Leave Queue" icon="fa-sign-out"
                         invisible="not is_mine or state not in ('waiting', 'called')"/>
             </list>
@@ -30,8 +34,48 @@
                 <filter name="history" string="History" domain="[('state', 'in', ('done', 'expired', 'cancelled'))]"/>
                 <separator/>
                 <filter name="mine" string="Mine" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="started_at" string="Charging Date" date="started_at"/>
+                <filter name="groupby_user" string="Employee" context="{'group_by': 'user_id'}"/>
+                <filter name="groupby_hour" string="Hour of Day" context="{'group_by': 'started_at:hour_number'}"/>
                 <filter name="groupby_location" string="Location" context="{'group_by': 'location_id'}"/>
             </search>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_view_pivot" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.pivot</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="arch" type="xml">
+            <pivot string="Charging Sessions" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="started_at" interval="month" type="col"/>
+                <field name="energy_kwh" type="measure"/>
+                <field name="duration_minutes" type="measure"/>
+                <field name="wait_minutes" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_view_graph" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.graph</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="arch" type="xml">
+            <graph string="Charging Sessions" type="bar" sample="1">
+                <field name="started_at" interval="hour_number"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_action_report" model="ir.actions.act_window">
+        <field name="name">Charging Sessions</field>
+        <field name="res_model">ev.charge.queue</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('started_at', '!=', False)]</field>
+        <field name="context">{'search_default_groupby_location': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No charging sessions yet</p>
+            <p>Energy, durations and waiting times appear here once people start charging.</p>
         </field>
     </record>
 

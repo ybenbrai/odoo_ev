@@ -15,6 +15,7 @@ SESSION_LOOKBACK_MS = 7 * 24 * 3600 * 1000
 
 
 class EvSmappeeApi(models.AbstractModel):
+    """Thin client for the public Smappee API v3 (OAuth password grant)."""
     _name = "ev.smappee.api"
     _description = "Smappee API Client"
 
@@ -32,6 +33,7 @@ class EvSmappeeApi(models.AbstractModel):
 
     @api.model
     def _get_token(self):
+        """Return a valid access token, logging in again when the cached one expired."""
         token = self._get_param("token")
         if token and time.time() < float(self._get_param("token_expiry") or 0) - 60:
             return token

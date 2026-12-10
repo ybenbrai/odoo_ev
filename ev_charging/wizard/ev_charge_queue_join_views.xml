@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charge_queue_join_view_form" model="ir.ui.view">
+        <field name="name">ev.charge.queue.join.view.form</field>
+        <field name="model">ev.charge.queue.join</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="available_location_ids" invisible="1"/>
+                    <field name="location_id" options="{'no_create': True, 'no_open': True}" placeholder="Where do you want to charge?"/>
+                </group>
+                <footer>
+                    <button name="action_join" type="object" string="Join" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

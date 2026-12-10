@@ -11,6 +11,7 @@ STATUS_MAP = {
 
 
 class EvCharger(models.Model):
+    """Smappee provider: sessions are read from the Smappee cloud."""
     _inherit = "ev.charger"
 
     provider = fields.Selection(selection_add=[("smappee", "Smappee")], ondelete={"smappee": "set default"})
@@ -23,6 +24,7 @@ class EvCharger(models.Model):
     )
 
     def _fetch_session(self):
+        """Translate the active Smappee session into the generic session format."""
         if self.provider != "smappee":
             return super()._fetch_session()
         raw = self.env["ev.smappee.api"]._get_active_session(self.smappee_serial_number)

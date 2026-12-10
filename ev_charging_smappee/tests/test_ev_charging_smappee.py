@@ -1,5 +1,7 @@
+from datetime import timedelta
 from unittest.mock import Mock, patch
 
+from odoo import fields
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
@@ -15,7 +17,10 @@ class TestEvChargingSmappee(EvChargingCommon):
         cls.charger_a.write({"provider": "smappee", "smappee_serial_number": "6000000001"})
 
     def sync(self, raw_session):
-        with patch.object(type(self.env["ev.smappee.api"]), "_get_active_session", return_value=raw_session):
+        def fake_session(serial_number):
+            return raw_session if serial_number == "6000000001" else None
+
+        with patch.object(type(self.env["ev.smappee.api"]), "_get_active_session", side_effect=fake_session):
             self.env["ev.charger"]._cron_sync()
 
     def test_smappee_session_lifecycle(self):
@@ -70,3 +75,16 @@ class TestEvChargingSmappee(EvChargingCommon):
             api = self.env["ev.smappee.api"]
             with patch.object(type(api), "_get_token", return_value="T"):
                 self.assertIsNone(api._get_active_session("6000000001"))
+
+    def test_leaving_soon_waits_for_unplug(self):
+        self.user_1.ev_card_rfid = "CARD-1"
+        session = {"status": "CHARGING", "rfid": "CARD-1", "from": 1765370000000}
+        self.sync(session)
+        self.charger_a.with_user(self.user_1).action_leaving_soon()
+        self.charger_a.leaving_at = fields.Datetime.now() - timedelta(seconds=1)
+        self.sync(session)
+        self.assertEqual(self.charger_a.state, "charging", "Still plugged in: not released")
+        self.assertTrue(self.charger_a.leaving_reminded)
+        self.assertIn("still plugged in", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.sync(None)
+        self.assertEqual(self.charger_a.state, "free")

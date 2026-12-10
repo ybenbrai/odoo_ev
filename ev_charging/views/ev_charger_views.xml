@@ -4,13 +4,16 @@
         <field name="name">ev.charger.view.kanban</field>
         <field name="model">ev.charger</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="location_id" records_draggable="false" group_create="false" quick_create="false">
+            <kanban js_class="ev_charger_kanban" default_group_by="location_id" records_draggable="false" group_create="false" quick_create="false">
                 <field name="is_mine"/>
                 <field name="is_reserved_for_me"/>
                 <templates>
                     <t t-name="card">
                         <div class="d-flex justify-content-between">
-                            <field name="name" class="fw-bold fs-5"/>
+                            <div>
+                                <field name="zone" class="badge text-bg-secondary me-1" invisible="not zone"/>
+                                <field name="name" class="fw-bold fs-5"/>
+                            </div>
                             <field name="state" widget="badge"
                                    decoration-success="state == 'free'"
                                    decoration-warning="state == 'reserved'"
@@ -30,14 +33,20 @@
                         <div invisible="state not in ('charging', 'full')" class="text-muted mt-1">
                             <field name="duration_display"/> · <field name="energy_kwh"/> kWh
                         </div>
+                        <div invisible="not leaving_at" class="text-warning mt-1">
+                            <i class="fa fa-sign-out me-1" title="Leaving"/>Leaving at <field name="leaving_at" widget="datetime" options="{'show_date': False}"/>
+                        </div>
                         <footer class="mt-2">
                             <button name="action_start_charging" type="object" string="I Plugged In" class="btn btn-primary btn-sm"
                                     invisible="not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id)"/>
-                            <button name="action_leaving_soon" type="object" string="Leaving in 2 min" class="btn btn-secondary btn-sm"
-                                    invisible="not is_mine"/>
+                            <button name="action_leaving_soon" type="object" string="I'm Leaving Soon" class="btn btn-secondary btn-sm"
+                                    invisible="not is_mine or leaving_at"/>
                             <button name="action_release" type="object" string="I Unplugged" class="btn btn-secondary btn-sm"
                                     invisible="not is_mine"/>
                             <button name="action_join_queue" type="object" string="Join Queue" class="btn btn-link btn-sm"
+                                    invisible="state == 'free' or is_mine or is_reserved_for_me"/>
+                            <button name="action_notify_when_free" type="object" string="Notify Me" class="btn btn-link btn-sm"
+                                    title="Get a ping when a charger frees up here, without joining the queue"
                                     invisible="state == 'free' or is_mine or is_reserved_for_me"/>
                         </footer>
                     </t>
@@ -57,6 +66,7 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="location_id"/>
+                <field name="zone" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="show"/>
                 <field name="provider"/>
                 <field name="state" widget="badge"/>
@@ -73,6 +83,14 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="action_start_charging" type="object" string="I Plugged In" class="btn-primary"
+                            invisible="not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id)"/>
+                    <button name="action_leaving_soon" type="object" string="I'm Leaving Soon" invisible="not is_mine or leaving_at"/>
+                    <button name="action_release" type="object" string="I Unplugged" invisible="not is_mine"/>
+                    <button name="action_join_queue" type="object" string="Join Queue"
+                            invisible="state == 'free' or is_mine or is_reserved_for_me"/>
+                    <field name="is_mine" invisible="1"/>
+                    <field name="is_reserved_for_me" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -83,6 +101,7 @@
                     <group>
                         <group name="config">
                             <field name="location_id"/>
+                            <field name="zone" placeholder="e.g. LLN1"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="provider"/>
                         </group>
@@ -90,6 +109,7 @@
                             <field name="user_id" widget="many2one_avatar_user"/>
                             <field name="reserved_entry_id"/>
                             <field name="session_start"/>
+                            <field name="leaving_at" invisible="not leaving_at"/>
                             <field name="session_rfid" groups="ev_charging.ev_charging_group_manager"/>
                             <field name="energy_kwh"/>
                             <field name="last_sync"/>
@@ -107,11 +127,13 @@
             <search>
                 <field name="name"/>
                 <field name="location_id"/>
+                <field name="zone"/>
                 <field name="user_id"/>
                 <filter name="free" string="Free" domain="[('state', '=', 'free')]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="groupby_location" string="Location" context="{'group_by': 'location_id'}"/>
+                <filter name="groupby_zone" string="Zone" context="{'group_by': 'zone'}"/>
             </search>
         </field>
     </record>
@@ -119,6 +141,7 @@
     <record id="ev_charger_action" model="ir.actions.act_window">
         <field name="name">Chargers</field>
         <field name="res_model">ev.charger</field>
+        <field name="path">ev-chargers</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Add your first EV charger</p>

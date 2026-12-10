@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charger_report_qr_label" model="ir.actions.report">
+        <field name="name">Charger QR Labels</field>
+        <field name="model">ev.charger</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ev_charging.report_ev_charger_qr_label</field>
+        <field name="print_report_name">'QR Labels - %s' % object.location_id.name</field>
+        <field name="binding_model_id" ref="model_ev_charger"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('ev_charging_group_manager'))]"/>
+    </record>
+
+    <template id="report_ev_charger_qr_label">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="charger">
+                    <div style="display: inline-block; page-break-inside: avoid; width: 250pt; margin: 10pt; padding: 10pt; border: 1pt solid black; border-radius: 8pt; text-align: center;">
+                        <div style="font-size: 22pt; font-weight: bold;" t-out="charger.display_name"/>
+                        <div style="font-size: 11pt;" t-out="charger.location_id.name"/>
+                        <div t-field="charger.qr_url"
+                             t-options="{'widget': 'barcode', 'symbology': 'QR', 'width': 400, 'height': 400, 'img_style': 'width: 180pt; height: 180pt;'}"/>
+                        <div style="font-size: 11pt;">Scan to plug in, leave or join the queue</div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

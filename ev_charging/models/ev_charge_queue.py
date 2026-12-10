@@ -1,10 +1,18 @@
+import math
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 ACTIVE_STATES = ("waiting", "called", "charging")
+DEFAULT_SESSION_MINUTES = 90
 
 
 class EvChargeQueue(models.Model):
+    """A person's place in the queue of a work location, and later their charging session.
+
+    Entries are never edited by employees directly: they go through ``action_join`` and
+    ``action_leave``. Finished entries keep the session history used by the reporting.
+    """
     _name = "ev.charge.queue"
     _description = "EV Charging Queue Entry"
     _order = "queued_at, id"
@@ -28,8 +36,43 @@ class EvChargeQueue(models.Model):
     charger_id = fields.Many2one("ev.charger", index="btree_not_null")
     called_at = fields.Datetime()
     expire_at = fields.Datetime("Plug In Before")
+    started_at = fields.Datetime("Charging Started")
+    ended_at = fields.Datetime("Charging Ended")
+    energy_kwh = fields.Float("Energy (kWh)", digits=(16, 2))
+    wait_minutes = fields.Integer("Wait (min)", compute="_compute_minutes", store=True, aggregator="avg")
+    duration_minutes = fields.Integer("Duration (min)", compute="_compute_minutes", store=True, aggregator="avg")
     position = fields.Integer(compute="_compute_position")
     is_mine = fields.Boolean(compute="_compute_is_mine")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        now = fields.Datetime.now()
+        for vals in vals_list:
+            if vals.get("state") == "charging":
+                vals.setdefault("started_at", now)
+        self.env["ev.charger"]._notify_refresh()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self.env["ev.charger"]._notify_refresh()
+        now = fields.Datetime.now()
+        if vals.get("state") == "charging":
+            res = True
+            for entry in self:
+                res &= super(EvChargeQueue, entry).write({**vals, "started_at": entry.started_at or now})
+            return res
+        if vals.get("state") == "done":
+            vals = {**vals, "ended_at": vals.get("ended_at") or now}
+        return super().write(vals)
+
+    @api.depends("queued_at", "started_at", "ended_at")
+    def _compute_minutes(self):
+        for entry in self:
+            start = entry.started_at
+            entry.wait_minutes = int((start - entry.queued_at).total_seconds() // 60) if start else 0
+            entry.duration_minutes = (
+                int((entry.ended_at - start).total_seconds() // 60) if start and entry.ended_at else 0
+            )
 
     @api.depends("state", "queued_at", "location_id")
     def _compute_position(self):
@@ -49,34 +92,45 @@ class EvChargeQueue(models.Model):
 
     @api.model
     def _next_waiting(self, location):
+        """Return the first waiting entry of ``location``."""
         return self.search([("state", "=", "waiting"), ("location_id", "=", location.id)], limit=1)
 
     @api.model
     def _get_default_location(self):
-        chargers = self.env["ev.charger"].search([])
-        location = self.env.user.work_location_id
-        if location in chargers.location_id:
-            return location
-        if len(chargers.location_id) == 1:
-            return chargers.location_id
-        raise UserError(self.env._("Use 'Join queue' on a charger of your location."))
+        """Return the user's work location if it has chargers, or the only location that has some."""
+        locations = self.env["ev.charger"].search([]).location_id
+        if self.env.user.work_location_id in locations:
+            return self.env.user.work_location_id
+        return locations if len(locations) == 1 else self.env["hr.work.location"]
 
     @api.model
     def action_join(self, location_id=False):
+        """Join the queue of ``location_id`` (default: the user's location).
+
+        Returns the location picker when the location cannot be guessed.
+        """
+        if self.search_count([("user_id", "=", self.env.uid), ("state", "in", ACTIVE_STATES)]) or self.env[
+            "ev.charger"
+        ].sudo().search_count([("user_id", "=", self.env.uid)]):
+            raise UserError(self.env._("You are already in a queue or charging."))
         if location_id:
             location = self.env["hr.work.location"].browse(location_id).exists()
         else:
             location = self._get_default_location()
+            if not location:
+                return {
+                    "type": "ir.actions.act_window",
+                    "name": self.env._("Join the Queue"),
+                    "res_model": "ev.charge.queue.join",
+                    "view_mode": "form",
+                    "target": "new",
+                }
         if (
             not location
             or location.company_id not in self.env.companies
             or not self.env["ev.charger"].search_count([("location_id", "=", location.id)])
         ):
             raise UserError(self.env._("There is no EV charger queue at this location."))
-        if self.search_count([("user_id", "=", self.env.uid), ("state", "in", ACTIVE_STATES)]) or self.env[
-            "ev.charger"
-        ].sudo().search_count([("user_id", "=", self.env.uid)]):
-            raise UserError(self.env._("You are already in a queue or charging."))
         entry = self.sudo().create({"user_id": self.env.uid, "location_id": location.id}).sudo(False)
         self.env["ev.charger"].sudo()._dispatch()
         if entry.state == "waiting":
@@ -88,6 +142,7 @@ class EvChargeQueue(models.Model):
         return self.env["ir.actions.act_window"]._for_xml_id("ev_charging.ev_charge_queue_action")
 
     def action_leave(self):
+        """Leave the queue; a pending reservation goes to the next person."""
         if not self.env.user.has_group("ev_charging.ev_charging_group_manager") and any(
             entry.user_id != self.env.user for entry in self
         ):
@@ -99,3 +154,75 @@ class EvChargeQueue(models.Model):
         self.sudo().write({"state": "cancelled"})
         chargers.write({"state": "free", "reserved_entry_id": False})
         self.env["ev.charger"].sudo()._dispatch()
+
+    # ------------------------------------------------------------
+    # MY STATUS (banner)
+    # ------------------------------------------------------------
+
+    @api.model
+    def _get_average_session_minutes(self, location):
+        done = self.sudo().search(
+            [("location_id", "=", location.id), ("state", "=", "done"), ("duration_minutes", ">", 0)],
+            order="ended_at desc",
+            limit=30,
+        )
+        return sum(done.mapped("duration_minutes")) / len(done) if done else DEFAULT_SESSION_MINUTES
+
+    @api.model
+    def _estimate_wait_minutes(self, entry):
+        """Estimate the wait of ``entry`` from the running sessions and the average duration."""
+        chargers = self.env["ev.charger"].sudo().search([("location_id", "=", entry.location_id.id)])
+        if not chargers:
+            return 0
+        average = self._get_average_session_minutes(entry.location_id)
+        now = fields.Datetime.now()
+        remaining = sorted(
+            max(average - (now - charger.session_start).total_seconds() / 60, 5)
+            if charger.state in ("charging", "full") and charger.session_start
+            else 0
+            for charger in chargers
+        )
+        rounds, slot = divmod(entry.position - 1, len(remaining))
+        return math.ceil(remaining[slot] + rounds * average)
+
+    @api.model
+    def get_my_status(self):
+        """Return the current user's situation for the status banner."""
+        user = self.env.user
+        charger = self.env["ev.charger"].search([("user_id", "=", user.id)], limit=1)
+        if charger:
+            return {
+                "type": "charging",
+                "charger": charger.display_name,
+                "location": charger.location_id.name,
+                "duration": charger.duration_display or "",
+                "full": charger.state == "full",
+            }
+        entry = self.search([("user_id", "=", user.id), ("state", "in", ("waiting", "called"))], limit=1)
+        if entry.state == "called":
+            return {
+                "type": "called",
+                "charger": entry.charger_id.display_name,
+                "location": entry.location_id.name,
+                "expire_at": fields.Datetime.to_string(entry.expire_at),
+                "entry_id": entry.id,
+            }
+        if entry:
+            return {
+                "type": "waiting",
+                "position": entry.position,
+                "location": entry.location_id.name,
+                "wait_minutes": self._estimate_wait_minutes(entry),
+                "entry_id": entry.id,
+            }
+        watched = self.env["hr.work.location"].sudo().search([("ev_watcher_ids", "in", user.id)], limit=1)
+        if watched:
+            return {"type": "watching", "location": watched.name}
+        return {"type": "none"}
+
+    @api.model
+    def action_stop_watching(self):
+        """Stop being pinged when a charger frees up."""
+        locations = self.env["hr.work.location"].sudo().search([("ev_watcher_ids", "in", self.env.uid)])
+        locations.write({"ev_watcher_ids": [(3, self.env.uid)]})
+        self.env["ev.charger"]._notify_refresh()

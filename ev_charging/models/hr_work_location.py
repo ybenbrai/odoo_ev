@@ -2,12 +2,22 @@ from odoo import fields, models
 
 
 class HrWorkLocation(models.Model):
+    """Each work location has its own chargers, queue and Discuss channel."""
     _inherit = "hr.work.location"
 
     ev_charger_ids = fields.One2many("ev.charger", "location_id", string="EV Chargers")
     ev_channel_id = fields.Many2one("discuss.channel", string="EV Charging Channel", copy=False)
+    ev_watcher_ids = fields.Many2many(
+        "res.users",
+        "ev_charging_location_watcher_rel",
+        "location_id",
+        "user_id",
+        string="Notify When Free",
+        copy=False,
+    )
 
     def _ev_get_channel(self):
+        """Return the location's EV channel, creating it on first use."""
         self.ensure_one()
         location = self.sudo()
         if not location.ev_channel_id:

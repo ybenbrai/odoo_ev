@@ -12,14 +12,22 @@ MANAGER_GROUP = "ev_charging.ev_charging_group_manager"
 
 
 class EvCharger(models.Model):
+    """A physical EV charger at a work location.
+
+    The ``state`` follows the driver's journey: ``free`` -> ``reserved`` (the next person in the
+    queue was called) -> ``charging`` -> ``full`` (the car stopped drawing power) -> ``free``.
+    Providers (see ``_fetch_session``) keep the state in sync with the real hardware; manual
+    chargers rely on the buttons.
+    """
     _name = "ev.charger"
     _description = "EV Charger"
-    _order = "location_id, sequence, id"
+    _order = "location_id, zone, sequence, id"
 
     name = fields.Char(required=True)
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
     location_id = fields.Many2one("hr.work.location", required=True, index=True)
+    zone = fields.Char(help="Charging area within the work location, e.g. LLN1. Shown in every ping.")
     company_id = fields.Many2one(related="location_id.company_id", store=True, index=True)
     provider = fields.Selection(
         [("manual", "Manual")],
@@ -49,9 +57,17 @@ class EvCharger(models.Model):
     duration_display = fields.Char("Duration", compute="_compute_duration_display")
     full_since = fields.Datetime()
     full_reminded = fields.Boolean()
+    leaving_at = fields.Datetime("Leaving At", help="The driver announced they leave; the charger is released then.")
+    leaving_reminded = fields.Boolean()
     last_sync = fields.Datetime()
     is_mine = fields.Boolean(compute="_compute_is_mine")
     is_reserved_for_me = fields.Boolean(compute="_compute_is_mine")
+    qr_url = fields.Char("QR Code URL", compute="_compute_qr_url")
+
+    @api.depends("name", "zone")
+    def _compute_display_name(self):
+        for charger in self:
+            charger.display_name = f"{charger.zone} - {charger.name}" if charger.zone else charger.name
 
     @api.depends("start_reading", "current_reading")
     def _compute_energy_kwh(self):
@@ -77,9 +93,18 @@ class EvCharger(models.Model):
             charger.is_mine = charger.user_id == self.env.user
             charger.is_reserved_for_me = charger.reserved_entry_id.user_id == self.env.user
 
+    def _compute_qr_url(self):
+        for charger in self:
+            charger.qr_url = f"{charger.get_base_url()}/odoo/ev-chargers/{charger.id}" if charger.id else False
+
     # ------------------------------------------------------------
     # CRUD
     # ------------------------------------------------------------
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._notify_refresh()
+        return super().create(vals_list)
 
     def write(self, vals):
         if vals.get("active") is False:
@@ -87,6 +112,7 @@ class EvCharger(models.Model):
         res = super().write(vals)
         if vals.get("active") is False:
             self.env["ev.charger"].sudo()._dispatch()
+        self._notify_refresh()
         return res
 
     @api.ondelete(at_uninstall=False)
@@ -98,17 +124,22 @@ class EvCharger(models.Model):
     # ------------------------------------------------------------
 
     def action_join_queue(self):
+        """Join the queue of this charger's location."""
         self.ensure_one()
         return self.env["ev.charge.queue"].action_join(self.location_id.id)
 
     def action_start_charging(self):
+        """Mark the charger as used by the current user (or the reserved one, for managers).
+
+        On a session started by an unknown card, this claims it and learns the card.
+        """
         self.ensure_one()
         user = self.env.user
         is_manager = user.has_group(MANAGER_GROUP)
         if self.state in ("charging", "full"):
             if self.user_id and not self.is_mine:
                 raise UserError(self.env._(
-                    "%(charger)s is already used by %(user)s.", charger=self.name, user=self.user_id.name,
+                    "%(charger)s is already used by %(user)s.", charger=self.display_name, user=self.user_id.name,
                 ))
             self._check_not_charging_elsewhere(user)
             self.sudo()._claim(user)
@@ -116,51 +147,71 @@ class EvCharger(models.Model):
         if self.state == "reserved" and not self.is_reserved_for_me:
             if not is_manager:
                 raise UserError(self.env._(
-                    "%(charger)s is reserved for %(user)s.", charger=self.name, user=self.reserved_user_id.name,
+                    "%(charger)s is reserved for %(user)s.", charger=self.display_name, user=self.reserved_user_id.name,
                 ))
             user = self.reserved_user_id
         self._check_not_charging_elsewhere(user)
         self.sudo()._start_session(user, {"start": fields.Datetime.now()})
 
     def action_leaving_soon(self):
+        """Announce that the driver leaves; the charger is released after the leaving delay."""
         self.ensure_one()
         self._check_is_mine()
+        delay = self._get_leaving_delay()
+        self.sudo().write({
+            "leaving_at": fields.Datetime.now() + timedelta(minutes=delay),
+            "leaving_reminded": False,
+        })
         next_entry = self.env["ev.charge.queue"].sudo()._next_waiting(self.location_id)
         if next_entry:
             body = self.env._(
-                "%(user)s is leaving %(charger)s in 2 min, get ready %(mention)s!",
+                "%(user)s is leaving %(charger)s in %(minutes)s min, get ready %(mention)s!",
                 user=self.env.user.name,
-                charger=self.name,
+                charger=self.display_name,
+                minutes=delay,
                 mention=self._get_mention(next_entry.user_id),
             )
         else:
             body = self.env._(
-                "%(user)s is leaving %(charger)s in 2 min, nobody is waiting.",
+                "%(user)s is leaving %(charger)s in %(minutes)s min, nobody is waiting.",
                 user=self.env.user.name,
-                charger=self.name,
+                charger=self.display_name,
+                minutes=delay,
             )
         self.sudo()._notify_location(self.location_id, body, next_entry.user_id)
 
+    def action_notify_when_free(self):
+        """Ask to be pinged when a charger of this location frees up, without queueing."""
+        self.ensure_one()
+        free = self.search([("location_id", "=", self.location_id.id), ("state", "=", "free")], limit=1)
+        if free:
+            raise UserError(self.env._("%s is free right now, go for it!", free.display_name))
+        self.location_id.sudo().ev_watcher_ids = [(4, self.env.uid)]
+        self._notify_refresh()
+
     def action_release(self):
+        """The driver unplugged: free the charger and call the next person."""
         self.ensure_one()
         self._check_is_mine()
         self.sudo()._reset()
         self.env["ev.charger"].sudo()._dispatch()
 
     def action_sync_now(self):
+        """Run the provider sync immediately (managers only)."""
         if not self.env.user.has_group(MANAGER_GROUP):
             raise AccessError(self.env._("Only EV Charging administrators can sync chargers."))
         self.env["ev.charger"].sudo()._cron_sync()
 
     def _check_is_mine(self):
         if not self.is_mine and not self.env.user.has_group(MANAGER_GROUP):
-            raise UserError(self.env._("You are not the one using %s.", self.name))
+            raise UserError(self.env._("You are not the one using %s.", self.display_name))
 
     def _check_not_charging_elsewhere(self, user):
+        """Prevent one person from using two chargers."""
         other = self.sudo().search([("user_id", "=", user.id), ("id", "!=", self.id)], limit=1)
         if other:
             raise UserError(self.env._(
-                "%(user)s is already using %(charger)s.", user=user.name, charger=other.name,
+                "%(user)s is already using %(charger)s.", user=user.name, charger=other.display_name,
             ))
 
     # ------------------------------------------------------------
@@ -214,8 +265,14 @@ class EvCharger(models.Model):
         stale = self.search([("reserved_entry_id", "in", entries.ids), ("id", "!=", self.id)])
         stale.write({"state": "free", "reserved_entry_id": False})
         entries.write({"state": "charging", "charger_id": self.id})
+        return entries
 
     def _start_session(self, user, session, extra_vals=None):
+        """Put the charger in ``charging`` for ``user`` and close the matching queue entry.
+
+        If someone else than the called person plugged in, the called person goes back to the
+        top of the queue.
+        """
         self.ensure_one()
         entry = self.reserved_entry_id
         if entry.state != "called":
@@ -226,7 +283,7 @@ class EvCharger(models.Model):
                 self.location_id,
                 self.env._(
                     "%(charger)s was taken by %(user)s, %(mention)s you keep your place at the top.",
-                    charger=self.name,
+                    charger=self.display_name,
                     user=user.name,
                     mention=self._get_mention(entry.user_id),
                 ),
@@ -235,8 +292,13 @@ class EvCharger(models.Model):
             entry = self.env["ev.charge.queue"]
         if entry:
             entry.write({"state": "charging", "charger_id": self.id})
-        elif user:
-            self._take_user_entries(user)
+        elif user and not self._take_user_entries(user):
+            self.env["ev.charge.queue"].create({
+                "user_id": user.id,
+                "location_id": self.location_id.id,
+                "charger_id": self.id,
+                "state": "charging",
+            })
         self.write({
             "state": "charging",
             "user_id": user.id,
@@ -249,13 +311,22 @@ class EvCharger(models.Model):
         })
 
     def _claim(self, user):
+        """Attach a session without known driver to ``user`` and learn the card used."""
         self.ensure_one()
-        self._take_user_entries(user)
+        if not self._take_user_entries(user):
+            self.env["ev.charge.queue"].create({
+                "user_id": user.id,
+                "location_id": self.location_id.id,
+                "charger_id": self.id,
+                "state": "charging",
+            })
         self.user_id = user
         self._learn_card(user)
 
     def _end_session_vals(self):
         return {
+            "leaving_at": False,
+            "leaving_reminded": False,
             "state": "free",
             "user_id": False,
             "reserved_entry_id": False,
@@ -268,9 +339,11 @@ class EvCharger(models.Model):
         }
 
     def _end_session(self):
-        self.env["ev.charge.queue"].search(
-            [("charger_id", "in", self.ids), ("state", "=", "charging")],
-        ).write({"state": "done"})
+        """Close the running session: the queue entry is ``done`` and the charger ``free``."""
+        for charger in self:
+            self.env["ev.charge.queue"].search(
+                [("charger_id", "=", charger.id), ("state", "=", "charging")],
+            ).write({"state": "done", "energy_kwh": charger.energy_kwh})
         self.write(self._end_session_vals())
 
     def _reset(self):
@@ -281,6 +354,7 @@ class EvCharger(models.Model):
         self._end_session()
 
     def _apply_session(self, session):
+        """Update the charger from a provider session (see ``_fetch_session``)."""
         self.ensure_one()
         self.last_sync = fields.Datetime.now()
         if not session:
@@ -306,23 +380,61 @@ class EvCharger(models.Model):
                     self.env._(
                         "%(mention)s your car on %(charger)s looks full (%(energy).1f kWh).",
                         mention=self._get_mention(self.user_id),
-                        charger=self.name,
+                        charger=self.display_name,
                         energy=self.energy_kwh,
                     ),
                     self.user_id,
                 )
 
     @api.model
+    def _get_leaving_delay(self):
+        """Minutes between 'I'm leaving soon' and the automatic release."""
+        return max(self.env["ir.config_parameter"].sudo().get_int("ev_charging.leaving_delay", 2), 0) or 2
+
+    @api.model
+    def _release_leaving(self):
+        """Free chargers whose driver announced they leave, once the announced time is over.
+
+        Synced chargers are only freed by their provider: if the car is still plugged in,
+        the driver is reminded once to unplug it.
+        """
+        chargers = self.search([
+            ("state", "in", ("charging", "full")),
+            ("leaving_at", "!=", False),
+            ("leaving_at", "<=", fields.Datetime.now()),
+        ])
+        manual = chargers.filtered(lambda c: c.provider == "manual")
+        manual._end_session()
+        for charger in (chargers - manual).filtered(lambda c: not c.leaving_reminded and c.user_id):
+            charger._notify_location(
+                charger.location_id,
+                self.env._(
+                    "%(mention)s your car is still plugged in on %(charger)s, please unplug it, someone may be waiting.",
+                    mention=self._get_mention(charger.user_id),
+                    charger=charger.display_name,
+                ),
+                charger.user_id,
+            )
+            charger.leaving_reminded = True
+
+    @api.model
     def _get_claim_timeout(self):
+        """Minutes the called person has to plug in."""
         return max(self.env["ir.config_parameter"].sudo().get_int("ev_charging.claim_timeout", 10), 0) or 10
 
     @api.model
     def _dispatch(self):
+        """Call the first waiting person of each location for every free charger.
+
+        Locations with a free charger and nobody waiting ping their watchers instead.
+        """
         Queue = self.env["ev.charge.queue"]
         timeout = self._get_claim_timeout()
+        idle_locations = self.env["hr.work.location"]
         for charger in self.search([("state", "=", "free")]):
             entry = Queue._next_waiting(charger.location_id)
             if not entry:
+                idle_locations |= charger.location_id
                 continue
             now = fields.Datetime.now()
             entry.write({
@@ -337,14 +449,27 @@ class EvCharger(models.Model):
                 self.env._(
                     "%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to plug in.",
                     mention=self._get_mention(entry.user_id),
-                    charger=charger.name,
+                    charger=charger.display_name,
                     minutes=timeout,
                 ),
                 entry.user_id,
             )
+        for location in idle_locations.filtered("ev_watcher_ids"):
+            watchers = location.ev_watcher_ids
+            self._notify_location(
+                location,
+                self.env._(
+                    "%(mentions)s a charger is free at %(location)s!",
+                    mentions=Markup(" ").join(self._get_mention(user) for user in watchers),
+                    location=location.name,
+                ),
+                watchers,
+            )
+            location.ev_watcher_ids = [(5, 0, 0)]
 
     @api.model
     def _cron_sync(self):
+        """Every minute: sync providers, expire turns, remind full cars, release leavers, dispatch."""
         for charger in self.search([("provider", "!=", "manual")]):
             try:
                 with self.env.cr.savepoint():
@@ -355,10 +480,12 @@ class EvCharger(models.Model):
                 _logger.exception("EV charger %s sync crashed", charger.name)
         self._expire_reservations()
         self._remind_full()
+        self._release_leaving()
         self._dispatch()
 
     @api.model
     def _expire_reservations(self):
+        """Give the turn to the next person when the called one did not plug in on time."""
         self.search([("state", "=", "reserved"), ("reserved_entry_id", "=", False)]).write({"state": "free"})
         expired = self.env["ev.charge.queue"].search([
             ("state", "=", "called"),
@@ -376,6 +503,7 @@ class EvCharger(models.Model):
 
     @api.model
     def _remind_full(self):
+        """Ask the driver to move a full car, once, when someone is waiting."""
         minutes = max(self.env["ir.config_parameter"].sudo().get_int("ev_charging.full_reminder", 15), 0) or 15
         limit = fields.Datetime.now() - timedelta(minutes=minutes)
         chargers = self.search([("state", "=", "full"), ("full_reminded", "=", False), ("full_since", "<", limit)])
@@ -387,7 +515,7 @@ class EvCharger(models.Model):
                 self.env._(
                     "%(mention)s your car on %(charger)s has been full for %(minutes)s min, please move it.",
                     mention=self._get_mention(charger.user_id),
-                    charger=charger.name,
+                    charger=charger.display_name,
                     minutes=minutes,
                 ),
                 charger.user_id,
@@ -395,7 +523,16 @@ class EvCharger(models.Model):
             charger.full_reminded = True
 
     @api.model
+    def _notify_refresh(self):
+        """Ask open charger and queue views to reload, once per transaction."""
+        if self.env.cr.precommit.data.get("ev_charging.refresh"):
+            return
+        self.env.cr.precommit.data["ev_charging.refresh"] = True
+        self.env["bus.bus"].sudo()._sendone(self.env.ref("base.group_user"), "ev_charging/refresh", {})
+
+    @api.model
     def _get_mention(self, user):
+        """Return a Discuss @mention of ``user``."""
         return Markup('<a href="#" data-oe-model="res.partner" data-oe-id="%s" class="o_mail_redirect">@%s</a>') % (
             user.partner_id.id,
             user.name,
@@ -403,6 +540,7 @@ class EvCharger(models.Model):
 
     @api.model
     def _notify_location(self, location, body, users=None):
+        """Post ``body`` in the location's EV channel and notify ``users``."""
         users = users or self.env["res.users"]
         location._ev_get_channel().message_post(
             body=body,

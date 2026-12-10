@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ev_charging.EvChargingBanner">
+        <t t-set="status" t-value="this.state.status"/>
+        <div class="o_ev_charging_banner d-flex align-items-center gap-3 px-3 py-2 border-bottom"
+             t-att-class="{
+                'bg-success-subtle': status.type === 'charging' and !status.full,
+                'bg-danger-subtle': status.type === 'charging' and status.full,
+                'bg-warning-subtle': status.type === 'called',
+                'bg-info-subtle': status.type === 'waiting' or status.type === 'watching',
+             }">
+            <t t-if="status.type === 'charging'">
+                <i class="fa fa-bolt fa-lg"/>
+                <span t-if="!status.full">You're charging on <b t-out="status.charger"/> at <t t-out="status.location"/> · <t t-out="status.duration"/></span>
+                <span t-else="">Your car on <b t-out="status.charger"/> looks full, please move it when you can.</span>
+            </t>
+            <t t-elif="status.type === 'called'">
+                <i class="fa fa-bell fa-lg"/>
+                <span>Your turn! Go to <b t-out="status.charger"/> at <t t-out="status.location"/>, plug in before <b t-out="this.formatTime(status.expire_at)"/>.</span>
+                <button class="btn btn-link btn-sm ms-auto" t-on-click="() => this.leaveQueue()">Give up my turn</button>
+            </t>
+            <t t-elif="status.type === 'waiting'">
+                <i class="fa fa-hourglass-half fa-lg"/>
+                <span>You're <b>#<t t-out="status.position"/></b> at <t t-out="status.location"/> · about <b><t t-out="status.wait_minutes"/> min</b> wait</span>
+                <button class="btn btn-link btn-sm ms-auto" t-on-click="() => this.leaveQueue()">Leave queue</button>
+            </t>
+            <t t-elif="status.type === 'watching'">
+                <i class="fa fa-eye fa-lg"/>
+                <span>We'll ping you as soon as a charger is free at <t t-out="status.location"/>.</span>
+                <button class="btn btn-link btn-sm ms-auto" t-on-click="() => this.stopWatching()">Stop</button>
+            </t>
+            <t t-else="">
+                <i class="fa fa-plug fa-lg text-muted"/>
+                <span class="text-muted">You're not charging or waiting.</span>
+                <button class="btn btn-primary btn-sm ms-auto" t-on-click="() => this.joinQueue()">Join the Queue</button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="ev_charging.EvChargerKanbanRenderer" t-inherit="web.KanbanRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_kanban_renderer')]" position="before">
+            <EvChargingBanner/>
+        </xpath>
+    </t>
+</templates>

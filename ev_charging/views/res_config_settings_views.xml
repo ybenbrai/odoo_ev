@@ -11,6 +11,9 @@
                         <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">
                             <field name="ev_claim_timeout"/>
                         </setting>
+                        <setting string="Leaving Delay" help="After 'I'm leaving', the charger is released after this many minutes. Synced chargers wait for the car to be unplugged and remind the driver.">
+                            <field name="ev_leaving_delay"/>
+                        </setting>
                         <setting string="Car Full Reminder" help="Ping the driver when the car has been full this long and people are waiting">
                             <field name="ev_full_reminder"/>
                         </setting>

@@ -106,6 +106,21 @@ class TestEvCharging(EvChargingCommon):
         with self.assertRaises(UserError):
             self.charger_b.with_user(self.user_1).action_start_charging()
 
+    def test_join_without_known_location_asks_for_it(self):
+        self.env["hr.employee"].search([("user_id", "=", self.user_1.id)]).work_location_id = False
+        action = self.Queue.with_user(self.user_1).action_join()
+        self.assertEqual(action["res_model"], "ev.charge.queue.join")
+        wizard = self.env["ev.charge.queue.join"].with_user(self.user_1).create({"location_id": self.location_b.id})
+        self.assertIn(self.location_a, wizard.available_location_ids)
+        wizard.action_join()
+        self.assertEqual(self.charger_b.reserved_user_id, self.user_1)
+
+    def test_already_charging_message_comes_first(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.env["hr.employee"].search([("user_id", "=", self.user_1.id)]).work_location_id = False
+        with self.assertRaisesRegex(UserError, "already in a queue or charging"):
+            self.Queue.with_user(self.user_1).action_join()
+
     def test_cannot_join_location_without_chargers(self):
         empty = self.env["hr.work.location"].create({"name": "Empty", "address_id": self.env.company.partner_id.id})
         with self.assertRaises(UserError):
@@ -149,3 +164,65 @@ class TestEvCharging(EvChargingCommon):
     def test_sync_now_is_for_managers(self):
         with self.assertRaises(AccessError):
             self.charger_a.with_user(self.user_1).action_sync_now()
+
+    def test_qr_label_and_refresh(self):
+        self.assertTrue(self.charger_a.qr_url.endswith(f"/odoo/ev-chargers/{self.charger_a.id}"))
+        report = self.env.ref("ev_charging.ev_charger_report_qr_label")
+        self.assertEqual(report.binding_model_id.model, "ev.charger")
+        self.env["bus.bus"].sudo().search([]).unlink()
+        self.join(self.user_1)
+        self.env.cr.precommit.run()
+        self.assertTrue(self.env["bus.bus"].sudo().search([("message", "ilike", "ev_charging/refresh")]))
+
+    def test_session_history_and_status(self):
+        Queue = self.Queue.with_user(self.user_1)
+        self.assertEqual(Queue.get_my_status()["type"], "none")
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "charging")])
+        self.assertTrue(entry.started_at, "Charging without queueing still records a session")
+        self.assertEqual(Queue.get_my_status()["type"], "charging")
+
+        self.join(self.user_2)
+        self.join(self.user_3)
+        status = self.Queue.with_user(self.user_3).get_my_status()
+        self.assertEqual((status["type"], status["position"]), ("waiting", 2))
+        self.assertGreater(status["wait_minutes"], self.Queue.with_user(self.user_2).get_my_status()["wait_minutes"])
+
+        self.charger_a.write({"start_reading": 10.0, "current_reading": 17.5})
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertEqual(entry.state, "done")
+        self.assertAlmostEqual(entry.energy_kwh, 7.5)
+        self.assertTrue(entry.ended_at)
+        self.assertEqual(self.Queue.with_user(self.user_2).get_my_status()["type"], "called")
+
+    def test_notify_when_free(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.charger_a.with_user(self.user_2).action_notify_when_free()
+        self.assertEqual(self.Queue.with_user(self.user_2).get_my_status()["type"], "watching")
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertFalse(self.location_a.ev_watcher_ids)
+        message = self.location_a.ev_channel_id.message_ids[0]
+        self.assertIn(self.user_2.partner_id, message.partner_ids)
+        with self.assertRaises(UserError):
+            self.charger_b.with_user(self.user_2).action_notify_when_free()
+
+    def test_leaving_soon_releases_manual_charger(self):
+        self.env["ir.config_parameter"].set_int("ev_charging.leaving_delay", 5)
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry_2 = self.join(self.user_2)
+        self.charger_a.with_user(self.user_1).action_leaving_soon()
+        self.assertIn("in 5 min", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.env["ev.charger"]._cron_sync()
+        self.assertEqual(self.charger_a.state, "charging", "Not released before the announced time")
+        self.charger_a.leaving_at = fields.Datetime.now() - timedelta(seconds=1)
+        self.env["ev.charger"]._cron_sync()
+        self.assertEqual(self.charger_a.state, "reserved")
+        self.assertEqual(entry_2.state, "called")
+        self.assertFalse(self.charger_a.leaving_at)
+
+    def test_zone_in_pings(self):
+        self.charger_a.zone = "LLN2"
+        self.assertEqual(self.charger_a.display_name, "LLN2 - A1")
+        self.join(self.user_1)
+        self.assertIn("LLN2 - A1", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertEqual(self.Queue.with_user(self.user_1).get_my_status()["charger"], "LLN2 - A1")

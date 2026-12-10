@@ -273,3 +273,15 @@ class TestEvCharging(EvChargingCommon):
         chargers.action_unarchive()
         self.assertTrue(cron.active)
 
+    def test_map_data(self):
+        self.charger_a.write({"map_position_x": 25.0, "map_position_y": 60.0, "zone": "P-1"})
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        locations = {location["id"]: location for location in self.env["ev.charger"].with_user(self.user_1).get_map_data()}
+        charger = locations[self.location_a.id]["chargers"][0]
+        self.assertEqual((charger["x"], charger["y"], charger["zone"]), (25.0, 60.0, "P-1"))
+        self.assertEqual((charger["state"], charger["user"]), ("charging", self.user_1.name))
+        self.assertTrue(charger["is_mine"])
+        self.assertFalse(locations[self.location_a.id]["can_move"])
+        self.assertFalse(locations[self.location_a.id]["image_unique"])
+        with self.assertRaises(AccessError):
+            self.charger_a.with_user(self.user_2).write({"map_position_x": 10.0})

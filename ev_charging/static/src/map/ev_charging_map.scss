@@ -1,0 +1,66 @@
+$o-ev-charging-map-colors: (
+    free: $success,
+    reserved: $warning,
+    charging: $info,
+    full: $danger,
+);
+
+.o_ev_charging_map {
+    .o_ev_charging_map_plan {
+        aspect-ratio: 16 / 9;
+        max-height: 75vh;
+        margin: 0 auto;
+        touch-action: none;
+        background-color: $o-gray-100;
+        background-image: radial-gradient($o-gray-300 1px, transparent 1px);
+        background-size: 24px 24px;
+
+        &.o_ev_charging_map_has_image {
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    }
+
+    .o_ev_charging_map_charger {
+        width: 7.5rem;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        color: $white;
+        user-select: none;
+        transition: box-shadow 0.15s;
+
+        &:hover {
+            box-shadow: $box-shadow !important;
+        }
+        &.o_ev_charging_map_movable {
+            cursor: grab;
+        }
+        &.o_ev_charging_map_dragging {
+            cursor: grabbing;
+            opacity: 0.8;
+            z-index: 1;
+        }
+        &.o_ev_charging_map_mine {
+            outline: 3px solid $o-black;
+            outline-offset: 2px;
+        }
+    }
+
+    @each $state, $color in $o-ev-charging-map-colors {
+        .o_ev_charging_map_charger.o_ev_charging_map_#{$state} {
+            background-color: $color;
+        }
+        .o_ev_charging_map_dot.o_ev_charging_map_#{$state} {
+            background-color: $color;
+        }
+    }
+
+    .o_ev_charging_map_dot {
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+        vertical-align: middle;
+    }
+}

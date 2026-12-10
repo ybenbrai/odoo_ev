@@ -63,6 +63,8 @@ class EvCharger(models.Model):
     is_mine = fields.Boolean(compute="_compute_is_mine")
     is_reserved_for_me = fields.Boolean(compute="_compute_is_mine")
     qr_url = fields.Char("QR Code URL", compute="_compute_qr_url")
+    map_position_x = fields.Float("Map Position X", help="Horizontal position on the location map, in % of its width.")
+    map_position_y = fields.Float("Map Position Y", help="Vertical position on the location map, in % of its height.")
 
     @api.depends("name", "zone")
     def _compute_display_name(self):
@@ -573,6 +575,37 @@ class EvCharger(models.Model):
         active = bool(self.sudo().search_count([], limit=1))
         if cron and cron.active != active:
             cron.sudo().active = active
+
+    @api.model
+    def get_map_data(self):
+        """Return the locations and chargers shown by the map view, in the user's access rights."""
+        chargers = self.search([])
+        can_move = self.env.user.has_group(MANAGER_GROUP)
+        return [
+            {
+                "id": location.id,
+                "name": location.name,
+                "image_unique": location.ev_map_image and str(location.sudo().write_date.timestamp()),
+                "can_move": can_move,
+                "chargers": [
+                    {
+                        "id": charger.id,
+                        "name": charger.name,
+                        "zone": charger.zone or "",
+                        "state": charger.state,
+                        "user": charger.user_id.name or "",
+                        "reserved_user": charger.reserved_user_id.name or "",
+                        "duration": charger.duration_display or "",
+                        "leaving_at": fields.Datetime.to_string(charger.leaving_at) if charger.leaving_at else "",
+                        "is_mine": charger.is_mine or charger.is_reserved_for_me,
+                        "x": charger.map_position_x,
+                        "y": charger.map_position_y,
+                    }
+                    for charger in location_chargers
+                ],
+            }
+            for location, location_chargers in chargers.grouped("location_id").items()
+        ]
 
     def _notify_refresh(self):
         """Ask open charger and queue views to reload, once per transaction."""

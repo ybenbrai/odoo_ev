@@ -66,6 +66,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | **"I'm leaving soon"** | Tells the next person to get ready. The charger is released automatically after a configurable delay. If the car is still plugged in at that time, the driver is reminded to unplug. |
 | **Car full reminder** | When the car stops drawing power and people are waiting, the driver is asked to move it. |
 | **Notify me** | Get pinged when a charger frees up, without joining the queue. |
+| **Map view** | Each location as a floor plan, like the restaurant floor plan of Point of Sale: chargers in green (free), orange (reserved), blue (charging) and red (car full), with the driver's name and the time they leave. Administrators drag the chargers into place on a photo or drawing of the parking. |
 | **Live status banner** | *"You're #2 in Brussels · about 35 min wait"*, *"Your turn! Plug in before 18:42"*, *"You're charging on P-1 - Charger 1 · 1h20"*. All screens refresh live through the Odoo bus. |
 | **QR labels** | Print a label for each charger. Scanning it with a phone opens the charger with its buttons (*I plugged in*, *I'm leaving soon*, *I unplugged*, *Join queue*). |
 | **Hardware sync** | With a provider module, the state, the driver (charge card RFID) and the energy are read from the charger every minute. |
@@ -164,7 +165,18 @@ this order:
 Nobody has to type card numbers: the first time a driver confirms an unknown session with
 *I Plugged In*, the card is **learned** and saved on their only company car, or on their user.
 
-### 6. QR labels
+### 6. Map
+
+*Charging → Map* shows every location as a plan. To make it match the real parking:
+
+1. upload a **Parking Plan** image on the work location (a drawing or an aerial photo);
+2. open the map and **drag each charger** to its spot (administrators only). Positions are saved
+   at once, in % of the plan, so they stay right on every screen size.
+
+Without an image, the chargers are laid out on a grid. Clicking a charger opens it with its usual
+buttons.
+
+### 7. QR labels
 
 Select chargers in the list view, then *Print → Charger QR Labels*. Stick each label on its
 charger.
@@ -244,6 +256,10 @@ Entries are never deleted: finished entries make up the session history (`starte
 Every user action also dispatches right away, so manual chargers don't have to wait for the
 cron.
 
+The cron is light on databases that don't use it. It is active only while there are chargers, and
+each run stops at once when there is nothing to do (no synced charger, no pending turn, no
+announced departure, no full car).
+
 ### Wait estimate
 
 For the *n*-th person at a location with *c* chargers, the estimate takes the remaining time of
@@ -256,10 +272,6 @@ location, or 90 minutes when there is no history yet. It is an estimate, not a p
 The provider uses the **public Smappee API v3**, read only:
 
 | Call | Use |
-The cron is light on databases that don't use it. It is active only while there are chargers, and
-each run stops at once when there is nothing to do (no synced charger, no pending turn, no
-announced departure, no full car).
-
 |---|---|
 | `POST /dev/v3/oauth2/token` (password grant) | Access token, cached until it expires. Renewed and retried once on a `401`. |
 | `GET /dev/v3/chargingstations/{serial}/sessions?range=…&active=true` | Active session of a charging station (7-day look-back). |
@@ -341,13 +353,13 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet --stop-after-init
 ```
 
-The suite has 40 tests:
+The suite has 42 tests:
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
 - **Fleet:** driver from vehicle, partner-only driver, card learning, pool cars.
-- **UI tour:** status banner, Join and Leave from the browser (needs headless Chrome).
+- **UI tours:** status banner, Join and Leave from the browser; map colours and click-through (need headless Chrome).
 
 Code style: Odoo's `ruff` configuration.
 
@@ -358,7 +370,7 @@ ev_charging/
 ├── models/
 │   ├── ev_charger.py           # charger, state machine, dispatch, cron, provider hooks
 │   ├── ev_charge_queue.py      # queue entries, session history, status banner data
-│   ├── hr_work_location.py     # per-location channel and watchers
+│   ├── hr_work_location.py     # per-location channel, watchers and parking plan
 │   ├── res_users.py            # charge card, allowed locations, access policy check
 │   ├── res_company.py          # access policy and max queues per company
 │   └── res_config_settings.py  # delays
@@ -367,7 +379,7 @@ ev_charging/
 ├── report/                     # QR labels
 ├── security/                   # groups and ir.access rules
 ├── data/                       # cron
-├── static/src/                 # live-refresh views and the status banner (Owl)
+├── static/src/                 # live-refresh views, status banner and map (Owl)
 ├── static/tests/tours/         # UI tour
 └── tests/
 ev_charging_smappee/
@@ -394,7 +406,6 @@ ev_charging_fleet/
 
 ## Roadmap
 
-- Map view of each parking, with chargers placed on a floor plan (like the POS floor plan).
 - Import the charge cards already whitelisted in Smappee, and auto-discover the charging stations.
 - OCPP provider, to support any charger brand.
 - Estimated battery % from the car model's battery capacity and a "charge until" target.

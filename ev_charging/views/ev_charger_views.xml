@@ -148,4 +148,10 @@
             <p>Link each charger to a work location so every office gets its own queue.</p>
         </field>
     </record>
+
+    <record id="ev_charging_map_action" model="ir.actions.client">
+        <field name="name">Charger Map</field>
+        <field name="tag">ev_charging.map</field>
+        <field name="path">ev-map</field>
+    </record>
 </odoo>

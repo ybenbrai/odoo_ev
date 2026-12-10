@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ev_charging.EvChargingMap">
+        <div class="o_action o_ev_charging_map">
+            <Layout display="{ controlPanel: {} }">
+                <EvChargingBanner/>
+                <div class="p-3">
+                    <div t-if="!this.state.locations.length" class="o_view_nocontent">
+                        <div class="o_nocontent_help">
+                            <p class="o_view_nocontent_smiling_face">No charger yet</p>
+                            <p>Add chargers to a work location to see them on the map.</p>
+                        </div>
+                    </div>
+                    <t t-else="">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <button t-foreach="this.state.locations" t-as="location" t-key="location.id"
+                                    class="btn"
+                                    t-att-class="location.id === this.state.locationId ? 'btn-primary' : 'btn-secondary'"
+                                    t-on-click="() => this.selectLocation(location.id)"
+                                    t-out="location.name"/>
+                            <div class="ms-auto d-flex flex-wrap gap-3 small">
+                                <span t-foreach="this.legend" t-as="item" t-key="item.state">
+                                    <span class="o_ev_charging_map_dot me-1" t-att-class="'o_ev_charging_map_' + item.state"/>
+                                    <t t-out="item.label"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div t-if="this.location.can_move" class="text-muted small mb-2">
+                            <i class="fa fa-arrows me-1"/>Drag the chargers to place them on the plan. Add a parking plan on the work location.
+                        </div>
+                        <div class="o_ev_charging_map_plan position-relative rounded border"
+                             t-att-class="{ 'o_ev_charging_map_has_image': this.location.image_unique }"
+                             t-att-style="this.planStyle"
+                             t-on-pointermove="(ev) => this.onPointerMove(ev)"
+                             t-on-pointerup="() => this.onPointerUp()">
+                            <div t-foreach="this.location.chargers" t-as="charger" t-key="charger.id"
+                                 class="o_ev_charging_map_charger position-absolute d-flex flex-column align-items-center text-center rounded-3 shadow-sm p-2"
+                                 t-att-class="this.getChargerClass(charger)"
+                                 t-att-style="this.getChargerStyle(charger, charger_index)"
+                                 t-att-data-charger-id="charger.id"
+                                 t-on-pointerdown="(ev) => this.onPointerDown(ev, charger, charger_index)"
+                                 t-on-click="() => this.onChargerClick(charger)">
+                                <span t-if="charger.zone" class="badge text-bg-light mb-1" t-out="charger.zone"/>
+                                <i class="fa fa-2x" t-att-class="this.getChargerIcon(charger)"/>
+                                <span class="fw-bold text-truncate w-100" t-out="charger.name"/>
+                                <span class="small text-truncate w-100" t-out="charger.user || charger.reserved_user || this.stateLabels[charger.state]"/>
+                                <span t-if="charger.leaving_at" class="small">
+                                    <i class="fa fa-sign-out me-1"/><t t-out="this.formatTime(charger.leaving_at)"/>
+                                </span>
+                                <span t-elif="charger.duration" class="small opacity-75" t-out="charger.duration"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>

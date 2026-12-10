@@ -12,6 +12,12 @@ class HrWorkLocation(models.Model):
         help="When charging is restricted to the employee's own work location, "
         "employees of other locations can still charge here.",
     )
+    ev_map_image = fields.Image(
+        "Parking Plan",
+        max_width=1920,
+        max_height=1920,
+        help="Background of the charger map, e.g. a drawing or a photo of the parking seen from above.",
+    )
     ev_watcher_ids = fields.Many2many(
         "res.users",
         "ev_charging_location_watcher_rel",

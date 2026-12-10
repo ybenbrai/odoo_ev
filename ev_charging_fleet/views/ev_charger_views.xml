@@ -19,8 +19,8 @@
         <field name="inherit_id" ref="ev_charging.ev_charger_view_form"/>
         <field name="arch" type="xml">
             <field name="user_id" position="after">
-                <field name="vehicle_id" groups="fleet.fleet_group_user"/>
-                <field name="vehicle_name"/>
+                <field name="vehicle_id" invisible="not vehicle_id" groups="fleet.fleet_group_user"/>
+                <field name="vehicle_name" invisible="not vehicle_name" groups="!fleet.fleet_group_user"/>
             </field>
         </field>
     </record>

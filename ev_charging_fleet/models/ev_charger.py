@@ -5,8 +5,8 @@ class EvCharger(models.Model):
     """Identify drivers from the charge card stored on their company car."""
     _inherit = "ev.charger"
 
-    vehicle_id = fields.Many2one("fleet.vehicle", groups="fleet.fleet_group_user")
-    vehicle_name = fields.Char("Car")
+    vehicle_id = fields.Many2one("fleet.vehicle", readonly=True, groups="fleet.fleet_group_user")
+    vehicle_name = fields.Char("Car", readonly=True, help="Name of the session's car, for people without Fleet access.")
 
     def _find_owner(self, rfid):
         user, extra_vals = super()._find_owner(rfid)

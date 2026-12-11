@@ -15,20 +15,21 @@ and pings drivers when their car is full. It can sync with the charging hardware
 1. [Why](#why)
 2. [Features](#features)
 3. [Modules](#modules)
-4. [Installation](#installation)
-5. [Configuration](#configuration)
-6. [Daily use](#daily-use)
-7. [How it works](#how-it-works)
-8. [Smappee integration](#smappee-integration)
-9. [Fleet integration](#fleet-integration)
-10. [Costs, billing and sustainability](#costs-billing-and-sustainability)
-11. [Other integrations](#other-integrations)
-12. [Security](#security)
-13. [Adding another charger brand](#adding-another-charger-brand)
-14. [Testing](#testing)
-15. [Code structure](#code-structure)
-16. [Known limitations](#known-limitations)
-17. [Roadmap](#roadmap)
+4. [Versions and repositories](#versions-and-repositories)
+5. [Installation](#installation)
+6. [Configuration](#configuration)
+7. [Daily use](#daily-use)
+8. [How it works](#how-it-works)
+9. [Smappee integration](#smappee-integration)
+10. [Fleet integration](#fleet-integration)
+11. [Costs, billing and sustainability](#costs-billing-and-sustainability)
+12. [Other integrations](#other-integrations)
+13. [Security](#security)
+14. [Adding another charger brand](#adding-another-charger-brand)
+15. [Testing](#testing)
+16. [Code structure](#code-structure)
+17. [Known limitations](#known-limitations)
+18. [Roadmap](#roadmap)
 
 ---
 
@@ -97,7 +98,31 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 
 Every integration is optional: switch it on in *Charging → Configuration → Settings → Integrations*.
 
-Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not required).
+Odoo versions: **17.0, 18.0, 19.0 and 20.0** (one branch each, see below). Edition: Community or Enterprise (Enterprise is only needed for Payroll).
+
+## Versions and repositories
+
+| Branch | Odoo | Tests | Notes |
+|---|---|---|---|
+| `main` | 20.0 | 65 | Development branch; new work lands here first. |
+| `20.0` | 20.0 | 65 | Store release. |
+| `19.0` | 19.0 | 66 | Owl 2 web client; payroll deduction uses a payslip input type. |
+| `18.0` | 18.0 | 66 | Same as 19.0, with SQL constraints, an app category instead of a privilege, and contracts in Payroll. |
+| `17.0` | 17.0 | 66 | Same as 18.0, with tree views, classic URLs (`/web#action=…`) and no bus unsubscribe. |
+
+Test counts include the two UI tours. 19.0, 18.0 and 17.0 have one more test than 20.0: employees setting their own charge card.
+Odoo 17 and 18 do not run on Python 3.13 or later: use Python 3.12.
+
+| Repository | Content | Licence |
+|---|---|---|
+| [`odoo_ev`](https://github.com/ybenbrai/odoo_ev) (this one) | Free version, internal presentation and development | LGPL-3 on `main` |
+| [`odoo_ev_store`](https://github.com/ybenbrai/odoo_ev_store) | Odoo Apps Store release, branches `17.0` to `20.0` | OPL-1, €179 one-time per version |
+| [`charging-odoo-store`](https://github.com/ybenbrai/charging-odoo-store) | Sales website, [ybenbrai.github.io/charging-odoo-store](https://ybenbrai.github.io/charging-odoo-store/) | |
+
+Release a fix on a version: commit it on the version branch here, then `git push store <branch>`
+(`store` = `git@github.com:ybenbrai/odoo_ev_store.git`). Only `odoo_ev_store` is shared with the
+Odoo Apps Store (`online-odoo`).
+
 
 ## Installation
 
@@ -414,7 +439,7 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --stop-after-init
 ```
 
-The suite has 65 tests (63 without the UI tours):
+On `main` and `20.0` the suite has 65 tests (63 without the UI tours); on 17.0 to 19.0 it has 66:
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.
@@ -474,8 +499,8 @@ ev_charging_hr_holidays/        # skip people on time off
   companies in a multi-company database.
 - **Estimated energy:** for manual chargers, power × time overestimates sessions where the car was
   full before it was unplugged. Use a synced charger for exact billing.
-- **Payroll:** the deduction rule must exist in the employees' salary structure; localizations name
-  it differently, so it is chosen in the settings.
+- **Payroll:** localizations name their deduction differently, so it is chosen in the settings: a salary rule
+  of the employees' structure on 20.0, a payslip input type (deducted by a rule of the structure) on 17.0 to 19.0.
 - **Free charger in the first minute:** a charger freed by the provider can be taken by anyone in
   the minute before the next person is called.
 

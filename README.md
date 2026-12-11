@@ -17,20 +17,21 @@ and pings drivers when their car is full. It can sync with the charging hardware
 1. [Why](#why)
 2. [Features](#features)
 3. [Modules](#modules)
-4. [Installation](#installation)
-5. [Configuration](#configuration)
-6. [Daily use](#daily-use)
-7. [How it works](#how-it-works)
-8. [Smappee integration](#smappee-integration)
-9. [Fleet integration](#fleet-integration)
-10. [Costs, billing and sustainability](#costs-billing-and-sustainability)
-11. [Other integrations](#other-integrations)
-12. [Security](#security)
-13. [Adding another charger brand](#adding-another-charger-brand)
-14. [Testing](#testing)
-15. [Code structure](#code-structure)
-16. [Known limitations](#known-limitations)
-17. [Roadmap](#roadmap)
+4. [Supported versions](#supported-versions)
+5. [Installation](#installation)
+6. [Configuration](#configuration)
+7. [Daily use](#daily-use)
+8. [How it works](#how-it-works)
+9. [Smappee integration](#smappee-integration)
+10. [Fleet integration](#fleet-integration)
+11. [Costs, billing and sustainability](#costs-billing-and-sustainability)
+12. [Other integrations](#other-integrations)
+13. [Security](#security)
+14. [Adding another charger brand](#adding-another-charger-brand)
+15. [Testing](#testing)
+16. [Code structure](#code-structure)
+17. [Known limitations](#known-limitations)
+18. [Roadmap](#roadmap)
 
 ---
 
@@ -99,7 +100,20 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 
 Every integration is optional: switch it on in *Charging → Configuration → Settings → Integrations*.
 
-Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not required).
+Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is only needed for Payroll).
+
+## Supported versions
+
+Charging is available for Odoo **17.0, 18.0, 19.0 and 20.0**, one release per version with the same features.
+Each release is ported to that version's framework and passes the full test suite on it.
+
+| Odoo | Payroll deduction set in the settings | Tests |
+|---|---|---|
+| 20.0 | a salary rule of the structure | 65 |
+| 19.0 | a payslip input type | 66 |
+| 18.0 | a payslip input type | 66 |
+| 17.0 | a payslip input type | 66 |
+
 
 ## Installation
 

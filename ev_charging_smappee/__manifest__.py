@@ -6,7 +6,7 @@ Reads the active charging sessions of Smappee charging stations every minute:
 who plugged in (charge card RFID), whether the car is still charging or full,
 and the energy delivered.
 """,
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

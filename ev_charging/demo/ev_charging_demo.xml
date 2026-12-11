@@ -53,7 +53,7 @@
     <record id="ev_demo_user_sofia" model="res.users">
         <field name="name">Sofia Martin</field>
         <field name="login">ev_demo_sofia</field>
-        <field name="group_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="groups_id" eval="[Command.link(ref('base.group_user'))]"/>
     </record>
     <record id="ev_demo_employee_sofia" model="hr.employee">
         <field name="name">Sofia Martin</field>
@@ -63,7 +63,7 @@
     <record id="ev_demo_user_lucas" model="res.users">
         <field name="name">Lucas Peeters</field>
         <field name="login">ev_demo_lucas</field>
-        <field name="group_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="groups_id" eval="[Command.link(ref('base.group_user'))]"/>
     </record>
     <record id="ev_demo_employee_lucas" model="hr.employee">
         <field name="name">Lucas Peeters</field>
@@ -73,7 +73,7 @@
     <record id="ev_demo_user_emma" model="res.users">
         <field name="name">Emma Janssens</field>
         <field name="login">ev_demo_emma</field>
-        <field name="group_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="groups_id" eval="[Command.link(ref('base.group_user'))]"/>
     </record>
     <record id="ev_demo_employee_emma" model="hr.employee">
         <field name="name">Emma Janssens</field>
@@ -83,7 +83,7 @@
     <record id="ev_demo_user_noah" model="res.users">
         <field name="name">Noah Dubois</field>
         <field name="login">ev_demo_noah</field>
-        <field name="group_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="groups_id" eval="[Command.link(ref('base.group_user'))]"/>
     </record>
     <record id="ev_demo_employee_noah" model="hr.employee">
         <field name="name">Noah Dubois</field>
@@ -93,7 +93,7 @@
     <record id="ev_demo_user_lea" model="res.users">
         <field name="name">Léa Maes</field>
         <field name="login">ev_demo_lea</field>
-        <field name="group_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="groups_id" eval="[Command.link(ref('base.group_user'))]"/>
     </record>
     <record id="ev_demo_employee_lea" model="hr.employee">
         <field name="name">Léa Maes</field>

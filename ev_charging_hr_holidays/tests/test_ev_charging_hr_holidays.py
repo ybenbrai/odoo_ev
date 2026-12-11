@@ -16,7 +16,7 @@ class TestEvChargingHrHolidays(EvChargingCommon):
         super().setUpClass()
         leave_type = cls.env["hr.leave.type"].create({
             "name": "EV Test Time Off",
-            "requires_allocation": False,
+            "requires_allocation": "no",
             "request_unit": "day",
             "leave_validation_type": "no_validation",
         })

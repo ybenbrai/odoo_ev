@@ -7,7 +7,7 @@ payslip, as the payslip input you choose (deducted by a rule of your structure).
 Sessions are marked as paid when the payslip is validated, so they are never
 deducted twice.
 """,
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

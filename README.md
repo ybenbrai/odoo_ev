@@ -99,7 +99,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 
 Every integration is optional: switch it on in *Charging → Configuration → Settings → Integrations*.
 
-Odoo version: **19.0**. Edition: Community or Enterprise (Enterprise is not required).
+Odoo version: **18.0**. Edition: Community or Enterprise (Enterprise is not required).
 
 ## Installation
 

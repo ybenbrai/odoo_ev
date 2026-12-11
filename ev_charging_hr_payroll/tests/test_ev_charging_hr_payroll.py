@@ -11,7 +11,7 @@ class TestEvChargingHrPayroll(EvChargingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env.user.group_ids |= cls.env.ref("hr_payroll.group_hr_payroll_manager")
+        cls.env.user.groups_id |= cls.env.ref("hr_payroll.group_hr_payroll_manager")
         structure_type = cls.env["hr.payroll.structure.type"].create({"name": "EV Test Employee"})
         cls.structure = cls.env["hr.payroll.structure"].create({"name": "EV Test Structure", "type_id": structure_type.id})
         structure_type.default_struct_id = cls.structure
@@ -32,11 +32,13 @@ class TestEvChargingHrPayroll(EvChargingCommon):
             "struct_id": cls.structure.id,
         })
         cls.employee = cls.user_1.employee_id
-        cls.employee.write({
-            "date_version": date(2026, 1, 1),
-            "contract_date_start": date(2026, 1, 1),
+        cls.env["hr.contract"].create({
+            "name": "EV Test Contract",
+            "employee_id": cls.employee.id,
+            "date_start": date(2026, 1, 1),
             "wage": 3000.0,
             "structure_type_id": structure_type.id,
+            "state": "open",
         })
         cls.env.company.write({"ev_billing_policy": "payslip", "ev_payroll_input_type_id": cls.input_type.id, "ev_price_per_kwh": 0.5})
 

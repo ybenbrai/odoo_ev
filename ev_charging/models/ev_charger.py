@@ -260,7 +260,7 @@ class EvCharger(models.Model):
             description,
         )
         charger.message_post(body=body, author_id=self.env.user.partner_id.id)
-        managers = self.env.ref(MANAGER_GROUP).sudo().all_user_ids.filtered(lambda user: not user.share)
+        managers = self.env.ref(MANAGER_GROUP).sudo().users.filtered(lambda user: not user.share)
         if managers:
             charger.message_notify(
                 partner_ids=managers.partner_id.ids,

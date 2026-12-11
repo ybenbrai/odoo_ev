@@ -16,10 +16,9 @@ class ResUsers(models.Model):
         help="Extra locations where this person can charge when charging is restricted to the own work location.",
     )
 
-    _ev_card_rfid_unique = models.UniqueIndex(
-        "(ev_card_rfid) WHERE ev_card_rfid IS NOT NULL",
-        "This charge card is already registered on another user.",
-    )
+    _sql_constraints = [
+        ("ev_card_rfid_unique", "UNIQUE(ev_card_rfid)", "This charge card is already registered on another user."),
+    ]
 
     @property
     def SELF_READABLE_FIELDS(self):

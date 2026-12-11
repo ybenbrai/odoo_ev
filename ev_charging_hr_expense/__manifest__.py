@@ -6,7 +6,7 @@ Employees declare the energy they charged at home each month, with a photo of th
 meter. An expense is created at the reimbursement rate per kWh set in the
 Charging settings, and follows the usual expense approval.
 """,
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

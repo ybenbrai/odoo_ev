@@ -7,10 +7,9 @@ class FleetVehicle(models.Model):
 
     ev_card_rfid = fields.Char("Charge Card RFID", copy=False, tracking=True)
 
-    _ev_card_rfid_unique = models.UniqueIndex(
-        "(ev_card_rfid) WHERE ev_card_rfid IS NOT NULL",
-        "This charge card is already registered on another vehicle.",
-    )
+    _sql_constraints = [
+        ("ev_card_rfid_unique", "UNIQUE(ev_card_rfid)", "This charge card is already registered on another vehicle."),
+    ]
 
     def _get_ev_driver_user(self):
         """Return the user driving this car, through the employee or the partner."""

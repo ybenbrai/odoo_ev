@@ -368,7 +368,7 @@ The suite has 47 tests:
 
 Code style: Odoo's `ruff` configuration.
 
-Translations: each module ships an `i18n/<module>.pot` template, exported with
+Translations: French (`fr.po`) and Dutch (`nl.po`) are included. Each module also ships an `i18n/<module>.pot` template, exported with
 `./odoo-bin --addons-path=... i18n export -d <db> ev_charging ev_charging_smappee ev_charging_fleet`.
 
 ## Code structure
@@ -417,7 +417,6 @@ ev_charging_fleet/
 - Import the charge cards already whitelisted in Smappee, and auto-discover the charging stations.
 - OCPP provider, to support any charger brand.
 - Estimated battery % from the car model's battery capacity and a "charge until" target.
-- French and Dutch translations (the `.pot` templates are ready).
 
 ---
 

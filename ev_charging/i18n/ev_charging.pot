@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 23:04+0000\n"
-"PO-Revision-Date: 2026-12-10 23:04+0000\n"
+"POT-Creation-Date: 2026-12-11 12:52+0000\n"
+"PO-Revision-Date: 2026-12-11 12:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,17 +21,28 @@ msgid ""
 "\n"
 "Charging\n"
 "========\n"
-"Share the electric vehicle chargers of your offices fairly.\n"
+"Fair sharing for chargers you share.\n"
 "\n"
 "* One queue per work location, with charging zones (e.g. P-1, P-2)\n"
-"* The next person is pinged in Discuss when a charger frees up\n"
+"* The next person is called automatically when a charger frees up\n"
 "* Missed turns pass to the next person; full cars and forgotten plugs are reminded\n"
 "* \"I'm leaving soon\" releases the charger automatically after a configurable delay\n"
+"* Live parking map with charger states, timers and who's next\n"
+"* Personal notices by email or in Odoo, plus a Discuss channel per office\n"
+"* Configurable access rules: charge anywhere or only at your own office\n"
 "* Live status banner with queue position and estimated wait\n"
 "* QR code labels to act from the charger with a phone\n"
 "* Reporting: energy, duration and waiting time per employee and per hour\n"
 "\n"
-"Install a provider module (e.g. Charging - Smappee) to sync chargers automatically.\n"
+"Works with any charger in manual mode. Smappee and Fleet connectors included.\n"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid ""
+"#%(position)s at %(location)s, about %(minutes)s min wait. We'll notify you "
+"when it's your turn."
 msgstr ""
 
 #. module: ev_charging
@@ -60,6 +71,14 @@ msgstr ""
 msgid ""
 "%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to "
 "plug in."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(mention)s you can go charge on %(charger)s, or any other free charger at "
+"%(location)s! You have %(minutes)s min to plug in."
 msgstr ""
 
 #. module: ev_charging
@@ -135,17 +154,28 @@ msgstr ""
 #. module: ev_charging
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "(or any other free charger there)"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
 msgid ", plug in before"
 msgstr ""
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
-msgid "<i class=\"fa fa-sign-out me-1\" title=\"Leaving\"/>Leaving at"
+msgid "<i class=\"oi me-1\" data-icon=\"logout\" title=\"Leaving\"/>Leaving at"
 msgstr ""
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Access"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_needaction
+msgid "Action Needed"
 msgstr ""
 
 #. module: ev_charging
@@ -193,6 +223,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
 msgid "Archived"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_attachment_count
+msgid "Attachment Count"
 msgstr ""
 
 #. module: ev_charging
@@ -307,6 +342,11 @@ msgid "Charging Ended"
 msgstr ""
 
 #. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+msgid "Charging For"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model,name:ev_charging.model_ev_charge_queue
 msgid "Charging Queue Entry"
 msgstr ""
@@ -326,6 +366,17 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__zone
 msgid "Charging area within the work location, e.g. P-1. Shown in every ping."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "Charging: %s"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.actions.server,name:ev_charging.ir_cron_ev_charging_sync_ir_actions_server
+msgid "Charging: sync chargers and dispatch queues"
 msgstr ""
 
 #. module: ev_charging
@@ -383,14 +434,7 @@ msgstr ""
 #. module: ev_charging
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
-msgid ""
-"Drag the chargers to place them on the plan. Add a parking plan on the work "
-"location."
-msgstr ""
-
-#. module: ev_charging
-#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__duration_display
-msgid "Duration"
+msgid "Drag the chargers to place them on the plan."
 msgstr ""
 
 #. module: ev_charging
@@ -406,11 +450,6 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_charger_ids
 msgid "EV Chargers"
-msgstr ""
-
-#. module: ev_charging
-#: model:ir.actions.server,name:ev_charging.ir_cron_ev_charging_sync_ir_actions_server
-msgid "EV Charging: sync chargers and dispatch queues"
 msgstr ""
 
 #. module: ev_charging
@@ -444,6 +483,16 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ev_charging
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__state__free
@@ -470,6 +519,25 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
 msgid "Give up my turn"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid ""
+"Go to %(charger)s or any other free charger at %(location)s, you have "
+"%(minutes)s min to plug in."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "Go to %(charger)s, you have %(minutes)s min to plug in."
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__has_message
+msgid "Has Message"
 msgstr ""
 
 #. module: ev_charging
@@ -517,6 +585,17 @@ msgid "ID"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_error
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
 msgid "In Queue"
 msgstr ""
@@ -530,6 +609,11 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__is_mine
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__is_mine
 msgid "Is Mine"
@@ -538,6 +622,12 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__is_reserved_for_me
 msgid "Is Reserved For Me"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "It's your turn!"
 msgstr ""
 
 #. module: ev_charging
@@ -671,6 +761,16 @@ msgid "Max Queues per Person"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
 msgid "Mine"
 msgstr ""
@@ -696,6 +796,19 @@ msgid "Name"
 msgstr ""
 
 #. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "New Charger"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Next up"
+msgstr ""
+
+#. module: ev_charging
 #: model:res.groups.privilege,placeholder:ev_charging.res_groups_privilege_ev_charging
 msgid "No"
 msgstr ""
@@ -717,6 +830,12 @@ msgid "Nobody is waiting"
 msgstr ""
 
 #. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Nobody is waiting."
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
 msgid "Notify Me"
 msgstr ""
@@ -724,6 +843,26 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_watcher_ids
 msgid "Notify When Free"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_error_counter
+msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ev_charging
@@ -749,8 +888,18 @@ msgid "Own work location only"
 msgstr ""
 
 #. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
 #: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_map_image
 msgid "Parking Plan"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__reserved_entry_id
+msgid ""
+"Person whose turn it is on this charger; they must plug in before the "
+"reservation ends."
 msgstr ""
 
 #. module: ev_charging
@@ -832,6 +981,11 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.report_ev_charger_qr_label
 msgid "Scan to plug in, leave or join the queue"
 msgstr ""
@@ -890,6 +1044,12 @@ msgid "The driver announced they leave; the charger is released then."
 msgstr ""
 
 #. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Their turn"
+msgstr ""
+
+#. module: ev_charging
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charge_queue.py:0
 msgid "There is no EV charger queue at this location."
@@ -944,6 +1104,8 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__waiting
 msgid "Waiting"
 msgstr ""
@@ -1028,6 +1190,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
 msgid "You're charging on"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "You're in the queue"
 msgstr ""
 
 #. module: ev_charging

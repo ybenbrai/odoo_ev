@@ -1,0 +1,90 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging_fleet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 12:52+0000\n"
+"PO-Revision-Date: 2026-12-10 23:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ev_charging_fleet
+#: model:ir.module.module,description:base.module_ev_charging_fleet
+msgid ""
+"\n"
+"Store the charge card of each company car on the Fleet vehicle. When a session\n"
+"starts with that card, the vehicle's driver is identified and the car is shown\n"
+"on the charger.\n"
+msgstr ""
+"\n"
+"Sla de laadkaart van elke bedrijfswagen op bij het voertuig in Wagenpark. Wanneer een sessie\n"
+"start met die kaart, wordt de bestuurder van het voertuig herkend en wordt de auto getoond\n"
+"op de laadpaal.\n"
+
+#. module: ev_charging_fleet
+#: model_terms:ir.ui.view,arch_db:ev_charging_fleet.ev_charger_view_kanban
+msgid "<i class=\"oi me-1\" data-icon=\"directions_car\" title=\"Car\"/>"
+msgstr "<i class=\"oi me-1\" data-icon=\"directions_car\" title=\"Auto\"/>"
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__vehicle_name
+msgid "Car"
+msgstr "Auto"
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__ev_card_rfid
+msgid "Charge Card RFID"
+msgstr "RFID laadkaart"
+
+#. module: ev_charging_fleet
+#: model:ir.module.module,shortdesc:base.module_ev_charging_fleet
+msgid "Charging - Fleet"
+msgstr "Charging - Wagenpark"
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__display_name
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: ev_charging_fleet
+#: model:ir.model,name:ev_charging_fleet.model_ev_charger
+msgid "EV Charger"
+msgstr "Laadpaal"
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__id
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ev_charging_fleet
+#: model:ir.module.module,summary:base.module_ev_charging_fleet
+msgid "Identify EV charging drivers from their company car charge card"
+msgstr ""
+"Herken bestuurders bij EV-laden aan de laadkaart van hun bedrijfswagen"
+
+#. module: ev_charging_fleet
+#: model:ir.model.fields,help:ev_charging_fleet.field_ev_charger__vehicle_name
+msgid "Name of the session's car, for people without Fleet access."
+msgstr ""
+"Naam van de auto van de sessie, voor mensen zonder toegang tot Wagenpark."
+
+#. module: ev_charging_fleet
+#: model:ir.model.constraint,message:ev_charging_fleet.constraint_fleet_vehicle_ev_card_rfid_unique
+msgid "This charge card is already registered on another vehicle."
+msgstr "Deze laadkaart is al geregistreerd op een ander voertuig."
+
+#. module: ev_charging_fleet
+#: model:ir.model,name:ev_charging_fleet.model_fleet_vehicle
+#: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__vehicle_id
+msgid "Vehicle"
+msgstr "Voertuig"

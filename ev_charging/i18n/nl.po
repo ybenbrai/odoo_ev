@@ -1,0 +1,1358 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 12:52+0000\n"
+"PO-Revision-Date: 2026-12-10 23:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ev_charging
+#: model:ir.module.module,description:base.module_ev_charging
+msgid ""
+"\n"
+"Charging\n"
+"========\n"
+"Fair sharing for chargers you share.\n"
+"\n"
+"* One queue per work location, with charging zones (e.g. P-1, P-2)\n"
+"* The next person is called automatically when a charger frees up\n"
+"* Missed turns pass to the next person; full cars and forgotten plugs are reminded\n"
+"* \"I'm leaving soon\" releases the charger automatically after a configurable delay\n"
+"* Live parking map with charger states, timers and who's next\n"
+"* Personal notices by email or in Odoo, plus a Discuss channel per office\n"
+"* Configurable access rules: charge anywhere or only at your own office\n"
+"* Live status banner with queue position and estimated wait\n"
+"* QR code labels to act from the charger with a phone\n"
+"* Reporting: energy, duration and waiting time per employee and per hour\n"
+"\n"
+"Works with any charger in manual mode. Smappee and Fleet connectors included.\n"
+msgstr ""
+"\n"
+"Charging\n"
+"========\n"
+"Eerlijk delen van de laadpalen die je deelt.\n"
+"\n"
+"* Eén wachtrij per werklocatie, met laadzones (bv. P-1, P-2)\n"
+"* De volgende persoon wordt automatisch opgeroepen zodra een laadpaal vrijkomt\n"
+"* Gemiste beurten gaan naar de volgende; volle auto's en vergeten stekkers krijgen een herinnering\n"
+"* \"Ik vertrek zo\" geeft de laadpaal automatisch vrij na een instelbare wachttijd\n"
+"* Live parkeerplan met de status van de laadpalen, timers en wie volgt\n"
+"* Persoonlijke meldingen via e-mail of in Odoo, plus een Discuss-kanaal per kantoor\n"
+"* Instelbare toegangsregels: overal laden of enkel op je eigen kantoor\n"
+"* Live statusbalk met je plaats in de wachtrij en de geschatte wachttijd\n"
+"* QR-labels om vanaf de laadpaal te handelen met een telefoon\n"
+"* Rapportage: energie, duur en wachttijd per werknemer en per uur\n"
+"\n"
+"Werkt met elke laadpaal in manuele modus. Connectoren voor Smappee en Wagenpark inbegrepen.\n"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid ""
+"#%(position)s at %(location)s, about %(minutes)s min wait. We'll notify you "
+"when it's your turn."
+msgstr ""
+"#%(position)s in %(location)s, ongeveer %(minutes)s min wachten. We laten "
+"het je weten wanneer het jouw beurt is."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(charger)s is already used by %(user)s."
+msgstr "%(charger)s wordt al gebruikt door %(user)s."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(charger)s is reserved for %(user)s."
+msgstr "%(charger)s is gereserveerd voor %(user)s."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(charger)s was taken by %(user)s, %(mention)s you keep your place at the "
+"top."
+msgstr ""
+"%(charger)s is ingenomen door %(user)s, %(mention)s je blijft bovenaan "
+"staan."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to "
+"plug in."
+msgstr ""
+"%(mention)s je kunt gaan laden op %(charger)s! Je hebt %(minutes)s min om in"
+" te pluggen."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(mention)s you can go charge on %(charger)s, or any other free charger at "
+"%(location)s! You have %(minutes)s min to plug in."
+msgstr ""
+"%(mention)s je kunt gaan laden aan %(charger)s, of aan een andere vrije "
+"laadpaal in %(location)s! Je hebt %(minutes)s min om in te pluggen."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(mention)s your car is still plugged in on %(charger)s, please unplug it, "
+"someone may be waiting."
+msgstr ""
+"%(mention)s je auto is nog ingeplugd op %(charger)s, plug hem uit, misschien"
+" wacht er iemand."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(mention)s your car on %(charger)s has been full for %(minutes)s min, "
+"please move it."
+msgstr ""
+"%(mention)s je auto op %(charger)s is al %(minutes)s min vol, verplaats hem "
+"alsjeblieft."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(mention)s your car on %(charger)s looks full (%(energy).1f kWh)."
+msgstr "%(mention)s je auto op %(charger)s lijkt vol (%(energy).1f kWh)."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(mentions)s a charger is free at %(location)s!"
+msgstr "%(mentions)s er is een laadpaal vrij in %(location)s!"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(user)s didn't plug in on time, their turn goes to the next one."
+msgstr ""
+"%(user)s heeft niet op tijd ingeplugd, de beurt gaat naar de volgende."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(user)s is already using %(charger)s."
+msgstr "%(user)s gebruikt %(charger)s al."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid ""
+"%(user)s is leaving %(charger)s in %(minutes)s min, get ready %(mention)s!"
+msgstr ""
+"%(user)s vertrekt van %(charger)s over %(minutes)s min, maak je klaar "
+"%(mention)s!"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(user)s is leaving %(charger)s in %(minutes)s min, nobody is waiting."
+msgstr ""
+"%(user)s vertrekt van %(charger)s over %(minutes)s min, er wacht niemand."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "%(user)s joined the queue (position %(position)s)."
+msgstr "%(user)s staat in de wachtrij (positie %(position)s)."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%s is free right now, go for it!"
+msgstr "%s is nu vrij, ga ervoor!"
+
+#. module: ev_charging
+#: model:ir.actions.report,print_report_name:ev_charging.ev_charger_report_qr_label
+msgid "'QR Labels - %s' % object.location_id.name"
+msgstr "'QR-labels - %s' % object.location_id.name"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "(or any other free charger there)"
+msgstr "(of een andere vrije laadpaal daar)"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid ", plug in before"
+msgstr ", inpluggen vóór"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "<i class=\"oi me-1\" data-icon=\"logout\" title=\"Leaving\"/>Leaving at"
+msgstr "<i class=\"oi me-1\" data-icon=\"logout\" title=\"Vertrekt\"/>Vertrekt om"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Access"
+msgstr "Toegang"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_needaction
+msgid "Action Needed"
+msgstr "Actie gevraagd"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Add chargers to a work location to see them on the map."
+msgstr "Voeg laadpalen toe aan een werklocatie om ze op de kaart te zien."
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charger_action
+msgid "Add your first EV charger"
+msgstr "Voeg je eerste laadpaal toe"
+
+#. module: ev_charging
+#: model:res.groups,name:ev_charging.ev_charging_group_manager
+msgid "Administrator"
+msgstr "Beheerder"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid ""
+"After 'I'm leaving', the charger is released after this many minutes. Synced"
+" chargers wait for the car to be unplugged and remind the driver."
+msgstr ""
+"Na 'Ik vertrek zo' wordt de laadpaal na dit aantal minuten vrijgegeven. "
+"Gesynchroniseerde laadpalen wachten tot de auto is uitgeplugd en sturen de "
+"bestuurder een herinnering."
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__res_company__ev_location_policy__any
+msgid "Any location"
+msgstr "Elke locatie"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_location_policy
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_location_policy
+msgid ""
+"Any location: employees can charge and queue at every office.\n"
+"Own work location only: employees use the chargers of their work location, plus the locations open to everyone and the extra locations allowed on their user."
+msgstr ""
+"Elke locatie: werknemers kunnen op elk kantoor laden en in de wachtrij staan.\n"
+"Alleen eigen werklocatie: werknemers gebruiken de laadpalen van hun werklocatie, plus de locaties die voor iedereen open zijn en de extra locaties die op hun gebruiker zijn toegestaan."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__available_location_ids
+msgid "Available Location"
+msgstr "Beschikbare locatie"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_hr_work_location__ev_map_image
+msgid ""
+"Background of the charger map, e.g. a drawing or a photo of the parking seen"
+" from above."
+msgstr ""
+"Achtergrond van de laadpalenkaart, bv. een tekening of een foto van de "
+"parking van bovenaf."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__called_at
+msgid "Called At"
+msgstr "Opgeroepen op"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_users__ev_allowed_location_ids
+msgid "Can Also Charge At"
+msgstr "Kan ook laden in"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_join_view_form
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__state__full
+msgid "Car Full"
+msgstr "Auto vol"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Car Full Reminder"
+msgstr "Herinnering auto vol"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_full_reminder
+msgid "Car Full Reminder (min)"
+msgstr "Herinnering auto vol (min)"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_users__ev_card_rfid
+msgid "Charge Card RFID"
+msgstr "RFID laadkaart"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__charger_id
+msgid "Charger"
+msgstr "Laadpaal"
+
+#. module: ev_charging
+#: model:ir.actions.client,name:ev_charging.ev_charging_map_action
+msgid "Charger Map"
+msgstr "Laadpalenkaart"
+
+#. module: ev_charging
+#: model:ir.actions.report,name:ev_charging.ev_charger_report_qr_label
+msgid "Charger QR Labels"
+msgstr "QR-labels laadpalen"
+
+#. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charger_action
+#: model:ir.ui.menu,name:ev_charging.ev_charger_menu
+msgid "Chargers"
+msgstr "Laadpalen"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__state__charging
+#: model:ir.module.module,shortdesc:base.module_ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_root
+#: model:res.groups.privilege,name:ev_charging.res_groups_privilege_ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.view_users_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.view_users_form_simple_modif
+msgid "Charging"
+msgstr "Charging"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/hr_work_location.py:0
+msgid "Charging - %s"
+msgstr "Charging - %s"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_location_policy
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_location_policy
+msgid "Charging Access"
+msgstr "Laadtoegang"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_channel_id
+msgid "Charging Channel"
+msgstr "Laadkanaal"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+msgid "Charging Date"
+msgstr "Laaddatum"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__ended_at
+msgid "Charging Ended"
+msgstr "Laden beëindigd"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+msgid "Charging For"
+msgstr "Laadt al"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_ev_charge_queue
+msgid "Charging Queue Entry"
+msgstr "Wachtrijregel laden"
+
+#. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action_report
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_graph
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_pivot
+msgid "Charging Sessions"
+msgstr "Laadsessies"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__started_at
+msgid "Charging Started"
+msgstr "Laden gestart"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__zone
+msgid "Charging area within the work location, e.g. P-1. Shown in every ping."
+msgstr ""
+"Laadzone binnen de werklocatie, bv. P-1. Wordt in elke melding getoond."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "Charging: %s"
+msgstr "Charging: %s"
+
+#. module: ev_charging
+#: model:ir.actions.server,name:ev_charging.ir_cron_ev_charging_sync_ir_actions_server
+msgid "Charging: sync chargers and dispatch queues"
+msgstr "Charging: laadpalen synchroniseren en wachtrijen verdelen"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_res_company
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__company_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__company_id
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuratie-instellingen"
+
+#. module: ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_config
+msgid "Configuration"
+msgstr "Configuratie"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__create_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__create_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__create_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__create_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__current_reading
+msgid "Current Reading"
+msgstr "Huidige meterstand"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_res_users__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__done
+msgid "Done"
+msgstr "Klaar"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Drag the chargers to place them on the plan."
+msgstr "Sleep de laadpalen om ze op het plan te plaatsen."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__duration_minutes
+msgid "Duration (min)"
+msgstr "Duur (min)"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_ev_charger
+msgid "EV Charger"
+msgstr "Laadpaal"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_charger_ids
+msgid "EV Chargers"
+msgstr "Laadpalen"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/res_config_settings.py:0
+msgid "EV charging delays and the max queues must be at least 1."
+msgstr ""
+"De vertragingen voor EV-laden en het max. aantal wachtrijen moeten minstens "
+"1 zijn."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+msgid "Employee"
+msgstr "Werknemer"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__energy_kwh
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__energy_kwh
+msgid "Energy (kWh)"
+msgstr "Energie (kWh)"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_report
+msgid ""
+"Energy, durations and waiting times appear here once people start charging."
+msgstr ""
+"Energie, duur en wachttijden verschijnen hier zodra mensen beginnen te "
+"laden."
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_users__ev_allowed_location_ids
+msgid ""
+"Extra locations where this person can charge when charging is restricted to "
+"the own work location."
+msgstr ""
+"Extra locaties waar deze persoon kan laden wanneer laden beperkt is tot de "
+"eigen werklocatie."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Relaties)"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__state__free
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
+msgid "Free"
+msgstr "Vrij"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__full_reminded
+msgid "Full Reminded"
+msgstr "Herinnerd: vol"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__full_since
+msgid "Full Since"
+msgstr "Vol sinds"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "Get a ping when a charger frees up here, without joining the queue"
+msgstr ""
+"Krijg een melding wanneer hier een laadpaal vrijkomt, zonder in de wachtrij "
+"te gaan staan"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "Give up my turn"
+msgstr "Mijn beurt overslaan"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid ""
+"Go to %(charger)s or any other free charger at %(location)s, you have "
+"%(minutes)s min to plug in."
+msgstr ""
+"Ga naar %(charger)s of een andere vrije laadpaal in %(location)s, je hebt "
+"%(minutes)s min om in te pluggen."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "Go to %(charger)s, you have %(minutes)s min to plug in."
+msgstr "Ga naar %(charger)s, je hebt %(minutes)s min om in te pluggen."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+msgid "History"
+msgstr "Geschiedenis"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__map_position_x
+msgid "Horizontal position on the location map, in % of its width."
+msgstr "Horizontale positie op de locatiekaart, in % van de breedte."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+msgid "Hour of Day"
+msgstr "Uur van de dag"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "I Plugged In"
+msgstr "Ik heb ingeplugd"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "I Unplugged"
+msgstr "Ik heb uitgeplugd"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "I'm Leaving Soon"
+msgstr "Ik vertrek zo"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__id
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__id
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__id
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__id
+#: model:ir.model.fields,field_description:ev_charging.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt vragen nieuwe berichten je aandacht."
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_error
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt hebben sommige berichten een leveringsfout."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+msgid "In Queue"
+msgstr "In wachtrij"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_max_queues
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_max_queues
+msgid ""
+"In how many location queues one person can wait at the same time. Their "
+"other places are released as soon as they plug in somewhere."
+msgstr ""
+"In hoeveel locatiewachtrijen één persoon tegelijk kan wachten. De andere "
+"plaatsen worden vrijgegeven zodra die persoon ergens inplugt."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_is_follower
+msgid "Is Follower"
+msgstr "Is volger"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__is_mine
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__is_mine
+msgid "Is Mine"
+msgstr "Is van mij"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__is_reserved_for_me
+msgid "Is Reserved For Me"
+msgstr "Is voor mij gereserveerd"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "It's your turn!"
+msgstr "Het is jouw beurt!"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_join_view_form
+msgid "Join"
+msgstr "Aansluiten"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "Join Queue"
+msgstr "In de wachtrij gaan"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_ev_charge_queue_join
+msgid "Join an Charging Queue"
+msgstr "In een laadwachtrij gaan"
+
+#. module: ev_charging
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+#: model:ir.actions.server,name:ev_charging.ev_charge_queue_action_join
+#: model:ir.ui.menu,name:ev_charging.ev_charge_queue_menu_join
+msgid "Join the Queue"
+msgstr "In de wachtrij gaan"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__last_sync
+msgid "Last Sync"
+msgstr "Laatste synchronisatie"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__write_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__write_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__write_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__write_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list
+msgid "Leave Queue"
+msgstr "Wachtrij verlaten"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "Leave queue"
+msgstr "Wachtrij verlaten"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__leaving_at
+msgid "Leaving At"
+msgstr "Vertrekt om"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Leaving Delay"
+msgstr "Vertrekvertraging"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_leaving_delay
+msgid "Leaving Delay (min)"
+msgstr "Vertrekvertraging (min)"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__leaving_reminded
+msgid "Leaving Reminded"
+msgstr "Herinnerd: vertrek"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__cancelled
+msgid "Left Queue"
+msgstr "Wachtrij verlaten"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charger_action
+msgid ""
+"Link each charger to a work location so every office gets its own queue."
+msgstr ""
+"Koppel elke laadpaal aan een werklocatie zodat elk kantoor een eigen "
+"wachtrij heeft."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__location_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__location_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__location_id
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
+msgid "Location"
+msgstr "Locatie"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__provider__manual
+msgid "Manual"
+msgstr "Handmatig"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__provider
+msgid ""
+"Manual: people use the buttons. Other providers sync the charger state "
+"automatically."
+msgstr ""
+"Handmatig: mensen gebruiken de knoppen. Andere providers synchroniseren de "
+"status van de laadpaal automatisch."
+
+#. module: ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charging_map_menu
+msgid "Map"
+msgstr "Kaart"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__map_position_x
+msgid "Map Position X"
+msgstr "Kaartpositie X"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__map_position_y
+msgid "Map Position Y"
+msgstr "Kaartpositie Y"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_max_queues
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_max_queues
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Max Queues per Person"
+msgstr "Max. wachtrijen per persoon"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_has_error
+msgid "Message Delivery error"
+msgstr "Fout bij berichtlevering"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+msgid "Mine"
+msgstr "Van mij"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Minutes the called person has to plug in before the next one is called"
+msgstr ""
+"Minuten die de opgeroepen persoon heeft om in te pluggen voordat de volgende"
+" wordt opgeroepen"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_claim_timeout
+msgid "Minutes to Plug In"
+msgstr "Minuten om in te pluggen"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__expired
+msgid "Missed Turn"
+msgstr "Beurt gemist"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__name
+msgid "Name"
+msgstr "Naam"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "New Charger"
+msgstr "Nieuwe laadpaal"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Next up"
+msgstr "Volgende"
+
+#. module: ev_charging
+#: model:res.groups.privilege,placeholder:ev_charging.res_groups_privilege_ev_charging
+msgid "No"
+msgstr "Nee"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "No charger yet"
+msgstr "Nog geen laadpaal"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_report
+msgid "No charging sessions yet"
+msgstr "Nog geen laadsessies"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action
+msgid "Nobody is waiting"
+msgstr "Er wacht niemand"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Nobody is waiting."
+msgstr "Niemand wacht."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "Notify Me"
+msgstr "Laat het me weten"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_watcher_ids
+msgid "Notify When Free"
+msgstr "Melden wanneer vrij"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten die actie vereisen"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met leveringsfout"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "Only Charging administrators can sync chargers."
+msgstr "Alleen Charging-beheerders kunnen laadpalen synchroniseren."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "Only waiting or called entries can leave the queue."
+msgstr "Alleen wachtende of opgeroepen regels kunnen de wachtrij verlaten."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_open_to_all
+msgid "Open to Other Employees"
+msgstr "Open voor andere werknemers"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__res_company__ev_location_policy__own
+msgid "Own work location only"
+msgstr "Alleen eigen werklocatie"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_map_image
+msgid "Parking Plan"
+msgstr "Parkingplan"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__reserved_entry_id
+msgid ""
+"Person whose turn it is on this charger; they must plug in before the "
+"reservation ends."
+msgstr ""
+"Persoon wiens beurt het is aan deze laadpaal; die moet inpluggen voordat de "
+"reservering afloopt."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid ""
+"Ping the driver when the car has been full this long and people are waiting"
+msgstr ""
+"Stuur de bestuurder een melding wanneer de auto zo lang vol is en er mensen "
+"wachten"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__expire_at
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__reserved_until
+msgid "Plug In Before"
+msgstr "Inpluggen vóór"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Plug-in Timeout"
+msgstr "Time-out inpluggen"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__position
+msgid "Position"
+msgstr "Positie"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__provider
+msgid "Provider"
+msgstr "Provider"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__qr_url
+msgid "QR Code URL"
+msgstr "URL QR-code"
+
+#. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action
+#: model:ir.ui.menu,name:ev_charging.ev_charge_queue_menu
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Queue"
+msgstr "Wachtrij"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__queued_at
+msgid "Queued At"
+msgstr "In wachtrij sinds"
+
+#. module: ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_reporting
+msgid "Reporting"
+msgstr "Rapportage"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__state__reserved
+msgid "Reserved"
+msgstr "Gereserveerd"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__reserved_entry_id
+msgid "Reserved For"
+msgstr "Gereserveerd voor"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__reserved_user_id
+msgid "Reserved User"
+msgstr "Gereserveerde gebruiker"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "Reserved for"
+msgstr "Gereserveerd voor"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid ""
+"Restricted: own work location, locations open to everyone and the extra "
+"locations set on each user"
+msgstr ""
+"Beperkt: eigen werklocatie, locaties die voor iedereen open zijn en de extra"
+" locaties ingesteld op elke gebruiker"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Fout bij sms-levering"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.report_ev_charger_qr_label
+msgid "Scan to plug in, leave or join the queue"
+msgstr "Scan om in te pluggen, te vertrekken of in de wachtrij te gaan"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__sequence
+msgid "Sequence"
+msgstr "Volgorde"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__session_rfid
+msgid "Session RFID"
+msgstr "RFID sessie"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__session_start
+msgid "Session Start"
+msgstr "Start sessie"
+
+#. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charging_config_settings_action
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_settings
+msgid "Settings"
+msgstr "Instellingen"
+
+#. module: ev_charging
+#: model:ir.module.module,summary:base.module_ev_charging
+msgid "Share EV chargers with a fair queue per office"
+msgstr "Deel laadpalen met een eerlijke wachtrij per kantoor"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__start_reading
+msgid "Start Reading"
+msgstr "Beginstand meter"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__state
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__state
+msgid "State"
+msgstr "Status"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "Stop"
+msgstr "Stoppen"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_list
+msgid "Sync Now"
+msgstr "Nu synchroniseren"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__leaving_at
+msgid "The driver announced they leave; the charger is released then."
+msgstr ""
+"De bestuurder heeft aangekondigd te vertrekken; de laadpaal wordt dan "
+"vrijgegeven."
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
+msgid "Their turn"
+msgstr "Aan de beurt"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "There is no EV charger queue at this location."
+msgstr "Er is geen laadpaalwachtrij op deze locatie."
+
+#. module: ev_charging
+#: model:ir.model.constraint,message:ev_charging.constraint_res_users_ev_card_rfid_unique
+msgid "This charge card is already registered on another user."
+msgstr "Deze laadkaart is al geregistreerd op een andere gebruiker."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list
+msgid "Total"
+msgstr "Totaal"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "Unknown driver, is it you?"
+msgstr "Onbekende bestuurder, ben jij het?"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action
+msgid "Use \"Join the Queue\" when all chargers of your location are taken."
+msgstr ""
+"Gebruik \"In de wachtrij gaan\" wanneer alle laadpalen van je locatie bezet "
+"zijn."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__user_id
+msgid "Used By"
+msgstr "Gebruikt door"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_res_users
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__user_id
+msgid "User"
+msgstr "Gebruiker"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__map_position_y
+msgid "Vertical position on the location map, in % of its height."
+msgstr "Verticale positie op de locatiekaart, in % van de hoogte."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__wait_minutes
+msgid "Wait (min)"
+msgstr "Wachttijd (min)"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid ""
+"Wait in several location queues at once; the other places are released at "
+"plug-in"
+msgstr ""
+"Wacht tegelijk in meerdere locatiewachtrijen; de andere plaatsen worden "
+"vrijgegeven bij het inpluggen"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__waiting
+msgid "Waiting"
+msgstr "Wachtend"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "We'll ping you as soon as a charger is free at"
+msgstr "We laten het je weten zodra er een laadpaal vrij is in"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_hr_work_location__ev_open_to_all
+msgid ""
+"When charging is restricted to the employee's own work location, employees "
+"of other locations can still charge here."
+msgstr ""
+"Wanneer laden beperkt is tot de eigen werklocatie van de werknemer, kunnen "
+"werknemers van andere locaties hier toch laden."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Where Employees Can Charge"
+msgstr "Waar werknemers kunnen laden"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_join_view_form
+msgid "Where do you want to charge?"
+msgstr "Waar wil je laden?"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_hr_work_location
+msgid "Work Location"
+msgstr "Werklocatie"
+
+#. module: ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_work_locations
+msgid "Work Locations"
+msgstr "Werklocaties"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "You are already charging."
+msgstr "Je bent al aan het laden."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "You are already in a queue."
+msgstr "Je staat al in een wachtrij."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "You are already in the queue of %s."
+msgstr "Je staat al in de wachtrij van %s."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "You are not allowed to charge at %s."
+msgstr "Je mag niet laden in %s."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "You are not the one using %s."
+msgstr "Jij gebruikt %s niet."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "You can only leave your own place in the queue."
+msgstr "Je kunt alleen je eigen plaats in de wachtrij verlaten."
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "You're"
+msgstr "Je bent"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "You're charging on"
+msgstr "Je laadt op"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charge_queue.py:0
+msgid "You're in the queue"
+msgstr "Je staat in de wachtrij"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "You're not charging or waiting."
+msgstr "Je bent niet aan het laden of aan het wachten."
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__called
+msgid "Your Turn"
+msgstr "Jouw beurt"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "Your car on"
+msgstr "Je auto op"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "Your turn! Go to"
+msgstr "Het is jouw beurt! Ga naar"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__zone
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
+msgid "Zone"
+msgstr "Zone"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "at"
+msgstr "in"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+msgid "e.g. Charger 1"
+msgstr "bv. Laadpaal 1"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+msgid "e.g. P-1"
+msgstr "bv. P-1"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "kWh"
+msgstr "kWh"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "looks full, please move it when you can."
+msgstr "lijkt vol, verplaats hem wanneer je kunt."
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "min"
+msgstr "min"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "other queue)"
+msgstr "andere wachtrij)"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid "until"
+msgstr "tot"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "wait"
+msgstr "wachten"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
+msgid "· about"
+msgstr "· ongeveer"

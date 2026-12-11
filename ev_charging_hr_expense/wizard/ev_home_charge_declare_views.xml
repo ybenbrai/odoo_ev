@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_home_charge_declare_view_form" model="ir.ui.view">
+        <field name="name">ev.home.charge.declare.view.form</field>
+        <field name="model">ev.home.charge.declare</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Declare the energy charged at home for your company car. An expense is created for approval.</p>
+                <group>
+                    <field name="month" options="{'datepicker': {'minPrecision': 'months', 'maxPrecision': 'months'}}"/>
+                    <field name="energy_kwh"/>
+                    <field name="meter_photo" filename="meter_photo_name"/>
+                    <field name="meter_photo_name" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="rate"/>
+                    <field name="amount"/>
+                </group>
+                <footer>
+                    <button name="action_declare" type="object" string="Create Expense" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="ev_home_charge_declare_action" model="ir.actions.act_window">
+        <field name="name">Declare Home Charging</field>
+        <field name="res_model">ev.home.charge.declare</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="hr_expense_action_home_charging" model="ir.actions.act_window">
+        <field name="name">Home Charging</field>
+        <field name="res_model">hr.expense</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('ev_home_month', '!=', False)]</field>
+        <field name="context">{'search_default_my_open_expenses': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No home charging declared yet</p>
+            <p>Declare the energy charged at home each month to get it reimbursed.</p>
+        </field>
+    </record>
+
+    <menuitem id="ev_charging_menu_home" name="Home Charging" parent="ev_charging.ev_charging_menu_root" sequence="45">
+        <menuitem id="ev_charging_menu_home_declare" name="Declare" action="ev_home_charge_declare_action" sequence="10"/>
+        <menuitem id="ev_charging_menu_home_expenses" name="My Declarations" action="hr_expense_action_home_charging" sequence="20"/>
+    </menuitem>
+</odoo>

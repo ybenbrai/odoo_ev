@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging_hr_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ev_charging_hr_payroll
+#: model:ir.module.module,description:base.module_ev_charging_hr_payroll
+msgid ""
+"\n"
+"The cost of the charging sessions of each employee is added as an input on their\n"
+"payslip, on the salary rule you choose (e.g. a deduction rule of your structure).\n"
+"Sessions are marked as paid when the payslip is validated, so they are never\n"
+"deducted twice.\n"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_payroll
+msgid "Charging - Payroll"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_payroll_rule_id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_rule_id
+msgid "Charging Deduction Rule"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model,name:ev_charging_hr_payroll.model_ev_charge_queue
+msgid "Charging Queue Entry"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__ev_charge_queue_ids
+msgid "Charging Sessions"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model,name:ev_charging_hr_payroll.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model,name:ev_charging_hr_payroll.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__res_company__ev_billing_policy__payslip
+msgid "Deduct from the payslips"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.module.module,summary:base.module_ev_charging_hr_payroll
+msgid "Deduct the cost of office charging from payslips"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__ev_charging
+msgid "Ev Charging"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_hr_payslip_input__ev_charging
+msgid "Input generated from the charging sessions of the employee."
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#. odoo-python
+#: code:addons/ev_charging_hr_payroll/models/hr_payslip.py:0
+msgid "Office EV charging"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model,name:ev_charging_hr_payroll.model_hr_payslip
+msgid "Pay Slip"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__payslip_id
+msgid "Payslip"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form
+msgid "Payslip Deduction"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model,name:ev_charging_hr_payroll.model_hr_payslip_input
+msgid "Payslip Input"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form
+msgid "Salary rule of your structure receiving the charging cost as input"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_payroll_rule_id
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_rule_id
+msgid ""
+"Salary rule receiving the charging cost as payslip input. It must belong to "
+"the employees' salary structure and deduct its input."
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_billing_policy
+msgid ""
+"The company pays: costs are only tracked in the reporting. Other options "
+"appear when the related integrations are installed."
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_billing_policy
+msgid "Who Pays"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form
+msgid "e.g. Deduction"
+msgstr ""

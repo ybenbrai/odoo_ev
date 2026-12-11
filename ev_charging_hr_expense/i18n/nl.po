@@ -1,0 +1,240 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging_hr_expense
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ev_charging_hr_expense
+#: model:ir.module.module,description:base.module_ev_charging_hr_expense
+msgid ""
+"\n"
+"Employees declare the energy they charged at home each month, with a photo of the\n"
+"meter. An expense is created at the reimbursement rate per kWh set in the\n"
+"Charging settings, and follows the usual expense approval.\n"
+msgstr ""
+"\n"
+"Werknemers declareren elke maand de energie die ze thuis geladen hebben, met een foto\n"
+"van de meter. Er wordt een onkostendeclaratie aangemaakt aan het vergoedingstarief per\n"
+"kWh uit de Charging-instellingen, die de gebruikelijke goedkeuring van onkosten volgt.\n"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__amount
+msgid "Amount"
+msgstr "Bedrag"
+
+#. module: ev_charging_hr_expense
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.ev_home_charge_declare_view_form
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. module: ev_charging_hr_expense
+#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_expense
+msgid "Charging - Home Charging"
+msgstr "Charging - Thuisladen"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model,name:ev_charging_hr_expense.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuratie-instellingen"
+
+#. module: ev_charging_hr_expense
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.ev_home_charge_declare_view_form
+msgid "Create Expense"
+msgstr "Onkostendeclaratie aanmaken"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: ev_charging_hr_expense
+#: model:ir.ui.menu,name:ev_charging_hr_expense.ev_charging_menu_home_declare
+msgid "Declare"
+msgstr "Declareren"
+
+#. module: ev_charging_hr_expense
+#: model:ir.actions.act_window,name:ev_charging_hr_expense.ev_home_charge_declare_action
+#: model:ir.model,name:ev_charging_hr_expense.model_ev_home_charge_declare
+msgid "Declare Home Charging"
+msgstr "Thuisladen declareren"
+
+#. module: ev_charging_hr_expense
+#: model_terms:ir.actions.act_window,help:ev_charging_hr_expense.hr_expense_action_home_charging
+msgid "Declare the energy charged at home each month to get it reimbursed."
+msgstr ""
+"Declareer elke maand de thuis geladen energie om die vergoed te krijgen."
+
+#. module: ev_charging_hr_expense
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.ev_home_charge_declare_view_form
+msgid ""
+"Declare the energy charged at home for your company car. An expense is "
+"created for approval."
+msgstr ""
+"Declareer de energie die je thuis geladen hebt voor je bedrijfswagen. Er "
+"wordt een onkostendeclaratie aangemaakt ter goedkeuring."
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__energy_kwh
+msgid "Energy (kWh)"
+msgstr "Energie (kWh)"
+
+#. module: ev_charging_hr_expense
+#: model_terms:product.template,description:ev_charging_hr_expense.product_home_charging_product_template
+msgid "Energy charged at home for a company car, per kWh."
+msgstr "Thuis geladen energie voor een bedrijfswagen, per kWh."
+
+#. module: ev_charging_hr_expense
+#. odoo-python
+#: code:addons/ev_charging_hr_expense/wizard/ev_home_charge_declare.py:0
+msgid "Enter the energy charged at home, in kWh."
+msgstr "Voer de thuis geladen energie in, in kWh."
+
+#. module: ev_charging_hr_expense
+#: model:ir.model,name:ev_charging_hr_expense.model_hr_expense
+msgid "Expense"
+msgstr "Onkostendeclaratie"
+
+#. module: ev_charging_hr_expense
+#: model:ir.actions.act_window,name:ev_charging_hr_expense.hr_expense_action_home_charging
+#: model:ir.ui.menu,name:ev_charging_hr_expense.ev_charging_menu_home
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.res_config_settings_view_form
+msgid "Home Charging"
+msgstr "Thuisladen"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_hr_expense__ev_home_month
+msgid "Home Charging Month"
+msgstr "Maand thuisladen"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_res_config_settings__ev_home_rate
+msgid "Home Charging Rate per kWh"
+msgstr "Tarief thuisladen per kWh"
+
+#. module: ev_charging_hr_expense
+#: model:product.template,name:ev_charging_hr_expense.product_home_charging_product_template
+msgid "Home EV Charging"
+msgstr "EV thuisladen"
+
+#. module: ev_charging_hr_expense
+#. odoo-python
+#: code:addons/ev_charging_hr_expense/wizard/ev_home_charge_declare.py:0
+msgid "Home charging %(month)s: %(energy)s kWh"
+msgstr "Thuisladen %(month)s: %(energy)s kWh"
+
+#. module: ev_charging_hr_expense
+#. odoo-python
+#: code:addons/ev_charging_hr_expense/wizard/ev_home_charge_declare.py:0
+msgid "Home charging is already declared for %s."
+msgstr "Thuisladen is al gedeclareerd voor %s."
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__id
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_hr_expense__id
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__meter_photo
+msgid "Meter Photo"
+msgstr "Foto meter"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__meter_photo_name
+msgid "Meter Photo Name"
+msgstr "Naam foto meter"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__month
+msgid "Month"
+msgstr "Maand"
+
+#. module: ev_charging_hr_expense
+#: model:ir.ui.menu,name:ev_charging_hr_expense.ev_charging_menu_home_expenses
+msgid "My Declarations"
+msgstr "Mijn declaraties"
+
+#. module: ev_charging_hr_expense
+#: model_terms:ir.actions.act_window,help:ev_charging_hr_expense.hr_expense_action_home_charging
+msgid "No home charging declared yet"
+msgstr "Nog geen thuisladen gedeclareerd"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,help:ev_charging_hr_expense.field_ev_home_charge_declare__meter_photo
+msgid "Photo of the charger or meter display, attached to the expense."
+msgstr ""
+"Foto van het scherm van de laadpaal of meter, gekoppeld aan de "
+"onkostendeclaratie."
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__rate
+msgid "Rate per kWh"
+msgstr "Tarief per kWh"
+
+#. module: ev_charging_hr_expense
+#: model:ir.module.module,summary:base.module_ev_charging_hr_expense
+msgid "Reimburse the charging of company cars at home through Expenses"
+msgstr "Vergoed het thuisladen van bedrijfswagens via Onkosten"
+
+#. module: ev_charging_hr_expense
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.res_config_settings_view_form
+msgid ""
+"Reimbursement per kWh charged at home, declared monthly by the employees"
+msgstr ""
+"Vergoeding per thuis geladen kWh, maandelijks gedeclareerd door de "
+"werknemers"
+
+#. module: ev_charging_hr_expense
+#: model:ir.model.fields,help:ev_charging_hr_expense.field_res_config_settings__ev_home_rate
+msgid ""
+"Reimbursement per kWh charged at home. It is the cost of the Home EV "
+"Charging expense product."
+msgstr ""
+"Vergoeding per thuis geladen kWh. Dit is de kostprijs van het "
+"onkostenproduct EV thuisladen."
+
+#. module: ev_charging_hr_expense
+#. odoo-python
+#: code:addons/ev_charging_hr_expense/wizard/ev_home_charge_declare.py:0
+msgid "You need an employee to declare home charging."
+msgstr "Je hebt een werknemer nodig om thuisladen te declareren."

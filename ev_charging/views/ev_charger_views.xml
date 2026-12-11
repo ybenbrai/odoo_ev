@@ -7,6 +7,7 @@
             <kanban js_class="ev_charger_kanban" default_group_by="location_id" records_draggable="false" group_create="false" quick_create="false">
                 <field name="is_mine"/>
                 <field name="is_reserved_for_me"/>
+                <field name="out_of_order"/>
                 <templates>
                     <t t-name="card">
                         <div class="d-flex justify-content-between">
@@ -14,7 +15,8 @@
                                 <field name="zone" class="badge text-bg-secondary me-1" invisible="not zone"/>
                                 <field name="name" class="fw-bold fs-5"/>
                             </div>
-                            <field name="state" widget="badge"
+                            <span invisible="not out_of_order" class="badge text-bg-dark">Out of Order</span>
+                            <field name="state" widget="badge" invisible="out_of_order and state == 'free'"
                                    decoration-success="state == 'free'"
                                    decoration-warning="state == 'reserved'"
                                    decoration-info="state == 'charging'"
@@ -38,7 +40,7 @@
                         </div>
                         <footer class="mt-2">
                             <button name="action_start_charging" type="object" string="I Plugged In" class="btn btn-primary btn-sm"
-                                    invisible="not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id)"/>
+                                    invisible="(out_of_order and state == 'free') or (not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id))"/>
                             <button name="action_leaving_soon" type="object" string="I'm Leaving Soon" class="btn btn-secondary btn-sm"
                                     invisible="not is_mine or leaving_at"/>
                             <button name="action_release" type="object" string="I Unplugged" class="btn btn-secondary btn-sm"
@@ -84,17 +86,21 @@
             <form>
                 <header>
                     <button name="action_start_charging" type="object" string="I Plugged In" class="btn-primary"
-                            invisible="not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id)"/>
+                            invisible="(out_of_order and state == 'free') or (not is_reserved_for_me and state != 'free' and (state not in ('charging', 'full') or user_id))"/>
                     <button name="action_leaving_soon" type="object" string="I'm Leaving Soon" invisible="not is_mine or leaving_at"/>
                     <button name="action_release" type="object" string="I Unplugged" invisible="not is_mine"/>
                     <button name="action_join_queue" type="object" string="Join Queue"
                             invisible="state == 'free' or is_mine or is_reserved_for_me"/>
+                    <button name="action_report_problem" type="object" string="Report a Problem" invisible="out_of_order"/>
+                    <button name="action_back_in_service" type="object" string="Back in Service" class="btn-primary"
+                            invisible="not out_of_order" groups="ev_charging.ev_charging_group_manager"/>
                     <field name="is_mine" invisible="1"/>
                     <field name="is_reserved_for_me" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Out of Order" bg_color="text-bg-dark" invisible="not active or not out_of_order"/>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="e.g. Charger 1"/></h1>
                     </div>
@@ -104,6 +110,7 @@
                             <field name="zone" placeholder="e.g. P-1"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="provider"/>
+                            <field name="power_kw"/>
                         </group>
                         <group name="session">
                             <field name="user_id" widget="many2one_avatar_user" invisible="not user_id"/>
@@ -132,7 +139,8 @@
                 <field name="location_id"/>
                 <field name="zone"/>
                 <field name="user_id"/>
-                <filter name="free" string="Free" domain="[('state', '=', 'free')]"/>
+                <filter name="free" string="Free" domain="[('state', '=', 'free'), ('out_of_order', '=', False)]"/>
+                <filter name="out_of_order" string="Out of Order" domain="[('out_of_order', '=', True)]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="groupby_location" string="Location" context="{'group_by': 'location_id'}"/>

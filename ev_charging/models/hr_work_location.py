@@ -18,6 +18,11 @@ class HrWorkLocation(models.Model):
         max_height=1920,
         help="Background of the charger map, e.g. a drawing or a photo of the parking seen from above.",
     )
+    ev_price_per_kwh = fields.Float(
+        "Energy Price per kWh",
+        digits=(16, 4),
+        help="Price of one kWh at this location. Leave empty to use the company price.",
+    )
     ev_watcher_ids = fields.Many2many(
         "res.users",
         "ev_charging_location_watcher_rel",
@@ -26,6 +31,12 @@ class HrWorkLocation(models.Model):
         string="Notify When Free",
         copy=False,
     )
+
+    def _ev_get_price_per_kwh(self):
+        """Return the price of one kWh at this location, falling back to the company price."""
+        self.ensure_one()
+        location = self.sudo()
+        return location.ev_price_per_kwh or location.company_id.ev_price_per_kwh
 
     def _ev_get_channel(self):
         """Return the location's EV channel, creating it on first use."""

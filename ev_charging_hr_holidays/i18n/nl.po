@@ -1,0 +1,113 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging_hr_holidays
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.module.module,description:base.module_ev_charging_hr_holidays
+msgid ""
+"\n"
+"When a charger frees up, people who are on validated time off are not called:\n"
+"their place is released and they get a short notice, so the charger goes to\n"
+"someone who is actually at the office.\n"
+msgstr ""
+"\n"
+"Wanneer een laadpaal vrijkomt, worden mensen met goedgekeurd verlof niet opgeroepen:\n"
+"hun plaats wordt vrijgegeven en ze krijgen een korte melding, zodat de laadpaal\n"
+"naar iemand gaat die echt op kantoor is.\n"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_holidays
+msgid "Charging - Time Off"
+msgstr "Charging - Verlof"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model,name:ev_charging_hr_holidays.model_ev_charge_queue
+msgid "Charging Queue Entry"
+msgstr "Wachtrijregel laden"
+
+#. module: ev_charging_hr_holidays
+#. odoo-python
+#: code:addons/ev_charging_hr_holidays/models/ev_charge_queue.py:0
+msgid "Charging: %s"
+msgstr "Charging: %s"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model,name:ev_charging_hr_holidays.model_res_company
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model,name:ev_charging_hr_holidays.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuratie-instellingen"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_ev_charge_queue__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_company__display_name
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_ev_charge_queue__id
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_company__id
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ev_charging_hr_holidays
+#: model_terms:ir.ui.view,arch_db:ev_charging_hr_holidays.res_config_settings_view_form
+msgid ""
+"Release the queue place of people on validated time off instead of calling "
+"them"
+msgstr ""
+"Geef de wachtrijplaats van mensen met goedgekeurd verlof vrij in plaats van "
+"ze op te roepen"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_company__ev_skip_absent
+#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_config_settings__ev_skip_absent
+msgid "Skip People on Time Off"
+msgstr "Mensen met verlof overslaan"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.module.module,summary:base.module_ev_charging_hr_holidays
+msgid ""
+"Skip people on time off when calling the next one in the charging queue"
+msgstr ""
+"Sla mensen met verlof over bij het oproepen van de volgende in de "
+"laadwachtrij"
+
+#. module: ev_charging_hr_holidays
+#: model:ir.model.fields,help:ev_charging_hr_holidays.field_res_company__ev_skip_absent
+#: model:ir.model.fields,help:ev_charging_hr_holidays.field_res_config_settings__ev_skip_absent
+msgid ""
+"When a charger frees up, release the queue place of people on validated time"
+" off instead of calling them."
+msgstr ""
+"Geef, wanneer een laadpaal vrijkomt, de wachtrijplaats van mensen met "
+"goedgekeurd verlof vrij in plaats van ze op te roepen."
+
+#. module: ev_charging_hr_holidays
+#. odoo-python
+#: code:addons/ev_charging_hr_holidays/models/ev_charge_queue.py:0
+msgid ""
+"You are on time off today, so your place in the %s charging queue was "
+"released."
+msgstr ""
+"Je bent vandaag met verlof, dus je plaats in de laadwachtrij van %s is "
+"vrijgegeven."

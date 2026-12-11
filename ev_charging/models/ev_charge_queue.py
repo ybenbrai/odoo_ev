@@ -121,6 +121,12 @@ class EvChargeQueue(models.Model):
             entry.is_mine = entry.user_id == self.env.user
 
     @api.model
+    def _demo_apply_prices(self):
+        """Price the finished demo sessions like real ones, at their location price."""
+        for entry in self.search([("state", "=", "done"), ("price_per_kwh", "=", 0)]):
+            entry.price_per_kwh = entry.location_id._ev_get_price_per_kwh()
+
+    @api.model
     def _next_waiting(self, location):
         """Return the first waiting entry of ``location``."""
         return self.search([("state", "=", "waiting"), ("location_id", "=", location.id)], limit=1)

@@ -3,6 +3,11 @@ import { registry } from "@web/core/registry";
 registry.category("web_tour.tours").add("ev_charging_map_tour", {
     steps: () => [
         {
+            trigger: ".o_ev_charging_map button:contains(Map Office)",
+            content: "Pick the location of the test",
+            run: "click",
+        },
+        {
             trigger: ".o_ev_charging_map_charger.o_ev_charging_map_charging:contains(Tour Charger)",
             content: "The busy charger is shown in the charging colour",
             run: "click",

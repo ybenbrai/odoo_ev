@@ -18,15 +18,15 @@
                     </div>
                     <t t-else="">
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                            <button t-foreach="this.state.locations" t-as="location" t-key="location.id"
+                            <button t-foreach="this.state.locations" t-as="workLocation" t-key="workLocation.id"
                                     class="btn d-flex align-items-center gap-2"
-                                    t-att-class="location.id === this.state.locationId ? 'btn-primary' : 'btn-secondary'"
-                                    t-on-click="() => this.selectLocation(location.id)">
+                                    t-att-class="workLocation.id === this.state.locationId ? 'btn-primary' : 'btn-secondary'"
+                                    t-on-click="() => this.selectLocation(workLocation.id)">
                                 <i class="fa fa-map-marker"/>
-                                <t t-out="location.name"/>
+                                <t t-out="workLocation.name"/>
                                 <span class="badge rounded-pill"
-                                      t-att-class="location.counts.free ? 'text-bg-success' : 'text-bg-secondary'">
-                                    <t t-out="location.counts.free"/>/<t t-out="location.chargers.length"/>
+                                      t-att-class="workLocation.counts.free ? 'text-bg-success' : 'text-bg-secondary'">
+                                    <t t-out="workLocation.counts.free"/>/<t t-out="workLocation.chargers.length"/>
                                 </span>
                             </button>
                             <button t-if="this.location.can_edit_plan" class="btn btn-link ms-auto" t-on-click="() => this.editPlan()">

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charge_queue_view_list_sessions" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.list.sessions.inherit.account</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="inherit_id" ref="ev_charging.ev_charge_queue_view_list_sessions"/>
+        <field name="arch" type="xml">
+            <field name="cost" position="after">
+                <field name="invoice_id" optional="show" groups="ev_charging.group_ev_charging_cost"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_view_list" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.list.inherit.account</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="inherit_id" ref="ev_charging.ev_charge_queue_view_list"/>
+        <field name="arch" type="xml">
+            <field name="cost" position="after">
+                <field name="invoice_id" optional="hide" groups="ev_charging.group_ev_charging_cost"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_view_search" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.search.inherit.account</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="inherit_id" ref="ev_charging.ev_charge_queue_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="history" position="after">
+                <filter name="to_invoice" string="To Invoice"
+                        domain="[('state', '=', 'done'), ('cost', '>', 0), ('invoice_line_id', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

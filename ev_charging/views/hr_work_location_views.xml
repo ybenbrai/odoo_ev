@@ -8,6 +8,8 @@
             <field name="location_type" position="after">
                 <field name="ev_open_to_all" groups="ev_charging.ev_charging_group_manager"/>
                 <field name="ev_map_image" widget="image" class="w-50" groups="ev_charging.ev_charging_group_manager"/>
+                <field name="ev_price_per_kwh" groups="ev_charging.ev_charging_group_manager,ev_charging.group_ev_charging_cost"
+                       placeholder="Company price"/>
             </field>
         </field>
     </record>

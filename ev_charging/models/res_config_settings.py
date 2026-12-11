@@ -7,6 +7,13 @@ class ResConfigSettings(models.TransientModel):
 
     ev_location_policy = fields.Selection(related="company_id.ev_location_policy", readonly=False)
     ev_max_queues = fields.Integer(related="company_id.ev_max_queues", readonly=False)
+    ev_price_per_kwh = fields.Float(related="company_id.ev_price_per_kwh", readonly=False)
+    ev_billing_policy = fields.Selection(related="company_id.ev_billing_policy", readonly=False)
+    group_ev_charging_cost = fields.Boolean(
+        "Energy Costs",
+        implied_group="ev_charging.group_ev_charging_cost",
+        group="base.group_user",
+    )
     ev_claim_timeout = fields.Integer(
         "Minutes to Plug In", default=10, config_parameter="ev_charging.claim_timeout")
     ev_leaving_delay = fields.Integer(

@@ -39,6 +39,12 @@ class EvChargeQueue(models.Model):
     started_at = fields.Datetime("Charging Started")
     ended_at = fields.Datetime("Charging Ended")
     energy_kwh = fields.Float("Energy (kWh)", digits=(16, 2))
+    energy_estimated = fields.Boolean(
+        help="The charger has no meter: the energy is estimated from its power and the charging time.",
+    )
+    price_per_kwh = fields.Float("Price per kWh", digits=(16, 4))
+    currency_id = fields.Many2one(related="company_id.currency_id")
+    cost = fields.Monetary(compute="_compute_cost", store=True)
     wait_minutes = fields.Integer("Wait (min)", compute="_compute_minutes", store=True, aggregator="avg")
     duration_minutes = fields.Integer("Duration (min)", compute="_compute_minutes", store=True, aggregator="avg")
     position = fields.Integer(compute="_compute_position")
@@ -73,6 +79,11 @@ class EvChargeQueue(models.Model):
             entry.duration_minutes = (
                 int((entry.ended_at - start).total_seconds() // 60) if start and entry.ended_at else 0
             )
+
+    @api.depends("energy_kwh", "price_per_kwh")
+    def _compute_cost(self):
+        for entry in self:
+            entry.cost = entry.currency_id.round(entry.energy_kwh * entry.price_per_kwh) if entry.currency_id else 0.0
 
     @api.depends("state", "queued_at", "location_id")
     def _compute_position(self):

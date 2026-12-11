@@ -319,3 +319,35 @@ class TestEvCharging(EvChargingCommon):
         other.with_user(self.user_1).action_start_charging()
         self.assertEqual((entry.state, entry.charger_id), ("charging", other))
         self.assertEqual(reserved.state, "free")
+
+    def test_session_cost_measured_and_estimated(self):
+        self.env.company.ev_price_per_kwh = 0.30
+        self.location_a.ev_price_per_kwh = 0.25
+        self.charger_a.write({"power_kw": 11.0})
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "charging")])
+        entry.started_at = fields.Datetime.now() - timedelta(hours=2)
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertEqual(entry.state, "done")
+        self.assertTrue(entry.energy_estimated, "A charger without meter estimates the energy from its power")
+        self.assertAlmostEqual(entry.energy_kwh, 22.0, delta=0.1)
+        self.assertEqual(entry.price_per_kwh, 0.25, "The location price wins over the company price")
+        self.assertAlmostEqual(entry.cost, 5.5, delta=0.05)
+
+        self.charger_b.with_user(self.user_2).action_start_charging()
+        self.charger_b.sudo().write({"start_reading": 100.0, "current_reading": 112.5})
+        self.charger_b.with_user(self.user_2).action_release()
+        entry_b = self.Queue.search([("user_id", "=", self.user_2.id), ("state", "=", "done")])
+        self.assertFalse(entry_b.energy_estimated)
+        self.assertEqual(entry_b.energy_kwh, 12.5, "Measured energy is kept as is")
+        self.assertEqual(entry_b.price_per_kwh, 0.30, "Without a location price, the company price applies")
+        self.assertAlmostEqual(entry_b.cost, 3.75, delta=0.01)
+
+        self.location_a.ev_price_per_kwh = 0.50
+        self.assertAlmostEqual(entry.cost, 5.5, delta=0.05, msg="A price change does not rewrite past sessions")
+
+    def test_session_without_power_or_price_costs_nothing(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.charger_a.with_user(self.user_1).action_release()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "done")])
+        self.assertEqual((entry.energy_kwh, entry.cost, entry.energy_estimated), (0.0, 0.0, False))

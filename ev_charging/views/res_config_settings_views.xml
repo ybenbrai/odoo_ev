@@ -17,6 +17,22 @@
                             <field name="ev_max_queues"/>
                         </setting>
                     </block>
+                    <block title="Energy" name="ev_charging_energy">
+                        <setting id="ev_charging_cost" help="Compute the cost of every charging session from a price per kWh">
+                            <field name="group_ev_charging_cost"/>
+                            <div class="content-group mt-2" invisible="not group_ev_charging_cost">
+                                <div class="row">
+                                    <label for="ev_price_per_kwh" class="col-lg-4 o_light_label"/>
+                                    <field name="ev_price_per_kwh"/>
+                                </div>
+                                <div class="text-muted">Work locations can set their own price.</div>
+                            </div>
+                        </setting>
+                        <setting string="Who Pays" company_dependent="1" invisible="not group_ev_charging_cost"
+                                 help="Install the integrations below to deduct costs from payslips or invoice them">
+                            <field name="ev_billing_policy" widget="radio"/>
+                        </setting>
+                    </block>
                     <block title="Queue" name="ev_charging_queue">
                         <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">
                             <field name="ev_claim_timeout"/>

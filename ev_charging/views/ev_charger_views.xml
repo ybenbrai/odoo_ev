@@ -104,6 +104,7 @@
                             <field name="zone" placeholder="e.g. P-1"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="provider"/>
+                            <field name="power_kw"/>
                         </group>
                         <group name="session">
                             <field name="user_id" widget="many2one_avatar_user" invisible="not user_id"/>

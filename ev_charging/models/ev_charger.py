@@ -29,6 +29,12 @@ class EvCharger(models.Model):
     active = fields.Boolean(default=True)
     location_id = fields.Many2one("hr.work.location", required=True, index=True)
     zone = fields.Char(help="Charging area within the work location, e.g. P-1. Shown in every ping.")
+    power_kw = fields.Float(
+        "Charging Power (kW)",
+        digits=(16, 1),
+        help="Nominal power of the charger. For chargers without a meter, the energy of a session "
+        "is estimated from this power and the charging time.",
+    )
     company_id = fields.Many2one(related="location_id.company_id", store=True, index=True)
     provider = fields.Selection(
         [("manual", "Manual")],
@@ -384,11 +390,25 @@ class EvCharger(models.Model):
 
     def _end_session(self):
         """Close the running session: the queue entry is ``done`` and the charger ``free``."""
+        now = fields.Datetime.now()
         for charger in self:
-            self.env["ev.charge.queue"].search(
-                [("charger_id", "=", charger.id), ("state", "=", "charging")],
-            ).write({"state": "done", "energy_kwh": charger.energy_kwh})
+            entries = self.env["ev.charge.queue"].search([("charger_id", "=", charger.id), ("state", "=", "charging")])
+            for entry in entries:
+                entry.write({
+                    "state": "done",
+                    "ended_at": now,
+                    "price_per_kwh": charger.location_id._ev_get_price_per_kwh(),
+                    **charger._get_session_energy(entry.started_at, now),
+                })
         self.write(self._end_session_vals())
+
+    def _get_session_energy(self, start, end):
+        """Return the energy of the session ending now: measured, or estimated from the charger power."""
+        self.ensure_one()
+        if self.energy_kwh or not self.power_kw or not start:
+            return {"energy_kwh": self.energy_kwh, "energy_estimated": False}
+        hours = max((end - start).total_seconds(), 0) / 3600
+        return {"energy_kwh": round(self.power_kw * hours, 2), "energy_estimated": True}
 
     def _reset(self):
         """End any session and give a pending reservation back to the queue, keeping its place."""

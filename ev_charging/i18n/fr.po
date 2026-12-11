@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:52+0000\n"
+"POT-Creation-Date: 2026-12-11 20:21+0000\n"
 "PO-Revision-Date: 2026-12-10 23:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -176,8 +176,32 @@ msgstr "%(user)s a rejoint la file d'attente (position %(position)s)."
 #. module: ev_charging
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%(user)s reported a problem on %(charger)s:"
+msgstr "%(user)s a signalé un problème sur %(charger)s :"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%s is back in service."
+msgstr "%s est remise en service."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
 msgid "%s is free right now, go for it!"
 msgstr "%s est libre maintenant, foncez !"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/wizard/ev_charger_problem.py:0
+msgid "%s is out of order until it is fixed."
+msgstr "%s est hors service jusqu'à sa réparation."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "%s is out of order."
+msgstr "%s est hors service."
 
 #. module: ev_charging
 #: model:ir.actions.report,print_report_name:ev_charging.ev_charger_report_qr_label
@@ -200,6 +224,24 @@ msgstr ", branchez-vous avant"
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
 msgid "<i class=\"oi me-1\" data-icon=\"logout\" title=\"Leaving\"/>Leaving at"
 msgstr "<i class=\"oi me-1\" data-icon=\"logout\" title=\"Départ\"/>Départ à"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
+msgid ""
+"<span invisible=\"not out_of_order\" class=\"badge text-bg-dark\">Out of "
+"Order</span>"
+msgstr ""
+"<span invisible=\"not out_of_order\" class=\"badge text-bg-dark\">Hors "
+"service</span>"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__out_of_order
+msgid ""
+"A problem was reported: nobody is called to this charger until it is back in"
+" service."
+msgstr ""
+"Un problème a été signalé : personne n'est appelé sur cette borne jusqu'à sa"
+" remise en service."
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
@@ -275,6 +317,35 @@ msgid "Available Location"
 msgstr "Emplacement disponible"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_consumption_kwh_100km
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_consumption_kwh_100km
+msgid "Average Consumption (kWh/100 km)"
+msgstr "Consommation moyenne (kWh/100 km)"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_consumption_kwh_100km
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_consumption_kwh_100km
+msgid ""
+"Average consumption of the electric cars, used to convert energy into "
+"distance."
+msgstr ""
+"Consommation moyenne des voitures électriques, utilisée pour convertir "
+"l'énergie en distance."
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_co2_fossil_g_km
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_co2_fossil_g_km
+msgid "Average emissions of the fuel car an electric car replaces."
+msgstr ""
+"Émissions moyennes de la voiture thermique qu'une voiture électrique "
+"remplace."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+msgid "Back in Service"
+msgstr "Remise en service"
+
+#. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_hr_work_location__ev_map_image
 msgid ""
 "Background of the charger map, e.g. a drawing or a photo of the parking seen"
@@ -282,6 +353,11 @@ msgid ""
 msgstr ""
 "Arrière-plan du plan des bornes, par ex. un dessin ou une photo du parking "
 "vu du dessus."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__co2_avoided_kg
+msgid "CO2 Avoided (kg)"
+msgstr "CO2 évité (kg)"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__called_at
@@ -295,6 +371,7 @@ msgstr "Peut aussi recharger à"
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_join_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_problem_view_form
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -316,12 +393,23 @@ msgid "Car Full Reminder (min)"
 msgstr "Rappel voiture pleine (min)"
 
 #. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_co2_grid_g_kwh
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_co2_grid_g_kwh
+msgid ""
+"Carbon intensity of the electricity used by the chargers. Use 0 for "
+"certified green energy."
+msgstr ""
+"Intensité carbone de l'électricité utilisée par les bornes. Utilisez 0 pour "
+"une énergie verte certifiée."
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_res_users__ev_card_rfid
 msgid "Charge Card RFID"
 msgstr "RFID de la carte de recharge"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__charger_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__charger_id
 msgid "Charger"
 msgstr "Borne"
 
@@ -388,6 +476,11 @@ msgid "Charging For"
 msgstr "En charge depuis"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__power_kw
+msgid "Charging Power (kW)"
+msgstr "Puissance de recharge (kW)"
+
+#. module: ev_charging
 #: model:ir.model,name:ev_charging.model_ev_charge_queue
 msgid "Charging Queue Entry"
 msgstr "Entrée de la file d'attente de recharge"
@@ -418,6 +511,22 @@ msgid "Charging: %s"
 msgstr "Charging : %s"
 
 #. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+msgid "Charging: problem on %s"
+msgstr "Charging : problème sur %s"
+
+#. module: ev_charging
+#: model:res.groups,name:ev_charging.group_ev_charging_cost
+msgid "Charging: show energy costs"
+msgstr "Charging : afficher les coûts énergétiques"
+
+#. module: ev_charging
+#: model:res.groups,name:ev_charging.group_ev_charging_sustainability
+msgid "Charging: show sustainability"
+msgstr "Charging : afficher le développement durable"
+
+#. module: ev_charging
 #: model:ir.actions.server,name:ev_charging.ir_cron_ev_charging_sync_ir_actions_server
 msgid "Charging: sync chargers and dispatch queues"
 msgstr "Charging : synchroniser les bornes et répartir les files"
@@ -430,6 +539,22 @@ msgid "Company"
 msgstr "Société"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_fleet
+msgid "Company Cars"
+msgstr "Voitures de société"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.hr_work_location_form_view
+msgid "Company price"
+msgstr "Prix de la société"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Compute the cost of every charging session from a price per kWh"
+msgstr ""
+"Calculer le coût de chaque session de recharge à partir d'un prix par kWh"
+
+#. module: ev_charging
 #: model:ir.model,name:ev_charging.model_res_config_settings
 msgid "Config Settings"
 msgstr "Paramètres de configuration"
@@ -440,9 +565,15 @@ msgid "Configuration"
 msgstr "Configuration"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__cost
+msgid "Cost"
+msgstr "Coût"
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__create_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__create_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__create_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
@@ -450,8 +581,14 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__create_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__create_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__create_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__create_date
 msgid "Created on"
 msgstr "Créé le"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__currency_id
+msgid "Currency"
+msgstr "Devise"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__current_reading
@@ -459,15 +596,39 @@ msgid "Current Reading"
 msgstr "Relevé actuel"
 
 #. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Deduct the cost of charging from payslips"
+msgstr "Déduire le coût de la recharge des fiches de paie"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_price_per_kwh
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_price_per_kwh
+msgid ""
+"Default price of one kWh, used to compute the cost of each session. Work "
+"locations can set their own price."
+msgstr ""
+"Prix par défaut d'un kWh, utilisé pour calculer le coût de chaque session. "
+"Les emplacements de travail peuvent définir leur propre prix."
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_res_company__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_res_users__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charge_queue__distance_km
+msgid ""
+"Distance the charged energy covers, from the company's average consumption."
+msgstr ""
+"Distance couverte par l'énergie rechargée, d'après la consommation moyenne "
+"de la société."
 
 #. module: ev_charging
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__done
@@ -504,15 +665,58 @@ msgstr ""
 " 1."
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__distance_km
+msgid "Electric Distance (km)"
+msgstr "Distance électrique (km)"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_co2_grid_g_kwh
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_co2_grid_g_kwh
+msgid "Electricity Emissions (g CO2/kWh)"
+msgstr "Émissions de l'électricité (g CO2/kWh)"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charge_queue__co2_avoided_kg
+msgid ""
+"Emissions of a fuel car over the same distance, minus the emissions of the "
+"electricity. Computed with the company factors when the session ends."
+msgstr ""
+"Émissions d'une voiture thermique sur la même distance, moins les émissions "
+"de l'électricité. Calculées avec les facteurs de la société à la fin de la "
+"session."
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
 msgid "Employee"
 msgstr "Employé"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Energy"
+msgstr "Énergie"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__energy_kwh
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__energy_kwh
 msgid "Energy (kWh)"
 msgstr "Énergie (kWh)"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__group_ev_charging_cost
+msgid "Energy Costs"
+msgstr "Coûts énergétiques"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__energy_estimated
+msgid "Energy Estimated"
+msgstr "Énergie estimée"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_price_per_kwh
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_price_per_kwh
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_price_per_kwh
+msgid "Energy Price per kWh"
+msgstr "Prix de l'énergie par kWh"
 
 #. module: ev_charging
 #: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_report
@@ -548,6 +752,12 @@ msgstr "Abonnés (Partenaires)"
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
 msgid "Free"
 msgstr "Libre"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_co2_fossil_g_km
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_co2_fossil_g_km
+msgid "Fuel Car Emissions (g CO2/km)"
+msgstr "Émissions des voitures thermiques (g CO2/km)"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__full_reminded
@@ -599,6 +809,11 @@ msgid "History"
 msgstr "Historique"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_hr_expense
+msgid "Home Charging"
+msgstr "Recharge à domicile"
+
+#. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__map_position_x
 msgid "Horizontal position on the location map, in % of its width."
 msgstr ""
@@ -631,12 +846,20 @@ msgstr "Je pars bientôt"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__id
 #: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__id
 #: model:ir.model.fields,field_description:ev_charging.field_res_company__id
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__id
 #: model:ir.model.fields,field_description:ev_charging.field_res_users__id
 msgid "ID"
 msgstr "ID"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Identify drivers from the charge cards of their company cars"
+msgstr ""
+"Identifier les conducteurs grâce aux cartes de recharge de leurs voitures de"
+" société"
 
 #. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__message_needaction
@@ -663,6 +886,30 @@ msgid ""
 msgstr ""
 "Dans combien de files d'attente une personne peut attendre en même temps. "
 "Ses autres places sont libérées dès qu'elle se branche quelque part."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid ""
+"Install the integrations below to deduct costs from payslips or invoice them"
+msgstr ""
+"Installez les intégrations ci-dessous pour déduire les coûts des fiches de "
+"paie ou les facturer"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Integrations"
+msgstr "Intégrations"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Invoice charging sessions to people or partner companies"
+msgstr ""
+"Facturer les sessions de recharge aux personnes ou aux sociétés partenaires"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_account
+msgid "Invoicing"
+msgstr "Facturation"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__message_is_follower
@@ -721,6 +968,7 @@ msgstr "Dernière synchronisation"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__write_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__write_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__write_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
@@ -728,6 +976,7 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__write_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__write_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__write_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
@@ -783,6 +1032,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
 msgid "Location"
 msgstr "Emplacement"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_maintenance
+msgid "Maintenance"
+msgstr "Maintenance"
 
 #. module: ev_charging
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__provider__manual
@@ -853,6 +1107,12 @@ msgid "Missed Turn"
 msgstr "Tour manqué"
 
 #. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action_my_sessions
+#: model:ir.ui.menu,name:ev_charging.ev_charge_queue_menu_my_sessions
+msgid "My Sessions"
+msgstr "Mes sessions"
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__name
 msgid "Name"
 msgstr "Nom"
@@ -882,6 +1142,12 @@ msgid "No charger yet"
 msgstr "Aucune borne pour l'instant"
 
 #. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_my_sessions
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_sustainability
+msgid "No charging session yet"
+msgstr "Aucune session de recharge pour l'instant"
+
+#. module: ev_charging
 #: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_report
 msgid "No charging sessions yet"
 msgstr "Aucune session de recharge pour l'instant"
@@ -896,6 +1162,16 @@ msgstr "Personne n'attend"
 #: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
 msgid "Nobody is waiting."
 msgstr "Personne n'attend."
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__power_kw
+msgid ""
+"Nominal power of the charger. For chargers without a meter, the energy of a "
+"session is estimated from this power and the charging time."
+msgstr ""
+"Puissance nominale de la borne. Pour les bornes sans compteur, l'énergie "
+"d'une session est estimée à partir de cette puissance et de la durée de "
+"recharge."
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
@@ -930,6 +1206,13 @@ msgstr "Nombre de messages avec une erreur d'envoi"
 #. module: ev_charging
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
+msgid "Only Charging administrators can put a charger back in service."
+msgstr ""
+"Seuls les administrateurs Charging peuvent remettre une borne en service."
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
 msgid "Only Charging administrators can sync chargers."
 msgstr "Seuls les administrateurs Charging peuvent synchroniser les bornes."
 
@@ -945,6 +1228,19 @@ msgid "Open to Other Employees"
 msgstr "Ouvert aux autres employés"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__out_of_order
+msgid "Out Of Order"
+msgstr "Hors service"
+
+#. module: ev_charging
+#. odoo-javascript
+#: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
+msgid "Out of Order"
+msgstr "Hors service"
+
+#. module: ev_charging
 #: model:ir.model.fields.selection,name:ev_charging.selection__res_company__ev_location_policy__own
 msgid "Own work location only"
 msgstr "Uniquement leur emplacement de travail"
@@ -956,6 +1252,11 @@ msgstr "Uniquement leur emplacement de travail"
 #: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_map_image
 msgid "Parking Plan"
 msgstr "Plan du parking"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_hr_payroll
+msgid "Payroll"
+msgstr "Paie"
 
 #. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__reserved_entry_id
@@ -991,6 +1292,19 @@ msgid "Position"
 msgstr "Position"
 
 #. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_hr_work_location__ev_price_per_kwh
+msgid ""
+"Price of one kWh at this location. Leave empty to use the company price."
+msgstr ""
+"Prix d'un kWh à cet emplacement. Laissez vide pour utiliser le prix de la "
+"société."
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__price_per_kwh
+msgid "Price per kWh"
+msgstr "Prix par kWh"
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__provider
 msgid "Provider"
 msgstr "Fournisseur"
@@ -1011,6 +1325,30 @@ msgstr "File d'attente"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__queued_at
 msgid "Queued At"
 msgstr "En file depuis"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Reimburse home charging of company cars through Expenses"
+msgstr ""
+"Rembourser la recharge à domicile des voitures de société via les notes de "
+"frais"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_problem_view_form
+msgid "Report"
+msgstr "Signaler"
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_ev_charger_problem
+msgid "Report a Charger Problem"
+msgstr "Signaler un problème de borne"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger.py:0
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+msgid "Report a Problem"
+msgstr "Signaler un problème"
 
 #. module: ev_charging
 #: model:ir.ui.menu,name:ev_charging.ev_charging_menu_reporting
@@ -1074,6 +1412,11 @@ msgid "Session Start"
 msgstr "Début de la session"
 
 #. module: ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_report_sessions
+msgid "Sessions"
+msgstr "Sessions"
+
+#. module: ev_charging
 #: model:ir.actions.act_window,name:ev_charging.ev_charging_config_settings_action
 #: model:ir.ui.menu,name:ev_charging.ev_charging_menu_settings
 msgid "Settings"
@@ -1084,6 +1427,23 @@ msgstr "Paramètres"
 msgid "Share EV chargers with a fair queue per office"
 msgstr ""
 "Partagez les bornes de recharge avec une file d'attente équitable par bureau"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Show the electric distance and the CO2 avoided compared to fuel cars"
+msgstr ""
+"Afficher la distance électrique et le CO2 évité par rapport aux voitures "
+"thermiques"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Skip people on time off when calling the next one"
+msgstr "Ignorer les personnes en congé lors de l'appel du suivant"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_smappee
+msgid "Smappee Chargers"
+msgstr "Bornes Smappee"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__start_reading
@@ -1103,9 +1463,74 @@ msgid "Stop"
 msgstr "Arrêter"
 
 #. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action_sustainability
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__group_ev_charging_sustainability
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_report_sustainability
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_graph_sustainability
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_pivot_sustainability
+msgid "Sustainability"
+msgstr "Développement durable"
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_list
 msgid "Sync Now"
 msgstr "Synchroniser maintenant"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Sync state, driver card and energy from Smappee charging stations"
+msgstr ""
+"Synchroniser l'état, la carte du conducteur et l'énergie depuis les bornes "
+"de recharge Smappee"
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/wizard/ev_charger_problem.py:0
+msgid "Thanks for reporting"
+msgstr "Merci pour votre signalement"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_sustainability
+msgid ""
+"The CO2 avoided by charging electric cars instead of driving fuel cars, "
+"month after month."
+msgstr ""
+"Le CO2 évité en rechargeant des voitures électriques plutôt qu'en roulant en"
+" voiture thermique, mois après mois."
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charge_queue__energy_estimated
+msgid ""
+"The charger has no meter: the energy is estimated from its power and the "
+"charging time."
+msgstr ""
+"La borne n'a pas de compteur : l'énergie est estimée à partir de sa "
+"puissance et de la durée de recharge."
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_problem_view_form
+msgid ""
+"The charger leaves the queue until a Charging administrator puts it back in "
+"service."
+msgstr ""
+"La borne quitte la file d'attente jusqu'à ce qu'un administrateur Charging "
+"la remette en service."
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__res_company__ev_billing_policy__company
+msgid "The company pays"
+msgstr "La société paie"
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_company__ev_billing_policy
+#: model:ir.model.fields,help:ev_charging.field_res_config_settings__ev_billing_policy
+msgid ""
+"The company pays: costs are only tracked in the reporting. Other options "
+"appear when the related integrations are installed."
+msgstr ""
+"La société paie : les coûts sont uniquement suivis dans les rapports. "
+"D'autres options apparaissent lorsque les intégrations correspondantes sont "
+"installées."
 
 #. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__leaving_at
@@ -1131,9 +1556,21 @@ msgstr ""
 "Cette carte de recharge est déjà enregistrée sur un autre utilisateur."
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_hr_holidays
+msgid "Time Off"
+msgstr "Congés"
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list_sessions
 msgid "Total"
 msgstr "Total"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Turn reported charger problems into maintenance requests"
+msgstr ""
+"Transformer les problèmes de bornes signalés en demandes de maintenance"
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
@@ -1191,6 +1628,11 @@ msgid "We'll ping you as soon as a charger is free at"
 msgstr "On vous prévient dès qu'une borne se libère à"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__description
+msgid "What Is Wrong?"
+msgstr "Quel est le problème ?"
+
+#. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_hr_work_location__ev_open_to_all
 msgid ""
 "When charging is restricted to the employee's own work location, employees "
@@ -1211,6 +1653,13 @@ msgid "Where do you want to charge?"
 msgstr "Où voulez-vous recharger ?"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_billing_policy
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_billing_policy
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Who Pays"
+msgstr "Qui paie"
+
+#. module: ev_charging
 #: model:ir.model,name:ev_charging.model_hr_work_location
 msgid "Work Location"
 msgstr "Emplacement de travail"
@@ -1219,6 +1668,11 @@ msgstr "Emplacement de travail"
 #: model:ir.ui.menu,name:ev_charging.ev_charging_menu_work_locations
 msgid "Work Locations"
 msgstr "Emplacements de travail"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Work locations can set their own price."
+msgstr "Les emplacements de travail peuvent définir leur propre prix."
 
 #. module: ev_charging
 #. odoo-python
@@ -1293,6 +1747,14 @@ msgid "Your car on"
 msgstr "Votre voiture sur"
 
 #. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_my_sessions
+msgid ""
+"Your finished charging sessions appear here, with their energy and cost."
+msgstr ""
+"Vos sessions de recharge terminées apparaissent ici, avec leur énergie et "
+"leur coût."
+
+#. module: ev_charging
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/components/ev_charging_banner.xml:0
 msgid "Your turn! Go to"
@@ -1319,6 +1781,11 @@ msgstr "par ex. Borne 1"
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
 msgid "e.g. P-1"
 msgstr "par ex. P-1"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_problem_view_form
+msgid "e.g. The cable is damaged, the screen shows an error..."
+msgstr "par ex. Le câble est endommagé, l'écran affiche une erreur..."
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban

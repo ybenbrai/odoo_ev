@@ -21,6 +21,8 @@ Install a provider module (e.g. Charging - Smappee) to sync chargers automatical
     "author": "Youness",
     "website": "https://ybenbrai.github.io/charging-odoo/",
     "license": "OPL-1",
+    "price": 179.0,
+    "currency": "EUR",
     "images": ["static/description/banner.png"],
     "depends": ["hr", "mail"],
     "data": [

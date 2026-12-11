@@ -7,11 +7,13 @@ on their user (e.g. a partner company sharing the building). Sessions are
 invoiced on demand or automatically each month, one invoice per customer with a
 line per session.
 """,
-    "version": "1.0",
+    "version": "20.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",
-    "license": "LGPL-3",
+    "website": "https://ybenbrai.github.io/charging-odoo/",
+    "license": "OPL-1",
+    "images": ["static/description/banner.png"],
     "depends": ["ev_charging", "account"],
     "data": [
         "data/ev_charging_account_data.xml",

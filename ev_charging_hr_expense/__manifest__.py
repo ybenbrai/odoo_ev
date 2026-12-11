@@ -6,11 +6,13 @@ Employees declare the energy they charged at home each month, with a photo of th
 meter. An expense is created at the reimbursement rate per kWh set in the
 Charging settings, and follows the usual expense approval.
 """,
-    "version": "1.0",
+    "version": "20.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",
-    "license": "LGPL-3",
+    "website": "https://ybenbrai.github.io/charging-odoo/",
+    "license": "OPL-1",
+    "images": ["static/description/banner.png"],
     "depends": ["ev_charging", "hr_expense"],
     "data": [
         "security/ir.access.csv",

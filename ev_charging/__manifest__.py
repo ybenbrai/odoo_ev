@@ -16,10 +16,11 @@ Share the electric vehicle chargers of your offices fairly.
 
 Install a provider module (e.g. Charging - Smappee) to sync chargers automatically.
 """,
-    "version": "1.0",
+    "version": "20.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "images": ["static/description/banner.png"],
     "depends": ["hr", "mail"],
     "data": [
         "security/ev_charging_security.xml",

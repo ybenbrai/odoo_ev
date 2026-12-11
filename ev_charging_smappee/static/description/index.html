@@ -1,0 +1,46 @@
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold" style="color:#1A6F66;">Charging - Smappee</h1>
+            <p class="lead">
+                Connect your Smappee charging stations to the <b>Charging</b> app. Every minute, Odoo reads
+                each station's session from the Smappee cloud: who is charging, since when, how much energy,
+                and when the car is full.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <img src="banner.png" class="img-fluid rounded-3 shadow" alt="Charging - Smappee"/>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h4 class="fw-bold">Live state</h4>
+            <p>Plugging in and unplugging update the charger and the queue on their own, without anyone pressing a button.</p>
+        </div>
+        <div class="col-md-6">
+            <h4 class="fw-bold">Driver by charge card</h4>
+            <p>The RFID card of the session identifies the driver. Unknown cards are learned the first time the driver confirms.</p>
+        </div>
+        <div class="col-md-6">
+            <h4 class="fw-bold">Energy and car full</h4>
+            <p>Energy delivered is shown in kWh, and the driver is told when the car stops charging.</p>
+        </div>
+        <div class="col-md-6">
+            <h4 class="fw-bold">Read only and safe</h4>
+            <p>The module only reads from Smappee and never controls the stations. One failing station never blocks the others.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="fw-bold text-center mb-4">Setup</h2>
+    <ol class="lead mx-auto" style="max-width:48rem;">
+        <li>Ask Smappee for API credentials (client ID and secret).</li>
+        <li>Enter them with your Smappee login in <b>Charging &gt; Configuration &gt; Settings</b>.</li>
+        <li>On each charger, choose the <b>Smappee</b> provider and enter the station's serial number.</li>
+    </ol>
+    <p class="text-center text-muted">Requires the <b>Charging</b> app and a Smappee account with API access.</p>
+</section>

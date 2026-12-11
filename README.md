@@ -421,4 +421,4 @@ ev_charging_fleet/
 
 ---
 
-**License:** LGPL-3 · **Author:** Youness
+**License:** OPL-1 (see [LICENSE](LICENSE)) · **Author:** Youness

@@ -6,10 +6,11 @@ Store the charge card of each company car on the Fleet vehicle. When a session
 starts with that card, the vehicle's driver is identified and the car is shown
 on the charger.
 """,
-    "version": "1.0",
+    "version": "20.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "images": ["static/description/banner.png"],
     "depends": ["ev_charging", "hr_fleet"],
     "data": [
         "security/ev_charging_fleet_security.xml",

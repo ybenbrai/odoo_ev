@@ -319,3 +319,9 @@ class TestEvCharging(EvChargingCommon):
         other.with_user(self.user_1).action_start_charging()
         self.assertEqual((entry.state, entry.charger_id), ("charging", other))
         self.assertEqual(reserved.state, "free")
+
+    def test_employee_sets_own_charge_card(self):
+        self.user_2.with_user(self.user_2).write({"ev_card_rfid": "OWN-CARD"})
+        self.assertEqual(self.user_2.ev_card_rfid, "OWN-CARD")
+        with self.assertRaises(AccessError):
+            self.user_3.with_user(self.user_2).write({"ev_card_rfid": "NOT-MINE"})

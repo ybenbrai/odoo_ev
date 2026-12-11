@@ -53,6 +53,10 @@ class EvCharger(models.Model):
         required=True,
         tracking=True,
     )
+    out_of_order = fields.Boolean(
+        readonly=True, tracking=True,
+        help="A problem was reported: nobody is called to this charger until it is back in service.",
+    )
     user_id = fields.Many2one("res.users", string="Used By", readonly=True, tracking=True)
     reserved_entry_id = fields.Many2one(
         "ev.charge.queue",
@@ -165,6 +169,8 @@ class EvCharger(models.Model):
             self._check_not_charging_elsewhere(user)
             self.sudo()._claim(user)
             return
+        if self.out_of_order and self.state == "free":
+            raise UserError(self.env._("%s is out of order.", self.display_name))
         if self.state == "reserved" and not self.is_reserved_for_me:
             if not is_manager:
                 raise UserError(self.env._(
@@ -206,7 +212,7 @@ class EvCharger(models.Model):
         self.ensure_one()
         if not self.env.user._ev_can_charge_at(self.location_id):
             raise UserError(self.env._("You are not allowed to charge at %s.", self.location_id.name))
-        free = self.search([("location_id", "=", self.location_id.id), ("state", "=", "free")], limit=1)
+        free = self.search([("location_id", "=", self.location_id.id), *self._get_free_domain()], limit=1)
         if free:
             raise UserError(self.env._("%s is free right now, go for it!", free.display_name))
         self.location_id.sudo().ev_watcher_ids = [(4, self.env.uid)]
@@ -218,6 +224,57 @@ class EvCharger(models.Model):
         self._check_is_mine()
         self.sudo()._reset()
         self.env["ev.charger"].sudo()._dispatch()
+
+    def action_report_problem(self):
+        """Open the wizard to report a problem on this charger."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Report a Problem"),
+            "res_model": "ev.charger.problem",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_charger_id": self.id},
+        }
+
+    def action_back_in_service(self):
+        """The problem is solved: the charger takes part in the queue again (managers only)."""
+        if not self.env.user.has_group(MANAGER_GROUP):
+            raise AccessError(self.env._("Only Charging administrators can put a charger back in service."))
+        self._set_back_in_service()
+
+    def _set_back_in_service(self):
+        chargers = self.filtered("out_of_order")
+        chargers.sudo().out_of_order = False
+        for charger in chargers:
+            charger.sudo().message_post(body=self.env._("%s is back in service.", charger.display_name))
+        self.env["ev.charger"].sudo()._dispatch()
+
+    def _report_problem(self, description):
+        """Take the charger out of the queue and tell the Charging administrators what is wrong."""
+        self.ensure_one()
+        charger = self.sudo()
+        charger.out_of_order = True
+        body = Markup("%s<br/>%s") % (
+            self.env._("%(user)s reported a problem on %(charger)s:", user=self.env.user.name, charger=self.display_name),
+            description,
+        )
+        charger.message_post(body=body, author_id=self.env.user.partner_id.id)
+        managers = self.env.ref(MANAGER_GROUP).sudo().all_user_ids.filtered(lambda user: not user.share)
+        if managers:
+            charger.message_notify(
+                partner_ids=managers.partner_id.ids,
+                body=body,
+                subject=self.env._("Charging: problem on %s", self.display_name),
+            )
+        if charger.state == "reserved":
+            charger._reset()
+            self.env["ev.charger"].sudo()._dispatch()
+
+    @api.model
+    def _get_free_domain(self):
+        """Return the domain of chargers the queue can send people to."""
+        return [("state", "=", "free"), ("out_of_order", "=", False)]
 
     def action_sync_now(self):
         """Run the provider sync immediately (managers only)."""
@@ -294,7 +351,7 @@ class EvCharger(models.Model):
         """Tell whether another charger of this location is free, so the called person may use it instead."""
         self.ensure_one()
         return bool(self.search_count(
-            [("location_id", "=", self.location_id.id), ("state", "=", "free"), ("id", "!=", self.id)],
+            [("location_id", "=", self.location_id.id), *self._get_free_domain(), ("id", "!=", self.id)],
             limit=1,
         ))
 
@@ -495,7 +552,7 @@ class EvCharger(models.Model):
         Queue = self.env["ev.charge.queue"]
         timeout = self._get_claim_timeout()
         idle_locations = self.env["hr.work.location"]
-        for charger in self.search([("state", "=", "free")]):
+        for charger in self.search(self._get_free_domain()):
             entry = Queue._next_waiting(charger.location_id)
             if not entry:
                 idle_locations |= charger.location_id
@@ -629,8 +686,12 @@ class EvCharger(models.Model):
                 "can_move": can_move,
                 "can_edit_plan": location.has_access("write"),
                 "counts": {
-                    state: len(location_chargers.filtered(lambda charger, state=state: charger.state == state))
-                    for state in ("free", "reserved", "charging", "full")
+                    **{
+                        state: len(location_chargers.filtered(lambda charger, state=state: charger.state == state))
+                        for state in ("reserved", "charging", "full")
+                    },
+                    "free": len(location_chargers.filtered(lambda c: c.state == "free" and not c.out_of_order)),
+                    "out_of_order": len(location_chargers.filtered("out_of_order")),
                 },
                 "queue": [
                     {"user_id": entry.user_id.id, "name": entry.user_id.name, "state": entry.state}
@@ -651,6 +712,7 @@ class EvCharger(models.Model):
                 "name": charger.name,
                 "zone": charger.zone or "",
                 "state": charger.state,
+                "out_of_order": charger.out_of_order,
                 "user_id": (charger.user_id or charger.reserved_user_id).id or False,
                 "user": charger.user_id.name or "",
                 "reserved_user": charger.reserved_user_id.name or "",

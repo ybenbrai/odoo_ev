@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charger_problem_view_form" model="ir.ui.view">
+        <field name="name">ev.charger.problem.view.form</field>
+        <field name="model">ev.charger.problem</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">The charger leaves the queue until a Charging administrator puts it back in service.</p>
+                <group>
+                    <field name="charger_id" readonly="1"/>
+                    <field name="description" placeholder="e.g. The cable is damaged, the screen shows an error..."/>
+                </group>
+                <footer>
+                    <button name="action_report" type="object" string="Report" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -60,7 +60,7 @@
                                             </span>
                                         </div>
                                         <span class="fw-bold text-truncate w-100" t-out="charger.name"/>
-                                        <span class="small text-truncate w-100 opacity-75" t-out="charger.user || charger.reserved_user || this.stateLabels[charger.state]"/>
+                                        <span class="small text-truncate w-100 opacity-75" t-out="charger.user || charger.reserved_user || (charger.out_of_order ? this.stateLabels.out_of_order : this.stateLabels[charger.state])"/>
                                         <span t-if="charger.leaving_at" class="o_ev_charging_map_leaving badge rounded-pill mt-1">
                                             <i class="oi me-1" data-icon="logout"/><t t-out="this.formatTime(charger.leaving_at)"/>
                                         </span>

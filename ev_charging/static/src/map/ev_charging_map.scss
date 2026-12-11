@@ -4,6 +4,7 @@ $o-ev-charging-map-colors: (
     charging: $info,
     full: $danger,
     waiting: $primary,
+    out_of_order: $gray-600,
 );
 
 @keyframes o-ev-charging-map-glow {
@@ -85,6 +86,10 @@ $o-ev-charging-map-colors: (
         }
         &.o_ev_charging_map_reserved {
             border-top-style: dashed;
+        }
+        &.o_ev_charging_map_out_of_order {
+            border-top-style: dotted;
+            opacity: 0.8;
         }
     }
 

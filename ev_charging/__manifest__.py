@@ -35,6 +35,7 @@ Works with any charger in manual mode. Smappee and Fleet connectors included.
         "views/res_users_views.xml",
         "views/hr_work_location_views.xml",
         "wizard/ev_charge_queue_join_views.xml",
+        "wizard/ev_charger_problem_views.xml",
         "views/ev_charging_menus.xml",
         "report/ev_charger_reports.xml",
     ],

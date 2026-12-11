@@ -360,3 +360,33 @@ class TestEvCharging(EvChargingCommon):
         entry = self.Queue.search([("user_id", "=", self.user_2.id), ("state", "=", "done")])
         self.assertAlmostEqual(entry.distance_km, 100.0)
         self.assertAlmostEqual(entry.co2_avoided_kg, 12.0 - 2.7, msg="Fuel car emissions minus the electricity's")
+
+    def test_problem_report_takes_charger_out_of_the_queue(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.join(self.user_2)
+        wizard = self.env["ev.charger.problem"].with_user(self.user_3).create({
+            "charger_id": self.charger_a.id, "description": "The cable is damaged",
+        })
+        wizard.action_report()
+        self.assertTrue(self.charger_a.out_of_order)
+        self.assertIn("The cable is damaged", str(self.charger_a.message_ids[0].body))
+        self.assertNotified(self.env.ref("base.user_admin"), "The cable is damaged")
+
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertEqual(self.charger_a.state, "free")
+        self.assertEqual(entry.state, "waiting", "Nobody is called to a charger that is out of order")
+        with self.assertRaises(UserError):
+            self.charger_a.with_user(self.user_3).action_start_charging()
+        with self.assertRaises(AccessError):
+            self.charger_a.with_user(self.user_1).action_back_in_service()
+
+        self.charger_a.action_back_in_service()
+        self.assertFalse(self.charger_a.out_of_order)
+        self.assertEqual(entry.state, "called", "Back in service, the charger calls the next person")
+
+    def test_problem_on_reserved_charger_gives_the_turn_back(self):
+        entry = self.join(self.user_1)
+        self.assertEqual(entry.state, "called")
+        self.charger_a.with_user(self.user_1)._report_problem("Broken screen")
+        self.assertEqual(entry.state, "waiting", "The called person keeps their place for the next charger")
+        self.assertEqual(self.charger_a.state, "free")

@@ -6,7 +6,7 @@ When a charger frees up, people who are on validated time off are not called:
 their place is released and they get a short notice, so the charger goes to
 someone who is actually at the office.
 """,
-    "version": "18.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

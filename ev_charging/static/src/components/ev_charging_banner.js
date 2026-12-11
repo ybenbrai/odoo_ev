@@ -12,10 +12,10 @@ export class EvChargingBanner extends Component {
         this.state = useState({ status: { type: "none" } });
         this.clock = useClock();
         const bus = useService("bus_service");
-        const reload = () => this.load();
-        bus.subscribe("ev_charging/refresh", reload);
+        let alive = true;
+        bus.subscribe("ev_charging/refresh", () => alive && this.load());
         bus.start();
-        onWillDestroy(() => bus.unsubscribe("ev_charging/refresh", reload));
+        onWillDestroy(() => (alive = false));
         onWillStart(() => this.load());
     }
 

@@ -4,7 +4,7 @@
         <field name="name">ev.charge.queue.view.list</field>
         <field name="model">ev.charge.queue</field>
         <field name="arch" type="xml">
-            <list js_class="ev_charge_queue_list" create="false" decoration-warning="state == 'called'" decoration-bf="is_mine">
+            <tree js_class="ev_charge_queue_list" create="false" decoration-warning="state == 'called'" decoration-bf="is_mine">
                 <field name="is_mine" column_invisible="1"/>
                 <field name="position"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
@@ -22,7 +22,7 @@
                 <field name="wait_minutes" optional="hide"/>
                 <button name="action_leave" type="object" string="Leave Queue" icon="fa-sign-out"
                         invisible="not is_mine or state not in ('waiting', 'called')"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -77,7 +77,7 @@
         <field name="model">ev.charge.queue</field>
         <field name="priority">20</field>
         <field name="arch" type="xml">
-            <list create="false" default_order="started_at desc">
+            <tree create="false" default_order="started_at desc">
                 <field name="started_at"/>
                 <field name="user_id" widget="many2one_avatar_user" optional="show"/>
                 <field name="location_id"/>
@@ -89,14 +89,14 @@
                 <field name="price_per_kwh" optional="hide" groups="ev_charging.group_ev_charging_cost"/>
                 <field name="cost" sum="Total" groups="ev_charging.group_ev_charging_cost"/>
                 <field name="co2_avoided_kg" sum="Total" groups="ev_charging.group_ev_charging_sustainability"/>
-            </list>
+            </tree>
         </field>
     </record>
 
     <record id="ev_charge_queue_action_my_sessions" model="ir.actions.act_window">
         <field name="name">My Sessions</field>
         <field name="res_model">ev.charge.queue</field>
-        <field name="view_mode">list,pivot</field>
+        <field name="view_mode">tree,pivot</field>
         <field name="view_id" ref="ev_charge_queue_view_list_sessions"/>
         <field name="domain">[('state', '=', 'done'), ('user_id', '=', uid)]</field>
         <field name="help" type="html">
@@ -161,7 +161,7 @@
     <record id="ev_charge_queue_action" model="ir.actions.act_window">
         <field name="name">Queue</field>
         <field name="res_model">ev.charge.queue</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">tree</field>
         <field name="context">{'search_default_in_queue': 1, 'search_default_groupby_location': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Nobody is waiting</p>

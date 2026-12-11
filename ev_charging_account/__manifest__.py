@@ -7,7 +7,7 @@ on their user (e.g. a partner company sharing the building). Sessions are
 invoiced on demand or automatically each month, one invoice per customer with a
 line per session.
 """,
-    "version": "18.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

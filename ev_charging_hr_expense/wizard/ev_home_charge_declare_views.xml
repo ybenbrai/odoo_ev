@@ -33,7 +33,7 @@
     <record id="hr_expense_action_home_charging" model="ir.actions.act_window">
         <field name="name">Home Charging</field>
         <field name="res_model">hr.expense</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('ev_home_month', '!=', False)]</field>
         <field name="context">{'search_default_my_open_expenses': 1}</field>
         <field name="help" type="html">

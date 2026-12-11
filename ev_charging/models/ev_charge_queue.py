@@ -1,6 +1,6 @@
 import math
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 ACTIVE_STATES = ("waiting", "called", "charging")
@@ -54,8 +54,8 @@ class EvChargeQueue(models.Model):
         help="Emissions of a fuel car over the same distance, minus the emissions of the electricity. "
         "Computed with the company factors when the session ends.",
     )
-    wait_minutes = fields.Integer("Wait (min)", compute="_compute_minutes", store=True, aggregator="avg")
-    duration_minutes = fields.Integer("Duration (min)", compute="_compute_minutes", store=True, aggregator="avg")
+    wait_minutes = fields.Integer("Wait (min)", compute="_compute_minutes", store=True, group_operator="avg")
+    duration_minutes = fields.Integer("Duration (min)", compute="_compute_minutes", store=True, group_operator="avg")
     position = fields.Integer(compute="_compute_position")
     is_mine = fields.Boolean(compute="_compute_is_mine")
 
@@ -150,9 +150,9 @@ class EvChargeQueue(models.Model):
         if "charging" in open_entries.mapped("state") or self.env["ev.charger"].sudo().search_count(
             [("user_id", "=", user.id)],
         ):
-            raise UserError(self.env._("You are already charging."))
+            raise UserError(_("You are already charging."))
         if len(open_entries) >= max(self.env.company.ev_max_queues, 1):
-            raise UserError(self.env._("You are already in a queue."))
+            raise UserError(_("You are already in a queue."))
         if location_id:
             location = self.env["hr.work.location"].browse(location_id).exists()
         else:
@@ -160,7 +160,7 @@ class EvChargeQueue(models.Model):
             if not location:
                 return {
                     "type": "ir.actions.act_window",
-                    "name": self.env._("Join the Queue"),
+                    "name": _("Join the Queue"),
                     "res_model": "ev.charge.queue.join",
                     "view_mode": "form",
                     "target": "new",
@@ -170,17 +170,17 @@ class EvChargeQueue(models.Model):
             or location.company_id not in self.env.companies
             or not self.env["ev.charger"].search_count([("location_id", "=", location.id)])
         ):
-            raise UserError(self.env._("There is no EV charger queue at this location."))
+            raise UserError(_("There is no EV charger queue at this location."))
         if location in open_entries.location_id:
-            raise UserError(self.env._("You are already in the queue of %s.", location.name))
+            raise UserError(_("You are already in the queue of %s.", location.name))
         if not user._ev_can_charge_at(location):
-            raise UserError(self.env._("You are not allowed to charge at %s.", location.name))
+            raise UserError(_("You are not allowed to charge at %s.", location.name))
         entry = self.sudo().create({"user_id": self.env.uid, "location_id": location.id}).sudo(False)
         self.env["ev.charger"].sudo()._dispatch()
         if entry.state == "waiting":
             self.env["ev.charger"].sudo()._notify_location(
                 location,
-                self.env._("%(user)s joined the queue (position %(position)s).",
+                _("%(user)s joined the queue (position %(position)s).",
                            user=self.env.user.name, position=entry.position),
             )
         return entry._get_join_notification()
@@ -189,22 +189,22 @@ class EvChargeQueue(models.Model):
         """Confirm the join with a notification, then show the chargers when coming from the menu."""
         self.ensure_one()
         if self.state == "called":
-            title = self.env._("It's your turn!")
-            message = self.env._(
+            title = _("It's your turn!")
+            message = _(
                 "Go to %(charger)s, you have %(minutes)s min to plug in.",
                 charger=self.charger_id.display_name,
                 minutes=self.env["ev.charger"]._get_claim_timeout(),
             )
             if self.charger_id.sudo()._has_other_free_charger():
-                message = self.env._(
+                message = _(
                     "Go to %(charger)s or any other free charger at %(location)s, you have %(minutes)s min to plug in.",
                     charger=self.charger_id.display_name,
                     location=self.location_id.name,
                     minutes=self.env["ev.charger"]._get_claim_timeout(),
                 )
         else:
-            title = self.env._("You're in the queue")
-            message = self.env._(
+            title = _("You're in the queue")
+            message = _(
                 "#%(position)s at %(location)s, about %(minutes)s min wait. We'll notify you when it's your turn.",
                 position=self.position,
                 location=self.location_id.name,
@@ -225,10 +225,10 @@ class EvChargeQueue(models.Model):
         if not self.env.user.has_group("ev_charging.ev_charging_group_manager") and any(
             entry.user_id != self.env.user for entry in self
         ):
-            raise AccessError(self.env._("You can only leave your own place in the queue."))
+            raise AccessError(_("You can only leave your own place in the queue."))
         for entry in self:
             if entry.state not in ("waiting", "called"):
-                raise UserError(self.env._("Only waiting or called entries can leave the queue."))
+                raise UserError(_("Only waiting or called entries can leave the queue."))
         chargers = self.sudo().charger_id.filtered(lambda c: c.reserved_entry_id in self)
         self.sudo().write({"state": "cancelled"})
         chargers.write({"state": "free", "reserved_entry_id": False})

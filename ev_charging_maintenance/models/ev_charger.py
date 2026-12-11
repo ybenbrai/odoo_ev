@@ -1,6 +1,6 @@
 from markupsafe import Markup
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class EvCharger(models.Model):
@@ -31,7 +31,7 @@ class EvCharger(models.Model):
                 "company_id": self.company_id.id,
             })
         self.env["maintenance.request"].sudo().create({
-            "name": self.env._("%s: problem reported", self.display_name),
+            "name": _("%s: problem reported", self.display_name),
             "description": Markup("<p>%s</p>") % description,
             "ev_charger_id": self.id,
             "equipment_id": charger.equipment_id.id,
@@ -44,9 +44,9 @@ class EvCharger(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Maintenance Requests"),
+            "name": _("Maintenance Requests"),
             "res_model": "maintenance.request",
-            "view_mode": "list,kanban,form",
+            "view_mode": "tree,kanban,form",
             "domain": [("ev_charger_id", "=", self.id)],
             "context": {"default_ev_charger_id": self.id, "default_equipment_id": self.equipment_id.id},
         }

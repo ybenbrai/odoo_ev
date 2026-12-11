@@ -3,7 +3,7 @@ from datetime import timedelta
 
 from markupsafe import Markup
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 _logger = logging.getLogger(__name__)
@@ -109,7 +109,7 @@ class EvCharger(models.Model):
 
     def _compute_qr_url(self):
         for charger in self:
-            charger.qr_url = f"{charger.get_base_url()}/odoo/ev-chargers/{charger.id}" if charger.id else False
+            charger.qr_url = f"{charger.get_base_url()}/web#model=ev.charger&id={charger.id}&view_type=form" if charger.id else False
 
     # ------------------------------------------------------------
     # CRUD
@@ -160,20 +160,20 @@ class EvCharger(models.Model):
         user = self.env.user
         is_manager = user.has_group(MANAGER_GROUP)
         if not is_manager and not user._ev_can_charge_at(self.location_id):
-            raise UserError(self.env._("You are not allowed to charge at %s.", self.location_id.name))
+            raise UserError(_("You are not allowed to charge at %s.", self.location_id.name))
         if self.state in ("charging", "full"):
             if self.user_id and not self.is_mine:
-                raise UserError(self.env._(
+                raise UserError(_(
                     "%(charger)s is already used by %(user)s.", charger=self.display_name, user=self.user_id.name,
                 ))
             self._check_not_charging_elsewhere(user)
             self.sudo()._claim(user)
             return
         if self.out_of_order and self.state == "free":
-            raise UserError(self.env._("%s is out of order.", self.display_name))
+            raise UserError(_("%s is out of order.", self.display_name))
         if self.state == "reserved" and not self.is_reserved_for_me:
             if not is_manager:
-                raise UserError(self.env._(
+                raise UserError(_(
                     "%(charger)s is reserved for %(user)s.", charger=self.display_name, user=self.reserved_user_id.name,
                 ))
             user = self.reserved_user_id
@@ -191,7 +191,7 @@ class EvCharger(models.Model):
         })
         next_entry = self.env["ev.charge.queue"].sudo()._next_waiting(self.location_id)
         if next_entry:
-            body = self.env._(
+            body = _(
                 "%(user)s is leaving %(charger)s in %(minutes)s min, get ready %(mention)s!",
                 user=self.env.user.name,
                 charger=self.display_name,
@@ -199,7 +199,7 @@ class EvCharger(models.Model):
                 mention=self._get_mention(next_entry.user_id),
             )
         else:
-            body = self.env._(
+            body = _(
                 "%(user)s is leaving %(charger)s in %(minutes)s min, nobody is waiting.",
                 user=self.env.user.name,
                 charger=self.display_name,
@@ -211,10 +211,10 @@ class EvCharger(models.Model):
         """Ask to be pinged when a charger of this location frees up, without queueing."""
         self.ensure_one()
         if not self.env.user._ev_can_charge_at(self.location_id):
-            raise UserError(self.env._("You are not allowed to charge at %s.", self.location_id.name))
+            raise UserError(_("You are not allowed to charge at %s.", self.location_id.name))
         free = self.search([("location_id", "=", self.location_id.id), *self._get_free_domain()], limit=1)
         if free:
-            raise UserError(self.env._("%s is free right now, go for it!", free.display_name))
+            raise UserError(_("%s is free right now, go for it!", free.display_name))
         self.location_id.sudo().ev_watcher_ids = [(4, self.env.uid)]
         self._notify_refresh()
 
@@ -230,7 +230,7 @@ class EvCharger(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Report a Problem"),
+            "name": _("Report a Problem"),
             "res_model": "ev.charger.problem",
             "view_mode": "form",
             "target": "new",
@@ -240,14 +240,14 @@ class EvCharger(models.Model):
     def action_back_in_service(self):
         """The problem is solved: the charger takes part in the queue again (managers only)."""
         if not self.env.user.has_group(MANAGER_GROUP):
-            raise AccessError(self.env._("Only Charging administrators can put a charger back in service."))
+            raise AccessError(_("Only Charging administrators can put a charger back in service."))
         self._set_back_in_service()
 
     def _set_back_in_service(self):
         chargers = self.filtered("out_of_order")
         chargers.sudo().out_of_order = False
         for charger in chargers:
-            charger.sudo().message_post(body=self.env._("%s is back in service.", charger.display_name))
+            charger.sudo().message_post(body=_("%s is back in service.", charger.display_name))
         self.env["ev.charger"].sudo()._dispatch()
 
     def _report_problem(self, description):
@@ -256,7 +256,7 @@ class EvCharger(models.Model):
         charger = self.sudo()
         charger.out_of_order = True
         body = Markup("%s<br/>%s") % (
-            self.env._("%(user)s reported a problem on %(charger)s:", user=self.env.user.name, charger=self.display_name),
+            _("%(user)s reported a problem on %(charger)s:", user=self.env.user.name, charger=self.display_name),
             description,
         )
         charger.message_post(body=body, author_id=self.env.user.partner_id.id)
@@ -265,7 +265,7 @@ class EvCharger(models.Model):
             charger.message_notify(
                 partner_ids=managers.partner_id.ids,
                 body=body,
-                subject=self.env._("Charging: problem on %s", self.display_name),
+                subject=_("Charging: problem on %s", self.display_name),
             )
         if charger.state == "reserved":
             charger._reset()
@@ -279,18 +279,18 @@ class EvCharger(models.Model):
     def action_sync_now(self):
         """Run the provider sync immediately (managers only)."""
         if not self.env.user.has_group(MANAGER_GROUP):
-            raise AccessError(self.env._("Only Charging administrators can sync chargers."))
+            raise AccessError(_("Only Charging administrators can sync chargers."))
         self.env["ev.charger"].sudo()._cron_sync()
 
     def _check_is_mine(self):
         if not self.is_mine and not self.env.user.has_group(MANAGER_GROUP):
-            raise UserError(self.env._("You are not the one using %s.", self.display_name))
+            raise UserError(_("You are not the one using %s.", self.display_name))
 
     def _check_not_charging_elsewhere(self, user):
         """Prevent one person from using two chargers."""
         other = self.sudo().search([("user_id", "=", user.id), ("id", "!=", self.id)], limit=1)
         if other:
-            raise UserError(self.env._(
+            raise UserError(_(
                 "%(user)s is already using %(charger)s.", user=user.name, charger=other.display_name,
             ))
 
@@ -385,7 +385,7 @@ class EvCharger(models.Model):
             entry.write({"state": "waiting", "charger_id": False, "called_at": False, "expire_at": False})
             self._notify_location(
                 self.location_id,
-                self.env._(
+                _(
                     "%(charger)s was taken by %(user)s, %(mention)s you keep your place at the top.",
                     charger=self.display_name,
                     user=user.name,
@@ -498,7 +498,7 @@ class EvCharger(models.Model):
             if self.user_id:
                 self._notify_location(
                     self.location_id,
-                    self.env._(
+                    _(
                         "%(mention)s your car on %(charger)s looks full (%(energy).1f kWh).",
                         mention=self._get_mention(self.user_id),
                         charger=self.display_name,
@@ -529,7 +529,7 @@ class EvCharger(models.Model):
         for charger in (chargers - manual).filtered(lambda c: not c.leaving_reminded and c.user_id):
             charger._notify_location(
                 charger.location_id,
-                self.env._(
+                _(
                     "%(mention)s your car is still plugged in on %(charger)s, please unplug it, someone may be waiting.",
                     mention=self._get_mention(charger.user_id),
                     charger=charger.display_name,
@@ -565,14 +565,14 @@ class EvCharger(models.Model):
                 "expire_at": now + timedelta(minutes=timeout),
             })
             charger.write({"state": "reserved", "reserved_entry_id": entry.id})
-            message = self.env._(
+            message = _(
                 "%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to plug in.",
                 mention=self._get_mention(entry.user_id),
                 charger=charger.display_name,
                 minutes=timeout,
             )
             if charger._has_other_free_charger():
-                message = self.env._(
+                message = _(
                     "%(mention)s you can go charge on %(charger)s, or any other free charger at %(location)s! "
                     "You have %(minutes)s min to plug in.",
                     mention=self._get_mention(entry.user_id),
@@ -585,7 +585,7 @@ class EvCharger(models.Model):
             watchers = location.ev_watcher_ids
             self._notify_location(
                 location,
-                self.env._(
+                _(
                     "%(mentions)s a charger is free at %(location)s!",
                     mentions=Markup(" ").join(self._get_mention(user) for user in watchers),
                     location=location.name,
@@ -637,7 +637,7 @@ class EvCharger(models.Model):
                 charger.write({"state": "free", "reserved_entry_id": False})
             self._notify_location(
                 entry.location_id,
-                self.env._("%(user)s didn't plug in on time, their turn goes to the next one.", user=entry.user_id.name),
+                _("%(user)s didn't plug in on time, their turn goes to the next one.", user=entry.user_id.name),
             )
 
     @api.model
@@ -651,7 +651,7 @@ class EvCharger(models.Model):
                 continue
             charger._notify_location(
                 charger.location_id,
-                self.env._(
+                _(
                     "%(mention)s your car on %(charger)s has been full for %(minutes)s min, please move it.",
                     mention=self._get_mention(charger.user_id),
                     charger=charger.display_name,
@@ -684,7 +684,7 @@ class EvCharger(models.Model):
                 "name": location.name,
                 "image_unique": location.ev_map_image and str(location.sudo().write_date.timestamp()),
                 "can_move": can_move,
-                "can_edit_plan": location.has_access("write"),
+                "can_edit_plan": location.check_access_rights("write", raise_exception=False) and location._filter_access_rules("write") == location,
                 "counts": {
                     **{
                         state: len(location_chargers.filtered(lambda charger, state=state: charger.state == state))
@@ -757,5 +757,5 @@ class EvCharger(models.Model):
         charger.sudo().message_notify(
             partner_ids=users.partner_id.ids,
             body=body,
-            subject=self.env._("Charging: %s", charger.display_name),
+            subject=_("Charging: %s", charger.display_name),
         )

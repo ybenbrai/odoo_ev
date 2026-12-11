@@ -1,6 +1,6 @@
 from dateutil.relativedelta import relativedelta
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.date_utils import end_of, start_of
 
@@ -33,19 +33,19 @@ class EvHomeChargeDeclare(models.TransientModel):
         self.ensure_one()
         employee = self.env.user.employee_id
         if not employee:
-            raise UserError(self.env._("You need an employee to declare home charging."))
+            raise UserError(_("You need an employee to declare home charging."))
         if self.energy_kwh <= 0:
-            raise UserError(self.env._("Enter the energy charged at home, in kWh."))
+            raise UserError(_("Enter the energy charged at home, in kWh."))
         month = start_of(self.month, "month")
         if self.env["hr.expense"].search_count([
             ("employee_id", "=", employee.id),
             ("ev_home_month", "=", month),
             ("state", "!=", "refused"),
         ], limit=1):
-            raise UserError(self.env._("Home charging is already declared for %s.", month.strftime("%B %Y")))
+            raise UserError(_("Home charging is already declared for %s.", month.strftime("%B %Y")))
         product = self.env.ref("ev_charging_hr_expense.product_home_charging")
         expense = self.env["hr.expense"].create({
-            "name": self.env._("Home charging %(month)s: %(energy)s kWh", month=month.strftime("%B %Y"), energy=f"{self.energy_kwh:.2f}"),
+            "name": _("Home charging %(month)s: %(energy)s kWh", month=month.strftime("%B %Y"), energy=f"{self.energy_kwh:.2f}"),
             "employee_id": employee.id,
             "product_id": product.id,
             "quantity": self.energy_kwh,

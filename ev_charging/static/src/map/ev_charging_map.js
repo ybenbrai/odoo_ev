@@ -25,10 +25,10 @@ export class EvChargingMap extends Component {
         this.dragPlan = null;
         this.preventClick = false;
         const bus = useService("bus_service");
-        const reload = () => this.load();
-        bus.subscribe("ev_charging/refresh", reload);
+        let alive = true;
+        bus.subscribe("ev_charging/refresh", () => alive && this.load());
         bus.start();
-        onWillDestroy(() => bus.unsubscribe("ev_charging/refresh", reload));
+        onWillDestroy(() => (alive = false));
         onWillStart(() => this.load());
     }
 

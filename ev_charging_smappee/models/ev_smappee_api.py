@@ -3,7 +3,7 @@ import time
 
 import requests
 
-from odoo import api, models
+from odoo import _, api, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -38,7 +38,7 @@ class EvSmappeeApi(models.AbstractModel):
         if token and time.time() < float(self._get_param("token_expiry") or 0) - 60:
             return token
         if not self._is_configured():
-            raise UserError(self.env._("Smappee credentials are missing in the Charging settings."))
+            raise UserError(_("Smappee credentials are missing in the Charging settings."))
         try:
             response = requests.post(f"{SMAPPEE_URL}/v3/oauth2/token", data={
                 "grant_type": "password",
@@ -52,7 +52,7 @@ class EvSmappeeApi(models.AbstractModel):
             token = payload["access_token"]
             expires_in = int(payload.get("expires_in", 3600))
         except (requests.RequestException, ValueError, KeyError, TypeError) as e:
-            raise UserError(self.env._("Smappee authentication failed: %s", e)) from e
+            raise UserError(_("Smappee authentication failed: %s", e)) from e
         self._set_param("token", token)
         self._set_param("token_expiry", str(time.time() + expires_in))
         return token
@@ -71,7 +71,7 @@ class EvSmappeeApi(models.AbstractModel):
             response.raise_for_status()
             sessions = response.json() or []
         except (requests.RequestException, ValueError) as e:
-            raise UserError(self.env._(
+            raise UserError(_(
                 "Smappee request failed for %(serial)s: %(error)s", serial=serial_number, error=e,
             )) from e
         if isinstance(sessions, dict):

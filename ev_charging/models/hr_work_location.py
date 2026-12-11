@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import _, fields, models
 
 
 class HrWorkLocation(models.Model):
@@ -44,7 +44,7 @@ class HrWorkLocation(models.Model):
         location = self.sudo()
         if not location.ev_channel_id:
             location.ev_channel_id = self.env["discuss.channel"].sudo().create({
-                "name": self.env._("Charging - %s", location.name),
+                "name": _("Charging - %s", location.name),
                 "channel_type": "channel",
                 "group_public_id": self.env.ref("base.group_user").id,
             })

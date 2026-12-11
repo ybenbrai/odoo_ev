@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -41,4 +41,4 @@ class ResConfigSettings(models.TransientModel):
         for settings in self:
             values = (settings.ev_claim_timeout, settings.ev_full_reminder, settings.ev_leaving_delay, settings.ev_max_queues)
             if min(values) < 1:
-                raise ValidationError(self.env._("EV charging delays and the max queues must be at least 1."))
+                raise ValidationError(_("EV charging delays and the max queues must be at least 1."))

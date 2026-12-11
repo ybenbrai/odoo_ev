@@ -1,4 +1,4 @@
-from odoo import Command, api, fields, models
+from odoo import _, Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 MANAGER_GROUP = "ev_charging.ev_charging_group_manager"
@@ -13,15 +13,15 @@ class EvChargeQueue(models.Model):
     def action_create_invoices(self):
         """Invoice the selected sessions that are not invoiced yet (Charging administrators)."""
         if not self.env.user.has_group(MANAGER_GROUP):
-            raise AccessError(self.env._("Only Charging administrators can invoice charging sessions."))
+            raise AccessError(_("Only Charging administrators can invoice charging sessions."))
         invoices = self.sudo()._ev_create_invoices()
         if not invoices:
-            raise UserError(self.env._("There is nothing to invoice in the selected sessions."))
+            raise UserError(_("There is nothing to invoice in the selected sessions."))
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Charging Invoices"),
+            "name": _("Charging Invoices"),
             "res_model": "account.move",
-            "view_mode": "list,form",
+            "view_mode": "tree,form",
             "domain": [("id", "in", invoices.ids)],
         }
 
@@ -49,7 +49,7 @@ class EvChargeQueue(models.Model):
                 "move_type": "out_invoice",
                 "partner_id": partner.id,
                 "company_id": company.id,
-                "invoice_origin": self.env._("Charging"),
+                "invoice_origin": _("Charging"),
                 "invoice_line_ids": [
                     Command.create({
                         "product_id": product.id,
@@ -68,7 +68,7 @@ class EvChargeQueue(models.Model):
     def _ev_get_invoice_line_name(self):
         self.ensure_one()
         start = fields.Datetime.context_timestamp(self, self.started_at) if self.started_at else False
-        return self.env._(
+        return _(
             "%(charger)s, %(date)s (%(user)s): %(energy)s kWh",
             charger=self.charger_id.display_name or self.location_id.name,
             date=start.strftime("%Y-%m-%d %H:%M") if start else "",

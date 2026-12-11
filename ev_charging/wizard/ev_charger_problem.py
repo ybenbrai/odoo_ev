@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import _, fields, models
 
 
 class EvChargerProblem(models.TransientModel):
@@ -16,8 +16,8 @@ class EvChargerProblem(models.TransientModel):
             "tag": "display_notification",
             "params": {
                 "type": "success",
-                "title": self.env._("Thanks for reporting"),
-                "message": self.env._("%s is out of order until it is fixed.", self.charger_id.display_name),
+                "title": _("Thanks for reporting"),
+                "message": _("%s is out of order until it is fixed.", self.charger_id.display_name),
                 "next": {"type": "ir.actions.act_window_close"},
             },
         }

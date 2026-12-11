@@ -61,7 +61,7 @@
         <field name="name">ev.charger.view.list</field>
         <field name="model">ev.charger</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <header>
                     <button name="action_sync_now" type="object" string="Sync Now" groups="ev_charging.ev_charging_group_manager"/>
                 </header>
@@ -75,7 +75,7 @@
                 <field name="user_id" widget="many2one_avatar_user"/>
                 <field name="energy_kwh" optional="show"/>
                 <field name="last_sync" optional="hide"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -98,6 +98,8 @@
                     <field name="is_reserved_for_me" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
+                <field name="active" invisible="1"/>
+                <field name="out_of_order" invisible="1"/>
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <widget name="web_ribbon" title="Out of Order" bg_color="text-bg-dark" invisible="not active or not out_of_order"/>
@@ -125,7 +127,10 @@
                         </group>
                     </group>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -152,7 +157,6 @@
     <record id="ev_charger_action" model="ir.actions.act_window">
         <field name="name">Chargers</field>
         <field name="res_model">ev.charger</field>
-        <field name="path">ev-chargers</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Add your first EV charger</p>
@@ -163,6 +167,5 @@
     <record id="ev_charging_map_action" model="ir.actions.client">
         <field name="name">Charger Map</field>
         <field name="tag">ev_charging.map</field>
-        <field name="path">ev-map</field>
     </record>
 </odoo>

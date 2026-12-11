@@ -1,4 +1,4 @@
-from odoo import api, models
+from odoo import _, api, models
 
 
 class EvChargeQueue(models.Model):
@@ -25,9 +25,9 @@ class EvChargeQueue(models.Model):
         if charger:
             charger.message_notify(
                 partner_ids=self.user_id.partner_id.ids,
-                body=self.env._(
+                body=_(
                     "You are on time off today, so your place in the %s charging queue was released.",
                     self.location_id.name,
                 ),
-                subject=self.env._("Charging: %s", self.location_id.name),
+                subject=_("Charging: %s", self.location_id.name),
             )

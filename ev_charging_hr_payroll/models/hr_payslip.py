@@ -1,6 +1,6 @@
 from datetime import datetime, time
 
-from odoo import Command, fields, models
+from odoo import _, Command, fields, models
 
 
 class HrPayslipInput(models.Model):
@@ -66,7 +66,7 @@ class HrPayslip(models.Model):
                 continue
             if slip.credit_note:
                 amount = -amount
-            vals = {"name": self.env._("Office EV charging"), "amount": amount, "input_type_id": input_type.id}
+            vals = {"name": _("Office EV charging"), "amount": amount, "input_type_id": input_type.id}
             if current:
                 slip.update({"input_line_ids": [Command.update(current[0].id, vals)]
                              + [Command.unlink(line.id) for line in current[1:]]})

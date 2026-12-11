@@ -165,7 +165,7 @@ class TestEvCharging(EvChargingCommon):
             self.charger_a.with_user(self.user_1).action_sync_now()
 
     def test_qr_label_and_refresh(self):
-        self.assertTrue(self.charger_a.qr_url.endswith(f"/odoo/ev-chargers/{self.charger_a.id}"))
+        self.assertTrue(self.charger_a.qr_url.endswith(f"/web#model=ev.charger&id={self.charger_a.id}&view_type=form"))
         report = self.env.ref("ev_charging.ev_charger_report_qr_label")
         self.assertEqual(report.binding_model_id.model, "ev.charger")
         self.env["bus.bus"].sudo().search([]).unlink()

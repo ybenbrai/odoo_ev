@@ -14,7 +14,7 @@ class TestEvChargingUi(HttpCase):
         charger.with_user(driver).action_start_charging()
         user = new_test_user(self.env, login="ev_tour_user", groups="base.group_user")
         self.env["hr.employee"].create({"name": user.name, "user_id": user.id, "work_location_id": location.id})
-        self.start_tour("/odoo/ev-chargers", "ev_charging_banner_tour", login="ev_tour_user")
+        self.start_tour("/web#action=ev_charging.ev_charger_action", "ev_charging_banner_tour", login="ev_tour_user")
 
     def test_map_tour(self):
         location = self.env["hr.work.location"].create({
@@ -26,4 +26,4 @@ class TestEvChargingUi(HttpCase):
         charger.with_user(driver).action_start_charging()
         user = new_test_user(self.env, login="ev_map_user", groups="base.group_user")
         self.env["hr.employee"].create({"name": user.name, "user_id": user.id, "work_location_id": location.id})
-        self.start_tour("/odoo/ev-map", "ev_charging_map_tour", login="ev_map_user")
+        self.start_tour("/web#action=ev_charging.ev_charging_map_action", "ev_charging_map_tour", login="ev_map_user")

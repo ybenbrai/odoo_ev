@@ -1,4 +1,4 @@
-import { Component, onWillDestroy, onWillStart, proxy } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, useState } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
 import { formatElapsed, useClock } from "@ev_charging/components/ev_charging_timer";
@@ -9,13 +9,13 @@ export class EvChargingBanner extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
-        this.state = proxy({ status: { type: "none" } });
+        this.state = useState({ status: { type: "none" } });
         this.clock = useClock();
         const bus = useService("bus_service");
         const reload = () => this.load();
-        const unsubscribe = bus.subscribe("ev_charging/refresh", reload);
+        bus.subscribe("ev_charging/refresh", reload);
         bus.start();
-        onWillDestroy(unsubscribe);
+        onWillDestroy(() => bus.unsubscribe("ev_charging/refresh", reload));
         onWillStart(() => this.load());
     }
 

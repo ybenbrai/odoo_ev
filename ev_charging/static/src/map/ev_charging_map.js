@@ -1,10 +1,10 @@
-import { Component, onWillDestroy, onWillStart, proxy, useProps } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
-import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { standardActionServiceProps } from "@web/webclient/actions/action_service";
 import { EvChargingBanner } from "@ev_charging/components/ev_charging_banner";
 import { formatElapsed, useClock } from "@ev_charging/components/ev_charging_timer";
 
@@ -15,19 +15,20 @@ export class EvChargingMap extends Component {
     static template = "ev_charging.EvChargingMap";
     static components = { Layout, EvChargingBanner };
 
-    props = useProps(standardActionServiceProps);
+    static props = { ...standardActionServiceProps };
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
-        this.state = proxy({ locations: [], locationId: false, drag: null });
+        this.state = useState({ locations: [], locationId: false, drag: null });
         this.clock = useClock();
         this.dragPlan = null;
         this.preventClick = false;
         const bus = useService("bus_service");
-        const unsubscribe = bus.subscribe("ev_charging/refresh", () => this.load());
+        const reload = () => this.load();
+        bus.subscribe("ev_charging/refresh", reload);
         bus.start();
-        onWillDestroy(unsubscribe);
+        onWillDestroy(() => bus.unsubscribe("ev_charging/refresh", reload));
         onWillStart(() => this.load());
     }
 
@@ -99,10 +100,10 @@ export class EvChargingMap extends Component {
 
     getChargerIcon(charger) {
         return {
-            free: "power",
-            reserved: "schedule",
-            charging: "flash_on",
-            full: "battery_full",
+            free: "fa-plug",
+            reserved: "fa-clock-o",
+            charging: "fa-bolt",
+            full: "fa-battery-full",
         }[charger.state];
     }
 

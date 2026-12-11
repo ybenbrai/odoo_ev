@@ -1,4 +1,4 @@
-import { Component, onMounted, onWillDestroy, proxy, useProps } from "@odoo/owl";
+import { Component, onMounted, onWillDestroy, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 
@@ -8,7 +8,7 @@ const { DateTime } = luxon;
  * Reactive clock ticking every second while the component is alive.
  */
 export function useClock() {
-    const clock = proxy({ now: DateTime.now() });
+    const clock = useState({ now: DateTime.now() });
     let interval;
     onMounted(() => {
         interval = setInterval(() => (clock.now = DateTime.now()), 1000);
@@ -33,7 +33,7 @@ export function formatElapsed(start, now) {
 export class EvChargingTimerField extends Component {
     static template = "ev_charging.EvChargingTimerField";
 
-    props = useProps(standardFieldProps);
+    static props = standardFieldProps;
 
     setup() {
         this.clock = useClock();

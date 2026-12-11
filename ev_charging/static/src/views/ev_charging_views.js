@@ -11,9 +11,9 @@ import { listView } from "@web/views/list/list_view";
 function useEvChargingRefresh(controller) {
     const bus = useService("bus_service");
     const reload = () => controller.model.load();
-    const unsubscribe = bus.subscribe("ev_charging/refresh", reload);
+    bus.subscribe("ev_charging/refresh", reload);
     bus.start();
-    onWillDestroy(unsubscribe);
+    onWillDestroy(() => bus.unsubscribe("ev_charging/refresh", reload));
 }
 
 export class EvChargerKanbanController extends KanbanController {

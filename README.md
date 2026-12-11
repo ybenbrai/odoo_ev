@@ -414,7 +414,7 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --stop-after-init
 ```
 
-The suite has 67 tests (65 without the UI tours):
+The suite has 65 tests (63 without the UI tours):
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.

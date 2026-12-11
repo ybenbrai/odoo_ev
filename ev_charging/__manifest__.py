@@ -19,6 +19,7 @@ Install a provider module (e.g. Charging - Smappee) to sync chargers automatical
     "version": "20.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
+    "website": "https://ybenbrai.github.io/charging-odoo/",
     "license": "OPL-1",
     "images": ["static/description/banner.png"],
     "depends": ["hr", "mail"],

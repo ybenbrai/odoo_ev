@@ -60,7 +60,7 @@ class TestEvChargingHrPayroll(EvChargingCommon):
         self.assertEqual(line.salary_rule_id, self.rule)
         self.assertAlmostEqual(line.amount, 10.0, msg="Only the sessions up to the end of the period")
         payslip.compute_sheet()
-        self.assertAlmostEqual(payslip.line_ids.filtered(lambda l: l.code == "EVCHARGE").total, -10.0)
+        self.assertAlmostEqual(payslip.line_ids.filtered(lambda line: line.code == "EVCHARGE").total, -10.0)
         payslip.action_payslip_done()
         self.assertEqual(november.payslip_id, payslip)
         self.assertFalse(december.payslip_id)

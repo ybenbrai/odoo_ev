@@ -62,6 +62,29 @@
                             <field name="ev_full_reminder"/>
                         </setting>
                     </block>
+                    <block title="Integrations" name="ev_charging_integrations">
+                        <setting id="ev_charging_smappee" help="Sync state, driver card and energy from Smappee charging stations">
+                            <field name="module_ev_charging_smappee"/>
+                        </setting>
+                        <setting id="ev_charging_fleet" help="Identify drivers from the charge cards of their company cars">
+                            <field name="module_ev_charging_fleet"/>
+                        </setting>
+                        <setting id="ev_charging_account" help="Invoice charging sessions to people or partner companies">
+                            <field name="module_ev_charging_account"/>
+                        </setting>
+                        <setting id="ev_charging_hr_payroll" help="Deduct the cost of charging from payslips">
+                            <field name="module_ev_charging_hr_payroll" widget="upgrade_boolean"/>
+                        </setting>
+                        <setting id="ev_charging_hr_expense" help="Reimburse home charging of company cars through Expenses">
+                            <field name="module_ev_charging_hr_expense"/>
+                        </setting>
+                        <setting id="ev_charging_maintenance" help="Turn reported charger problems into maintenance requests">
+                            <field name="module_ev_charging_maintenance"/>
+                        </setting>
+                        <setting id="ev_charging_hr_holidays" help="Skip people on time off when calling the next one">
+                            <field name="module_ev_charging_hr_holidays"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

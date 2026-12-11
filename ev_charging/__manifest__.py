@@ -4,21 +4,25 @@
     "description": """
 Charging
 ========
-Share the electric vehicle chargers of your offices fairly.
+Fair sharing for chargers you share.
 
 * One queue per work location, with charging zones (e.g. P-1, P-2)
-* The next person is pinged in Discuss when a charger frees up
+* The next person is called automatically when a charger frees up
 * Missed turns pass to the next person; full cars and forgotten plugs are reminded
 * "I'm leaving soon" releases the charger automatically after a configurable delay
+* Live parking map with charger states, timers and who's next
+* Personal notices by email or in Odoo, plus a Discuss channel per office
+* Configurable access rules: charge anywhere or only at your own office
 * Live status banner with queue position and estimated wait
 * QR code labels to act from the charger with a phone
 * Reporting: energy, duration and waiting time per employee and per hour
 
-Install a provider module (e.g. Charging - Smappee) to sync chargers automatically.
+Works with any charger in manual mode. Smappee and Fleet connectors included.
 """,
     "version": "1.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
+    "maintainer": "Youness",
     "license": "LGPL-3",
     "depends": ["hr", "mail"],
     "data": [

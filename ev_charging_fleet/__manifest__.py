@@ -9,6 +9,7 @@ on the charger.
     "version": "1.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
+    "maintainer": "Youness",
     "license": "LGPL-3",
     "depends": ["ev_charging", "hr_fleet"],
     "data": [

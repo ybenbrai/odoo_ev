@@ -9,6 +9,7 @@ and the energy delivered.
     "version": "1.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
+    "maintainer": "Youness",
     "license": "LGPL-3",
     "depends": ["ev_charging"],
     "data": [

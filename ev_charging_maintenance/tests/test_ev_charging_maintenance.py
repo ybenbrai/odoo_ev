@@ -20,7 +20,7 @@ class TestEvChargingMaintenance(EvChargingCommon):
         self.assertTrue(self.charger_a.out_of_order)
         self.assertEqual(entry.state, "waiting")
 
-        request.state = "done"
+        request.stage_id = self.env.ref("maintenance.stage_3")
         self.assertFalse(self.charger_a.out_of_order, "A done request puts the charger back in service")
         self.assertEqual(entry.state, "called")
 
@@ -29,7 +29,7 @@ class TestEvChargingMaintenance(EvChargingCommon):
         self.charger_a._report_problem("Cable damaged too")
         first, second = self.charger_a.maintenance_request_ids.sorted("id")
         self.assertEqual(first.equipment_id, second.equipment_id, "Both requests share the charger's equipment")
-        first.state = "done"
+        first.stage_id = self.env.ref("maintenance.stage_3")
         self.assertTrue(self.charger_a.out_of_order)
-        second.state = "cancelled"
+        second.archive_equipment_request()
         self.assertFalse(self.charger_a.out_of_order)

@@ -8,8 +8,8 @@
             <block name="ev_charging_energy" position="inside">
                 <setting string="Payslip Deduction" company_dependent="1"
                          invisible="not group_ev_charging_cost or ev_billing_policy != 'payslip'"
-                         help="Salary rule of your structure receiving the charging cost as input">
-                    <field name="ev_payroll_rule_id" placeholder="e.g. Deduction"/>
+                         help="Payslip input receiving the charging cost, deducted by a rule of your structure">
+                    <field name="ev_payroll_input_type_id" placeholder="e.g. Deduction"/>
                 </setting>
             </block>
         </field>

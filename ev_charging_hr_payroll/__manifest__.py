@@ -3,11 +3,11 @@
     "summary": "Deduct the cost of office charging from payslips",
     "description": """
 The cost of the charging sessions of each employee is added as an input on their
-payslip, on the salary rule you choose (e.g. a deduction rule of your structure).
+payslip, as the payslip input you choose (deducted by a rule of your structure).
 Sessions are marked as paid when the payslip is validated, so they are never
 deducted twice.
 """,
-    "version": "20.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

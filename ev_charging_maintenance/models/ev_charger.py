@@ -15,11 +15,11 @@ class EvCharger(models.Model):
     maintenance_request_ids = fields.One2many("maintenance.request", "ev_charger_id", string="Maintenance Requests")
     maintenance_open_count = fields.Integer(compute="_compute_maintenance_open_count")
 
-    @api.depends("maintenance_request_ids.state")
+    @api.depends("maintenance_request_ids.stage_id.done", "maintenance_request_ids.archive")
     def _compute_maintenance_open_count(self):
         for charger in self:
             charger.maintenance_open_count = len(charger.sudo().maintenance_request_ids.filtered(
-                lambda request: request.state not in ("done", "cancelled"),
+                lambda request: not request.stage_id.done and not request.archive,
             ))
 
     def _report_problem(self, description):

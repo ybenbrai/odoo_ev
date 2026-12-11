@@ -14,18 +14,16 @@ class TestEvChargingHrHolidays(EvChargingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        work_entry_type = cls.env["hr.work.entry.type"].create({
+        leave_type = cls.env["hr.leave.type"].create({
             "name": "EV Test Time Off",
-            "code": "EVTESTLEAVE",
-            "count_as": "absence",
             "requires_allocation": False,
             "request_unit": "day",
-            "unit_of_measure": "day",
+            "leave_validation_type": "no_validation",
         })
         leave = cls.env["hr.leave"].with_context(tracking_disable=True).create({
             "name": "Day off",
             "employee_id": cls.user_2.employee_id.id,
-            "work_entry_type_id": work_entry_type.id,
+            "holiday_status_id": leave_type.id,
             "request_date_from": date(2026, 12, 9),
             "request_date_to": date(2026, 12, 9),
         })

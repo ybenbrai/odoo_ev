@@ -8,10 +8,9 @@ class ResCompany(models.Model):
         selection_add=[("payslip", "Deduct from the payslips")],
         ondelete={"payslip": "set default"},
     )
-    ev_payroll_rule_id = fields.Many2one(
-        "hr.salary.rule",
-        string="Charging Deduction Rule",
-        domain=[("input_usage_payslip", "=", True)],
-        help="Salary rule receiving the charging cost as payslip input. "
-        "It must belong to the employees' salary structure and deduct its input.",
+    ev_payroll_input_type_id = fields.Many2one(
+        "hr.payslip.input.type",
+        string="Charging Deduction Input",
+        help="Payslip input receiving the charging cost. "
+        "A salary rule of the employees' structure must deduct this input.",
     )

@@ -8,7 +8,7 @@ class MaintenanceRequest(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if vals.get("state") in ("done", "cancelled"):
+        if "stage_id" in vals or vals.get("archive"):
             self._ev_back_in_service()
         return res
 

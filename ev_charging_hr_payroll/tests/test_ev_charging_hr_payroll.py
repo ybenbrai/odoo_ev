@@ -15,17 +15,21 @@ class TestEvChargingHrPayroll(EvChargingCommon):
         structure_type = cls.env["hr.payroll.structure.type"].create({"name": "EV Test Employee"})
         cls.structure = cls.env["hr.payroll.structure"].create({"name": "EV Test Structure", "type_id": structure_type.id})
         structure_type.default_struct_id = cls.structure
+        cls.input_type = cls.env["hr.payslip.input.type"].create({
+            "name": "EV Charging",
+            "code": "EVCHARGE",
+            "struct_ids": [(4, cls.structure.id)],
+        })
         cls.rule = cls.env["hr.salary.rule"].create({
             "name": "EV Charging Deduction",
             "code": "EVCHARGE",
             "sequence": 199,
-            "input_usage_payslip": True,
-            "category_ids": [(4, cls.env.ref("hr_payroll.DED").id)],
+            "category_id": cls.env.ref("hr_payroll.DED").id,
             "condition_select": "python",
             "condition_python": "result = 'EVCHARGE' in inputs",
             "amount_select": "code",
             "amount_python_compute": "result = -inputs['EVCHARGE'].amount",
-            "struct_ids": [(4, cls.structure.id)],
+            "struct_id": cls.structure.id,
         })
         cls.employee = cls.user_1.employee_id
         cls.employee.write({
@@ -34,7 +38,7 @@ class TestEvChargingHrPayroll(EvChargingCommon):
             "wage": 3000.0,
             "structure_type_id": structure_type.id,
         })
-        cls.env.company.write({"ev_billing_policy": "payslip", "ev_payroll_rule_id": cls.rule.id, "ev_price_per_kwh": 0.5})
+        cls.env.company.write({"ev_billing_policy": "payslip", "ev_payroll_input_type_id": cls.input_type.id, "ev_price_per_kwh": 0.5})
 
     def _session(self, kwh, ended_at):
         self.charger_b.with_user(self.user_1).action_start_charging()
@@ -46,6 +50,7 @@ class TestEvChargingHrPayroll(EvChargingCommon):
 
     def _payslip(self):
         return self.env["hr.payslip"].create({
+            "name": "November 2026",
             "employee_id": self.employee.id,
             "date_from": date(2026, 11, 1),
             "date_to": date(2026, 11, 30),
@@ -57,7 +62,7 @@ class TestEvChargingHrPayroll(EvChargingCommon):
         payslip = self._payslip()
         self.assertEqual(payslip.struct_id, self.structure)
         line = payslip.input_line_ids.filtered("ev_charging")
-        self.assertEqual(line.salary_rule_id, self.rule)
+        self.assertEqual(line.input_type_id, self.input_type)
         self.assertAlmostEqual(line.amount, 10.0, msg="Only the sessions up to the end of the period")
         payslip.compute_sheet()
         self.assertAlmostEqual(payslip.line_ids.filtered(lambda line: line.code == "EVCHARGE").total, -10.0)
@@ -71,7 +76,8 @@ class TestEvChargingHrPayroll(EvChargingCommon):
         self._session(20.0, datetime(2026, 11, 10, 9))
         self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))
 
-    def test_rule_outside_the_structure_is_ignored(self):
-        self.rule.struct_ids = [(5, 0, 0)]
+    def test_input_outside_the_structure_is_ignored(self):
+        other_type = self.env["hr.payroll.structure.type"].create({"name": "Other"})
+        self.input_type.struct_ids = self.env["hr.payroll.structure"].create({"name": "Other", "type_id": other_type.id})
         self._session(20.0, datetime(2026, 11, 10, 9))
         self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))

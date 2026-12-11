@@ -92,7 +92,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | `ev_charging_smappee` | `ev_charging` | Smappee provider: syncs charger state, card RFID and energy from the Smappee cloud. |
 | `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and Charging are both installed. |
 | `ev_charging_account` | `ev_charging`, `account` | Invoices charging sessions, on demand or every month, one invoice per customer. |
-| `ev_charging_hr_payroll` | `ev_charging`, `hr_payroll` (Enterprise) | Deducts the cost of charging from payslips, on a salary rule you choose. |
+| `ev_charging_hr_payroll` | `ev_charging`, `hr_payroll` (Enterprise) | Deducts the cost of charging from payslips, as a payslip input you choose. |
 | `ev_charging_hr_expense` | `ev_charging`, `hr_expense` | Reimburses home charging through monthly expense declarations. |
 | `ev_charging_maintenance` | `ev_charging`, `maintenance` | Turns problem reports into maintenance requests; the charger is back in service when they are closed. |
 | `ev_charging_hr_holidays` | `ev_charging`, `hr_holidays` | Skips people on time off when calling the next person. |
@@ -343,7 +343,7 @@ and flagged *estimated*.
 |---|---|
 | The company pays | Costs are only tracked (reporting, *My Sessions*). |
 | Invoice the sessions | *Reporting → Sessions → select → Actions → Create Invoices*, or every month automatically. One draft invoice per customer, a line per session (kWh × price). The customer is the person, or the **Invoice Charging To** partner set on their user (e.g. their employer in a shared building). |
-| Deduct from the payslips | The unpaid cost up to the end of the pay period becomes an input on the **Charging Deduction Rule** you choose (it must be in the employee's salary structure and deduct its input). The sessions are linked to the payslip when it is validated, so they are never deducted twice. |
+| Deduct from the payslips | The unpaid cost up to the end of the pay period becomes the **Charging Deduction Input** you choose (a salary rule of the employee's structure must deduct it). The sessions are linked to the payslip when it is validated, so they are never deducted twice. |
 
 **Home charging.** *Charging → Home Charging → Declare*: month, kWh and a meter photo. A draft
 expense is created at the configured rate and follows the normal expense approval. One declaration
@@ -458,7 +458,7 @@ ev_charging_fleet/
 ├── models/                     # card on fleet.vehicle, driver lookup, card learning
 └── views/, tests/
 ev_charging_account/            # invoices from sessions, monthly cron
-ev_charging_hr_payroll/         # payslip input on the chosen salary rule
+ev_charging_hr_payroll/         # payslip input of the chosen type
 ev_charging_hr_expense/         # home charging declaration wizard and expense product
 ev_charging_maintenance/        # maintenance requests for reported problems
 ev_charging_hr_holidays/        # skip people on time off

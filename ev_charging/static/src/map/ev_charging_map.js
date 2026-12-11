@@ -102,7 +102,7 @@ export class EvChargingMap extends Component {
 
     getChargerIcon(charger) {
         if (charger.out_of_order && !charger.user_id) {
-            return "build";
+            return "fa-wrench";
         }
         return {
             free: "fa-plug",

@@ -28,14 +28,15 @@ class HrPayslip(models.Model):
                 slip._ev_get_sessions().payslip_id = slip
         return super().action_payslip_done()
 
-    def _ev_get_rule(self):
-        """Return the company's charging deduction rule when this payslip can receive it."""
+    def _ev_get_input_type(self):
+        """Return the company's charging deduction input when this payslip can receive it."""
         self.ensure_one()
         company = self.company_id
-        rule = company.ev_payroll_rule_id
-        if company.ev_billing_policy != "payslip" or not rule or rule not in self.struct_id.rule_ids:
-            return self.env["hr.salary.rule"]
-        return rule
+        input_type = company.ev_payroll_input_type_id
+        if (company.ev_billing_policy != "payslip" or not input_type
+                or (input_type.struct_ids and self.struct_id not in input_type.struct_ids)):
+            return self.env["hr.payslip.input.type"]
+        return input_type
 
     def _ev_get_sessions(self):
         """Return the finished, unpaid sessions of the employee up to the end of the period."""
@@ -57,15 +58,15 @@ class HrPayslip(models.Model):
             if slip.state not in ("draft", "validated") or not slip.struct_id:
                 continue
             current = slip.input_line_ids.filtered("ev_charging")
-            rule = slip._ev_get_rule()
-            amount = sum(slip._ev_get_sessions().mapped("cost")) if rule else 0.0
+            input_type = slip._ev_get_input_type()
+            amount = sum(slip._ev_get_sessions().mapped("cost")) if input_type else 0.0
             if not amount:
                 if current:
                     slip.update({"input_line_ids": [Command.unlink(line.id) for line in current]})
                 continue
             if slip.credit_note:
                 amount = -amount
-            vals = {"name": self.env._("Office EV charging"), "amount": amount, "salary_rule_id": rule.id}
+            vals = {"name": self.env._("Office EV charging"), "amount": amount, "input_type_id": input_type.id}
             if current:
                 slip.update({"input_line_ids": [Command.update(current[0].id, vals)]
                              + [Command.unlink(line.id) for line in current[1:]]})

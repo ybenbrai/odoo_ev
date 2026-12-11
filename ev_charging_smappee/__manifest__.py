@@ -9,6 +9,7 @@ and the energy delivered.
     "version": "20.0.1.0.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
+    "maintainer": "Youness",
     "website": "https://ybenbrai.github.io/charging-odoo/",
     "license": "OPL-1",
     "images": ["static/description/banner.png"],

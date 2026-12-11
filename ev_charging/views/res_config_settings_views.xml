@@ -32,6 +32,24 @@
                                  help="Install the integrations below to deduct costs from payslips or invoice them">
                             <field name="ev_billing_policy" widget="radio"/>
                         </setting>
+                        <setting id="ev_charging_sustainability" company_dependent="1"
+                                 help="Show the electric distance and the CO2 avoided compared to fuel cars">
+                            <field name="group_ev_charging_sustainability"/>
+                            <div class="content-group mt-2" invisible="not group_ev_charging_sustainability">
+                                <div class="row">
+                                    <label for="ev_co2_fossil_g_km" class="col-lg-6 o_light_label"/>
+                                    <field name="ev_co2_fossil_g_km"/>
+                                </div>
+                                <div class="row">
+                                    <label for="ev_co2_grid_g_kwh" class="col-lg-6 o_light_label"/>
+                                    <field name="ev_co2_grid_g_kwh"/>
+                                </div>
+                                <div class="row">
+                                    <label for="ev_consumption_kwh_100km" class="col-lg-6 o_light_label"/>
+                                    <field name="ev_consumption_kwh_100km"/>
+                                </div>
+                            </div>
+                        </setting>
                     </block>
                     <block title="Queue" name="ev_charging_queue">
                         <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">

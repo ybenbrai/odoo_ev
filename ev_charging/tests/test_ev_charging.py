@@ -351,3 +351,12 @@ class TestEvCharging(EvChargingCommon):
         self.charger_a.with_user(self.user_1).action_release()
         entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "done")])
         self.assertEqual((entry.energy_kwh, entry.cost, entry.energy_estimated), (0.0, 0.0, False))
+
+    def test_co2_avoided(self):
+        self.env.company.write({"ev_co2_fossil_g_km": 120.0, "ev_co2_grid_g_kwh": 150.0, "ev_consumption_kwh_100km": 18.0})
+        self.charger_b.with_user(self.user_2).action_start_charging()
+        self.charger_b.sudo().write({"start_reading": 0.0, "current_reading": 18.0})
+        self.charger_b.with_user(self.user_2).action_release()
+        entry = self.Queue.search([("user_id", "=", self.user_2.id), ("state", "=", "done")])
+        self.assertAlmostEqual(entry.distance_km, 100.0)
+        self.assertAlmostEqual(entry.co2_avoided_kg, 12.0 - 2.7, msg="Fuel car emissions minus the electricity's")

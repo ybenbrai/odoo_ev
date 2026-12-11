@@ -6,7 +6,10 @@
     <menuitem id="ev_charge_queue_menu" name="Queue" parent="ev_charging_menu_root" action="ev_charge_queue_action" sequence="20"/>
     <menuitem id="ev_charge_queue_menu_join" name="Join the Queue" parent="ev_charging_menu_root" action="ev_charge_queue_action_join" sequence="30"/>
     <menuitem id="ev_charge_queue_menu_my_sessions" name="My Sessions" parent="ev_charging_menu_root" action="ev_charge_queue_action_my_sessions" sequence="40"/>
-    <menuitem id="ev_charging_menu_reporting" name="Reporting" parent="ev_charging_menu_root" action="ev_charge_queue_action_report" sequence="80" groups="ev_charging_group_manager"/>
+    <menuitem id="ev_charging_menu_reporting" name="Reporting" parent="ev_charging_menu_root" sequence="80" groups="ev_charging_group_manager">
+        <menuitem id="ev_charging_menu_report_sessions" name="Sessions" action="ev_charge_queue_action_report" sequence="10"/>
+        <menuitem id="ev_charging_menu_report_sustainability" name="Sustainability" action="ev_charge_queue_action_sustainability" sequence="20" groups="ev_charging.group_ev_charging_sustainability"/>
+    </menuitem>
     <menuitem id="ev_charging_menu_config" name="Configuration" parent="ev_charging_menu_root" sequence="90" groups="ev_charging_group_manager">
         <menuitem id="ev_charging_menu_settings" name="Settings" action="ev_charging_config_settings_action" sequence="10" groups="base.group_system"/>
         <menuitem id="ev_charging_menu_work_locations" name="Work Locations" action="hr.hr_work_location_action" sequence="20" groups="hr.group_hr_manager"/>

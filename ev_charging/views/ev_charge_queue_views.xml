@@ -55,6 +55,7 @@
                 <field name="started_at" interval="month" type="col"/>
                 <field name="energy_kwh" type="measure"/>
                 <field name="cost" type="measure" groups="ev_charging.group_ev_charging_cost"/>
+                <field name="co2_avoided_kg" type="measure" groups="ev_charging.group_ev_charging_sustainability"/>
                 <field name="duration_minutes" type="measure"/>
                 <field name="wait_minutes" type="measure"/>
             </pivot>
@@ -87,6 +88,7 @@
                 <field name="currency_id" column_invisible="1"/>
                 <field name="price_per_kwh" optional="hide" groups="ev_charging.group_ev_charging_cost"/>
                 <field name="cost" sum="Total" groups="ev_charging.group_ev_charging_cost"/>
+                <field name="co2_avoided_kg" sum="Total" groups="ev_charging.group_ev_charging_sustainability"/>
             </list>
         </field>
     </record>
@@ -100,6 +102,47 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No charging session yet</p>
             <p>Your finished charging sessions appear here, with their energy and cost.</p>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_view_graph_sustainability" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.graph.sustainability</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <graph string="Sustainability" type="line" cumulated="1" sample="1">
+                <field name="started_at" interval="month"/>
+                <field name="co2_avoided_kg" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_view_pivot_sustainability" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.pivot.sustainability</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <pivot string="Sustainability" sample="1">
+                <field name="location_id" type="row"/>
+                <field name="started_at" interval="month" type="col"/>
+                <field name="energy_kwh" type="measure"/>
+                <field name="distance_km" type="measure"/>
+                <field name="co2_avoided_kg" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ev_charge_queue_action_sustainability" model="ir.actions.act_window">
+        <field name="name">Sustainability</field>
+        <field name="res_model">ev.charge.queue</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'graph', 'view_id': ref('ev_charge_queue_view_graph_sustainability')}),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('ev_charge_queue_view_pivot_sustainability')})]"/>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No charging session yet</p>
+            <p>The CO2 avoided by charging electric cars instead of driving fuel cars, month after month.</p>
         </field>
     </record>
 

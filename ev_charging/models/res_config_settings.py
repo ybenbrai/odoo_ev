@@ -14,6 +14,14 @@ class ResConfigSettings(models.TransientModel):
         implied_group="ev_charging.group_ev_charging_cost",
         group="base.group_user",
     )
+    group_ev_charging_sustainability = fields.Boolean(
+        "Sustainability",
+        implied_group="ev_charging.group_ev_charging_sustainability",
+        group="base.group_user",
+    )
+    ev_co2_fossil_g_km = fields.Float(related="company_id.ev_co2_fossil_g_km", readonly=False)
+    ev_co2_grid_g_kwh = fields.Float(related="company_id.ev_co2_grid_g_kwh", readonly=False)
+    ev_consumption_kwh_100km = fields.Float(related="company_id.ev_consumption_kwh_100km", readonly=False)
     ev_claim_timeout = fields.Integer(
         "Minutes to Plug In", default=10, config_parameter="ev_charging.claim_timeout")
     ev_leaving_delay = fields.Integer(

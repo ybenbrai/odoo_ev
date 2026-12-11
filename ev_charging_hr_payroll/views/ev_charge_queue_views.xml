@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charge_queue_view_list_sessions" model="ir.ui.view">
+        <field name="name">ev.charge.queue.view.list.sessions.inherit.payroll</field>
+        <field name="model">ev.charge.queue</field>
+        <field name="inherit_id" ref="ev_charging.ev_charge_queue_view_list_sessions"/>
+        <field name="arch" type="xml">
+            <field name="cost" position="after">
+                <field name="payslip_id" optional="show" groups="hr_payroll.group_hr_payroll_user"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -67,6 +67,7 @@ export class EvChargingMap extends Component {
             reserved: _t("Reserved"),
             charging: _t("Charging"),
             full: _t("Car Full"),
+            out_of_order: _t("Out of Order"),
         };
     }
 
@@ -92,6 +93,7 @@ export class EvChargingMap extends Component {
         const drag = this.state.drag;
         return {
             [`o_ev_charging_map_${charger.state}`]: true,
+            o_ev_charging_map_out_of_order: charger.out_of_order,
             o_ev_charging_map_mine: charger.is_mine,
             o_ev_charging_map_movable: this.location.can_move,
             o_ev_charging_map_dragging: Boolean(drag?.moved && drag.chargerId === charger.id),
@@ -99,6 +101,9 @@ export class EvChargingMap extends Component {
     }
 
     getChargerIcon(charger) {
+        if (charger.out_of_order && !charger.user_id) {
+            return "build";
+        }
         return {
             free: "fa-plug",
             reserved: "fa-clock-o",

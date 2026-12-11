@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_request_view_form" model="ir.ui.view">
+        <field name="name">maintenance.request.view.form.inherit.ev.charging</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <field name="equipment_id" position="after">
+                <field name="ev_charger_id" invisible="not ev_charger_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

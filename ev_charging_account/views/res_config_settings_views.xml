@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ev.charging.account</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="ev_charging.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="ev_charging_energy" position="inside">
+                <setting string="Invoicing" company_dependent="1"
+                         invisible="not group_ev_charging_cost or ev_billing_policy != 'invoice'"
+                         help="Sessions are invoiced to the person, or to the customer set on their user">
+                    <div class="content-group">
+                        <div class="row">
+                            <label for="ev_invoice_product_id" class="col-lg-4 o_light_label"/>
+                            <field name="ev_invoice_product_id" placeholder="EV Charging"/>
+                        </div>
+                        <div class="row">
+                            <label for="ev_invoice_monthly" class="col-lg-4 o_light_label"/>
+                            <field name="ev_invoice_monthly"/>
+                        </div>
+                        <div class="text-muted">Or select sessions in the reporting and use Actions &gt; Create Invoices.</div>
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

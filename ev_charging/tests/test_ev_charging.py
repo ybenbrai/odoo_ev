@@ -325,3 +325,73 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual(self.user_2.ev_card_rfid, "OWN-CARD")
         with self.assertRaises(AccessError):
             self.user_3.with_user(self.user_2).write({"ev_card_rfid": "NOT-MINE"})
+    def test_session_cost_measured_and_estimated(self):
+        self.env.company.ev_price_per_kwh = 0.30
+        self.location_a.ev_price_per_kwh = 0.25
+        self.charger_a.write({"power_kw": 11.0})
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "charging")])
+        entry.started_at = fields.Datetime.now() - timedelta(hours=2)
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertEqual(entry.state, "done")
+        self.assertTrue(entry.energy_estimated, "A charger without meter estimates the energy from its power")
+        self.assertAlmostEqual(entry.energy_kwh, 22.0, delta=0.1)
+        self.assertEqual(entry.price_per_kwh, 0.25, "The location price wins over the company price")
+        self.assertAlmostEqual(entry.cost, 5.5, delta=0.05)
+
+        self.charger_b.with_user(self.user_2).action_start_charging()
+        self.charger_b.sudo().write({"start_reading": 100.0, "current_reading": 112.5})
+        self.charger_b.with_user(self.user_2).action_release()
+        entry_b = self.Queue.search([("user_id", "=", self.user_2.id), ("state", "=", "done")])
+        self.assertFalse(entry_b.energy_estimated)
+        self.assertEqual(entry_b.energy_kwh, 12.5, "Measured energy is kept as is")
+        self.assertEqual(entry_b.price_per_kwh, 0.30, "Without a location price, the company price applies")
+        self.assertAlmostEqual(entry_b.cost, 3.75, delta=0.01)
+
+        self.location_a.ev_price_per_kwh = 0.50
+        self.assertAlmostEqual(entry.cost, 5.5, delta=0.05, msg="A price change does not rewrite past sessions")
+
+    def test_session_without_power_or_price_costs_nothing(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.charger_a.with_user(self.user_1).action_release()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "done")])
+        self.assertEqual((entry.energy_kwh, entry.cost, entry.energy_estimated), (0.0, 0.0, False))
+
+    def test_co2_avoided(self):
+        self.env.company.write({"ev_co2_fossil_g_km": 120.0, "ev_co2_grid_g_kwh": 150.0, "ev_consumption_kwh_100km": 18.0})
+        self.charger_b.with_user(self.user_2).action_start_charging()
+        self.charger_b.sudo().write({"start_reading": 0.0, "current_reading": 18.0})
+        self.charger_b.with_user(self.user_2).action_release()
+        entry = self.Queue.search([("user_id", "=", self.user_2.id), ("state", "=", "done")])
+        self.assertAlmostEqual(entry.distance_km, 100.0)
+        self.assertAlmostEqual(entry.co2_avoided_kg, 12.0 - 2.7, msg="Fuel car emissions minus the electricity's")
+
+    def test_problem_report_takes_charger_out_of_the_queue(self):
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.join(self.user_2)
+        wizard = self.env["ev.charger.problem"].with_user(self.user_3).create({
+            "charger_id": self.charger_a.id, "description": "The cable is damaged",
+        })
+        wizard.action_report()
+        self.assertTrue(self.charger_a.out_of_order)
+        self.assertIn("The cable is damaged", str(self.charger_a.message_ids[0].body))
+        self.assertNotified(self.env.ref("base.user_admin"), "The cable is damaged")
+
+        self.charger_a.with_user(self.user_1).action_release()
+        self.assertEqual(self.charger_a.state, "free")
+        self.assertEqual(entry.state, "waiting", "Nobody is called to a charger that is out of order")
+        with self.assertRaises(UserError):
+            self.charger_a.with_user(self.user_3).action_start_charging()
+        with self.assertRaises(AccessError):
+            self.charger_a.with_user(self.user_1).action_back_in_service()
+
+        self.charger_a.action_back_in_service()
+        self.assertFalse(self.charger_a.out_of_order)
+        self.assertEqual(entry.state, "called", "Back in service, the charger calls the next person")
+
+    def test_problem_on_reserved_charger_gives_the_turn_back(self):
+        entry = self.join(self.user_1)
+        self.assertEqual(entry.state, "called")
+        self.charger_a.with_user(self.user_1)._report_problem("Broken screen")
+        self.assertEqual(entry.state, "waiting", "The called person keeps their place for the next charger")
+        self.assertEqual(self.charger_a.state, "free")

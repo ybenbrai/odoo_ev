@@ -1,0 +1,77 @@
+from datetime import date, datetime
+
+from odoo.tests import tagged
+
+from odoo.addons.ev_charging.tests.common import EvChargingCommon
+
+
+@tagged("post_install", "-at_install")
+class TestEvChargingHrPayroll(EvChargingCommon):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.user.group_ids |= cls.env.ref("hr_payroll.group_hr_payroll_manager")
+        structure_type = cls.env["hr.payroll.structure.type"].create({"name": "EV Test Employee"})
+        cls.structure = cls.env["hr.payroll.structure"].create({"name": "EV Test Structure", "type_id": structure_type.id})
+        structure_type.default_struct_id = cls.structure
+        cls.rule = cls.env["hr.salary.rule"].create({
+            "name": "EV Charging Deduction",
+            "code": "EVCHARGE",
+            "sequence": 199,
+            "input_usage_payslip": True,
+            "category_ids": [(4, cls.env.ref("hr_payroll.DED").id)],
+            "condition_select": "python",
+            "condition_python": "result = 'EVCHARGE' in inputs",
+            "amount_select": "code",
+            "amount_python_compute": "result = -inputs['EVCHARGE'].amount",
+            "struct_ids": [(4, cls.structure.id)],
+        })
+        cls.employee = cls.user_1.employee_id
+        cls.employee.write({
+            "date_version": date(2026, 1, 1),
+            "contract_date_start": date(2026, 1, 1),
+            "wage": 3000.0,
+            "structure_type_id": structure_type.id,
+        })
+        cls.env.company.write({"ev_billing_policy": "payslip", "ev_payroll_rule_id": cls.rule.id, "ev_price_per_kwh": 0.5})
+
+    def _session(self, kwh, ended_at):
+        self.charger_b.with_user(self.user_1).action_start_charging()
+        self.charger_b.sudo().write({"start_reading": 0.0, "current_reading": kwh})
+        self.charger_b.with_user(self.user_1).action_release()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "done")], order="id desc", limit=1)
+        entry.ended_at = ended_at
+        return entry
+
+    def _payslip(self):
+        return self.env["hr.payslip"].create({
+            "employee_id": self.employee.id,
+            "date_from": date(2026, 11, 1),
+            "date_to": date(2026, 11, 30),
+        })
+
+    def test_cost_is_deducted_once(self):
+        november = self._session(20.0, datetime(2026, 11, 10, 9))
+        december = self._session(8.0, datetime(2026, 12, 3, 9))
+        payslip = self._payslip()
+        self.assertEqual(payslip.struct_id, self.structure)
+        line = payslip.input_line_ids.filtered("ev_charging")
+        self.assertEqual(line.salary_rule_id, self.rule)
+        self.assertAlmostEqual(line.amount, 10.0, msg="Only the sessions up to the end of the period")
+        payslip.compute_sheet()
+        self.assertAlmostEqual(payslip.line_ids.filtered(lambda line: line.code == "EVCHARGE").total, -10.0)
+        payslip.action_payslip_done()
+        self.assertEqual(november.payslip_id, payslip)
+        self.assertFalse(december.payslip_id)
+        self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"), "Paid sessions are not deducted again")
+
+    def test_no_deduction_when_the_company_pays(self):
+        self.env.company.ev_billing_policy = "company"
+        self._session(20.0, datetime(2026, 11, 10, 9))
+        self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))
+
+    def test_rule_outside_the_structure_is_ignored(self):
+        self.rule.struct_ids = [(5, 0, 0)]
+        self._session(20.0, datetime(2026, 11, 10, 9))
+        self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))

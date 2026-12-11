@@ -8,38 +8,45 @@
     <record id="ev_demo_location_antwerp" model="hr.work.location">
         <field name="name">Antwerp</field>
         <field name="location_type">office</field>
+        <field name="ev_price_per_kwh">0.29</field>
         <field name="address_id" ref="base.main_partner"/>
     </record>
     <record id="ev_demo_charger_brussels_1" model="ev.charger">
         <field name="name">Charger 1</field>
         <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="power_kw">11</field>
         <field name="sequence">1</field>
     </record>
     <record id="ev_demo_charger_brussels_2" model="ev.charger">
         <field name="name">Charger 2</field>
         <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="power_kw">11</field>
         <field name="sequence">2</field>
     </record>
     <record id="ev_demo_charger_brussels_3" model="ev.charger">
         <field name="name">Charger 3</field>
         <field name="location_id" ref="ev_demo_location_brussels"/>
+        <field name="power_kw">11</field>
         <field name="sequence">3</field>
     </record>
     <record id="ev_demo_charger_antwerp_p1_1" model="ev.charger">
         <field name="name">Charger 1</field>
         <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="power_kw">22</field>
         <field name="zone">P-1</field>
         <field name="sequence">1</field>
     </record>
     <record id="ev_demo_charger_antwerp_p1_2" model="ev.charger">
         <field name="name">Charger 2</field>
         <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="power_kw">22</field>
         <field name="zone">P-1</field>
         <field name="sequence">2</field>
     </record>
     <record id="ev_demo_charger_antwerp_p2_1" model="ev.charger">
         <field name="name">Charger 1</field>
         <field name="location_id" ref="ev_demo_location_antwerp"/>
+        <field name="power_kw">22</field>
         <field name="zone">P-2</field>
         <field name="sequence">1</field>
     </record>
@@ -1045,4 +1052,12 @@
         <field name="location_id" ref="ev_demo_location_brussels"/>
         <field name="queued_at" eval="(DateTime.now() - timedelta(minutes=10)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
+
+    <record id="base.main_company" model="res.company">
+        <field name="ev_price_per_kwh">0.32</field>
+    </record>
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('ev_charging.group_ev_charging_cost')), Command.link(ref('ev_charging.group_ev_charging_sustainability'))]"/>
+    </record>
+    <function model="ev.charge.queue" name="_demo_apply_prices"/>
 </odoo>

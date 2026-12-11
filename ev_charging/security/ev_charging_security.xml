@@ -22,4 +22,10 @@
         <field name="model_id" ref="model_ev_charge_queue"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="group_ev_charging_cost" model="res.groups">
+        <field name="name">Charging: show energy costs</field>
+    </record>
+    <record id="group_ev_charging_sustainability" model="res.groups">
+        <field name="name">Charging: show sustainability</field>
+    </record>
 </odoo>

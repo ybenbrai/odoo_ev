@@ -23,12 +23,14 @@ and pings drivers when their car is full. It can sync with the charging hardware
 7. [How it works](#how-it-works)
 8. [Smappee integration](#smappee-integration)
 9. [Fleet integration](#fleet-integration)
-10. [Security](#security)
-11. [Adding another charger brand](#adding-another-charger-brand)
-12. [Testing](#testing)
-13. [Code structure](#code-structure)
-14. [Known limitations](#known-limitations)
-15. [Roadmap](#roadmap)
+10. [Costs, billing and sustainability](#costs-billing-and-sustainability)
+11. [Other integrations](#other-integrations)
+12. [Security](#security)
+13. [Adding another charger brand](#adding-another-charger-brand)
+14. [Testing](#testing)
+15. [Code structure](#code-structure)
+16. [Known limitations](#known-limitations)
+17. [Roadmap](#roadmap)
 
 ---
 
@@ -74,6 +76,12 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | **Hardware sync** | With a provider module, the state, the driver (charge card RFID) and the energy are read from the charger every minute. |
 | **Fleet aware** | Charge cards can be stored on the company car, so the driver is recognised from their vehicle. |
 | **Reporting** | Energy, charging time and waiting time per employee and per month, plus the busiest hours of the day. |
+| **Energy costs** | A price per kWh per company or per location gives every session its cost. Chargers without a meter estimate the energy from their power. Everyone sees their own history in *My Sessions*. |
+| **Who pays** | The company pays (costs only tracked), the sessions are **invoiced** (to the person or to a partner company), or the cost is **deducted from the payslip**. |
+| **Home charging** | Employees declare the kWh charged at home each month with a meter photo; an expense is created at the reimbursement rate. |
+| **Out of order** | Anyone can report a problem on a charger. It leaves the queue until it is back in service, and a maintenance request can be opened automatically. |
+| **Time off aware** | People on time off are skipped when their turn comes, so the charger goes to someone at the office. |
+| **Sustainability** | Electric distance and CO2 avoided compared to fuel cars, per session, month and location, with your own emission factors. |
 | **Multi-company** | Chargers, queues and reports are isolated per company. |
 
 ## Modules
@@ -83,6 +91,13 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | `ev_charging` | `hr`, `mail` | Core: chargers, zones, queues, notifications, banner, QR labels, reporting. Works on its own in **manual mode** (people use the buttons). |
 | `ev_charging_smappee` | `ev_charging` | Smappee provider: syncs charger state, card RFID and energy from the Smappee cloud. |
 | `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and Charging are both installed. |
+| `ev_charging_account` | `ev_charging`, `account` | Invoices charging sessions, on demand or every month, one invoice per customer. |
+| `ev_charging_hr_payroll` | `ev_charging`, `hr_payroll` (Enterprise) | Deducts the cost of charging from payslips, on a salary rule you choose. |
+| `ev_charging_hr_expense` | `ev_charging`, `hr_expense` | Reimburses home charging through monthly expense declarations. |
+| `ev_charging_maintenance` | `ev_charging`, `maintenance` | Turns problem reports into maintenance requests; the charger is back in service when they are closed. |
+| `ev_charging_hr_holidays` | `ev_charging`, `hr_holidays` | Skips people on time off when calling the next person. |
+
+Every integration is optional: switch it on in *Charging → Configuration → Settings → Integrations*.
 
 Odoo version: **19.0**. Edition: Community or Enterprise (Enterprise is not required).
 
@@ -141,6 +156,12 @@ work location on their employee record.
 | Leaving Delay | 2 min | Time between *I'm leaving soon* and the automatic release. |
 | Car Full Reminder | 15 min | How long a car can stay full while people wait before its driver is reminded. |
 | Smappee API Credentials | | Client ID, secret, username, password. See [Smappee integration](#smappee-integration). |
+| Energy Costs | Off | Shows costs everywhere. Set the **price per kWh** of the company; work locations can override it. |
+| Who Pays | The company pays | **The company pays**, **Invoice the sessions** (with `ev_charging_account`) or **Deduct from the payslips** (with `ev_charging_hr_payroll`). Set per company. |
+| Sustainability | Off | Shows the CO2 report. Factors: fuel car emissions (120 g/km), electricity emissions (150 g/kWh, 0 for green energy), average consumption (18 kWh/100 km). |
+| Home Charging | | Reimbursement rate per kWh (with `ev_charging_hr_expense`). |
+| Skip People on Time Off | On | With `ev_charging_hr_holidays`. Set per company. |
+| Integrations | | Install the optional modules from here. |
 
 ### 4. Access exceptions (only with "Own work location only")
 
@@ -309,6 +330,40 @@ With `ev_charging_fleet` (installed automatically with Fleet):
 Employees don't need Fleet access: the lookup runs on the server, and only the car name is shown
 to them.
 
+## Costs, billing and sustainability
+
+**Cost of a session.** When a session ends, the price per kWh of its location (or the company's) is
+stored on it, so later price changes never rewrite the past. The energy comes from the charger's
+meter; for manual chargers with a **Charging Power (kW)**, it is estimated as power × charging time
+and flagged *estimated*.
+
+**Who pays.**
+
+| Policy | What happens |
+|---|---|
+| The company pays | Costs are only tracked (reporting, *My Sessions*). |
+| Invoice the sessions | *Reporting → Sessions → select → Actions → Create Invoices*, or every month automatically. One draft invoice per customer, a line per session (kWh × price). The customer is the person, or the **Invoice Charging To** partner set on their user (e.g. their employer in a shared building). |
+| Deduct from the payslips | The unpaid cost up to the end of the pay period becomes an input on the **Charging Deduction Rule** you choose (it must be in the employee's salary structure and deduct its input). The sessions are linked to the payslip when it is validated, so they are never deducted twice. |
+
+**Home charging.** *Charging → Home Charging → Declare*: month, kWh and a meter photo. A draft
+expense is created at the configured rate and follows the normal expense approval. One declaration
+per person and month.
+
+**Sustainability.** For each session: electric distance = kWh × 100 / consumption, and CO2 avoided =
+distance × fuel car emissions − kWh × electricity emissions. *Reporting → Sustainability* shows the
+cumulated CO2 avoided month after month, per location.
+
+## Other integrations
+
+**Out of order and maintenance.** *Report a Problem* on a charger takes it out of the queue: a called
+person keeps their place for the next charger, and the Charging administrators are notified.
+Administrators press *Back in Service*. With `ev_charging_maintenance`, a corrective maintenance
+request is created on the charger's equipment (created the first time), and the charger returns to
+the queue when its last open request is done or cancelled.
+
+**Time off.** With `ev_charging_hr_holidays`, when someone's turn comes while they are on validated
+time off, their place is released with a short notice and the next person is called.
+
 ## Security
 
 | Who | Can |
@@ -356,22 +411,25 @@ Everything else (queue, pings, reminders, reporting) works without further code.
 
 ```bash
 ./odoo-bin -d <test_db> --addons-path=addons,../enterprise,../odoo_ev \
-    -i ev_charging,ev_charging_smappee,ev_charging_fleet \
-    --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet --stop-after-init
+    -i ev_charging,ev_charging_smappee,ev_charging_fleet,ev_charging_account,ev_charging_hr_payroll,ev_charging_hr_expense,ev_charging_maintenance,ev_charging_hr_holidays \
+    --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet,/ev_charging_account,/ev_charging_hr_payroll,/ev_charging_hr_expense,/ev_charging_maintenance,/ev_charging_hr_holidays \
+    --stop-after-init
 ```
 
-The suite has 47 tests:
+The suite has 65 tests (63 without the UI tours):
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
 - **Fleet:** driver from vehicle, partner-only driver, card learning, pool cars.
+- **Costs and sustainability:** measured and estimated energy, location and company prices, price snapshot, CO2 avoided.
+- **Integrations:** invoices per customer and monthly cron, payslip deduction paid once, home charging expenses, maintenance requests and back in service, time off skipping.
 - **UI tours:** status banner, Join and Leave from the browser; map colours and click-through (need headless Chrome).
 
 Code style: Odoo's `ruff` configuration.
 
 Translations: French (`fr.po`) and Dutch (`nl.po`) are included. Each module also ships an `i18n/<module>.pot` template, exported with
-`./odoo-bin --addons-path=... i18n export -d <db> ev_charging ev_charging_smappee ev_charging_fleet`.
+`./odoo-bin --addons-path=... i18n export -d <db> <module>`.
 
 ## Code structure
 
@@ -382,9 +440,9 @@ ev_charging/
 │   ├── ev_charge_queue.py      # queue entries, session history, status banner data
 │   ├── hr_work_location.py     # per-location channel, watchers and parking plan
 │   ├── res_users.py            # charge card, allowed locations, access policy check
-│   ├── res_company.py          # access policy and max queues per company
-│   └── res_config_settings.py  # delays
-├── wizard/                     # location picker for "Join the Queue"
+│   ├── res_company.py          # access policy, max queues, energy price, billing policy, CO2 factors
+│   └── res_config_settings.py  # delays, costs, sustainability, integrations
+├── wizard/                     # location picker for "Join the Queue", problem report
 ├── views/                      # kanban, list, form, search, pivot, graph, settings, menus
 ├── report/                     # QR labels
 ├── security/                   # groups, access rights and record rules
@@ -399,6 +457,11 @@ ev_charging_smappee/
 ev_charging_fleet/
 ├── models/                     # card on fleet.vehicle, driver lookup, card learning
 └── views/, tests/
+ev_charging_account/            # invoices from sessions, monthly cron
+ev_charging_hr_payroll/         # payslip input on the chosen salary rule
+ev_charging_hr_expense/         # home charging declaration wizard and expense product
+ev_charging_maintenance/        # maintenance requests for reported problems
+ev_charging_hr_holidays/        # skip people on time off
 ```
 
 ## Known limitations
@@ -411,6 +474,10 @@ ev_charging_fleet/
 - **Energy while charging:** depends on whether Smappee updates `stopReading` during the session.
 - **Location channels:** they are visible to all internal users, including users of other
   companies in a multi-company database.
+- **Estimated energy:** for manual chargers, power × time overestimates sessions where the car was
+  full before it was unplugged. Use a synced charger for exact billing.
+- **Payroll:** the deduction rule must exist in the employees' salary structure; localizations name
+  it differently, so it is chosen in the settings.
 - **Free charger in the first minute:** a charger freed by the provider can be taken by anyone in
   the minute before the next person is called.
 

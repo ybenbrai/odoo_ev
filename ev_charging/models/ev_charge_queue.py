@@ -39,6 +39,21 @@ class EvChargeQueue(models.Model):
     started_at = fields.Datetime("Charging Started")
     ended_at = fields.Datetime("Charging Ended")
     energy_kwh = fields.Float("Energy (kWh)", digits=(16, 2))
+    energy_estimated = fields.Boolean(
+        help="The charger has no meter: the energy is estimated from its power and the charging time.",
+    )
+    price_per_kwh = fields.Float("Price per kWh", digits=(16, 4))
+    currency_id = fields.Many2one(related="company_id.currency_id")
+    cost = fields.Monetary(compute="_compute_cost", store=True)
+    distance_km = fields.Float(
+        "Electric Distance (km)", compute="_compute_co2", store=True, digits=(16, 0),
+        help="Distance the charged energy covers, from the company's average consumption.",
+    )
+    co2_avoided_kg = fields.Float(
+        "CO2 Avoided (kg)", compute="_compute_co2", store=True, digits=(16, 1),
+        help="Emissions of a fuel car over the same distance, minus the emissions of the electricity. "
+        "Computed with the company factors when the session ends.",
+    )
     wait_minutes = fields.Integer("Wait (min)", compute="_compute_minutes", store=True, aggregator="avg")
     duration_minutes = fields.Integer("Duration (min)", compute="_compute_minutes", store=True, aggregator="avg")
     position = fields.Integer(compute="_compute_position")
@@ -74,6 +89,21 @@ class EvChargeQueue(models.Model):
                 int((entry.ended_at - start).total_seconds() // 60) if start and entry.ended_at else 0
             )
 
+    @api.depends("energy_kwh", "price_per_kwh")
+    def _compute_cost(self):
+        for entry in self:
+            entry.cost = entry.currency_id.round(entry.energy_kwh * entry.price_per_kwh) if entry.currency_id else 0.0
+
+    @api.depends("energy_kwh")
+    def _compute_co2(self):
+        for entry in self:
+            company = entry.company_id or self.env.company
+            consumption = company.ev_consumption_kwh_100km
+            entry.distance_km = entry.energy_kwh * 100 / consumption if consumption > 0 else 0.0
+            entry.co2_avoided_kg = (
+                entry.distance_km * company.ev_co2_fossil_g_km - entry.energy_kwh * company.ev_co2_grid_g_kwh
+            ) / 1000
+
     @api.depends("state", "queued_at", "location_id")
     def _compute_position(self):
         waiting = self.sudo().search([("state", "=", "waiting"), ("location_id", "in", self.location_id.ids)])
@@ -89,6 +119,12 @@ class EvChargeQueue(models.Model):
     def _compute_is_mine(self):
         for entry in self:
             entry.is_mine = entry.user_id == self.env.user
+
+    @api.model
+    def _demo_apply_prices(self):
+        """Price the finished demo sessions like real ones, at their location price."""
+        for entry in self.search([("state", "=", "done"), ("price_per_kwh", "=", 0)]):
+            entry.price_per_kwh = entry.location_id._ev_get_price_per_kwh()
 
     @api.model
     def _next_waiting(self, location):

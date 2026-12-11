@@ -84,7 +84,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | `ev_charging_smappee` | `ev_charging` | Smappee provider: syncs charger state, card RFID and energy from the Smappee cloud. |
 | `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and Charging are both installed. |
 
-Odoo version: **20.0**. Edition: Community or Enterprise (Enterprise is not required).
+Odoo version: **19.0**. Edition: Community or Enterprise (Enterprise is not required).
 
 ## Installation
 
@@ -317,7 +317,7 @@ to them.
 | **Charging / Administrator** (and Fleet managers, with `ev_charging_fleet`) | Create, edit and archive chargers. Act on any charger. Access reporting. |
 | **Settings administrator** | Charging settings and Smappee credentials. |
 
-Access rules use Odoo 20 `ir.access` records, including company isolation. Employees act only
+Access rules use `ir.model.access` and record rules, including company isolation. Employees act only
 through checked methods (`action_*`). Every privileged write is done server-side after an explicit
 permission check. Charge cards are unique per user and per vehicle, and the RFID of a live
 session is visible to administrators only.
@@ -387,7 +387,7 @@ ev_charging/
 ├── wizard/                     # location picker for "Join the Queue"
 ├── views/                      # kanban, list, form, search, pivot, graph, settings, menus
 ├── report/                     # QR labels
-├── security/                   # groups and ir.access rules
+├── security/                   # groups, access rights and record rules
 ├── data/                       # cron
 ├── static/src/                 # live-refresh views, status banner and map (Owl)
 ├── static/tests/tours/         # UI tour

@@ -27,7 +27,8 @@ class TestEvChargingHrHolidays(EvChargingCommon):
             "request_date_from": date(2026, 12, 9),
             "request_date_to": date(2026, 12, 9),
         })
-        leave.action_approve()
+        if leave.state != "validate":
+            leave.action_approve()
 
     def test_people_on_time_off_are_skipped(self):
         self.assertTrue(self.user_2.employee_id.is_absent)

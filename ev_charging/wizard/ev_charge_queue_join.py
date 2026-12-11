@@ -13,6 +13,7 @@ class EvChargeQueueJoin(models.TransientModel):
     )
     available_location_ids = fields.Many2many("hr.work.location", compute="_compute_available_location_ids")
 
+    @api.depends("location_id")
     @api.depends_context("uid")
     def _compute_available_location_ids(self):
         locations = self.env.user._ev_get_allowed_locations()

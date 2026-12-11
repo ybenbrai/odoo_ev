@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="product_ev_charging" model="product.product">
+        <field name="categ_id" ref="product.product_category_all"/>
         <field name="name">EV Charging</field>
         <field name="type">service</field>
         <field name="sale_ok" eval="True"/>

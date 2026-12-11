@@ -433,7 +433,7 @@ class EvCharger(models.Model):
     @api.model
     def _get_leaving_delay(self):
         """Minutes between 'I'm leaving soon' and the automatic release."""
-        return max(self.env["ir.config_parameter"].sudo().get_int("ev_charging.leaving_delay", 2), 0) or 2
+        return max(int(self.env["ir.config_parameter"].sudo().get_param("ev_charging.leaving_delay", 2) or 0), 0) or 2
 
     @api.model
     def _release_leaving(self):
@@ -464,7 +464,7 @@ class EvCharger(models.Model):
     @api.model
     def _get_claim_timeout(self):
         """Minutes the called person has to plug in."""
-        return max(self.env["ir.config_parameter"].sudo().get_int("ev_charging.claim_timeout", 10), 0) or 10
+        return max(int(self.env["ir.config_parameter"].sudo().get_param("ev_charging.claim_timeout", 10) or 0), 0) or 10
 
     @api.model
     def _dispatch(self):
@@ -566,7 +566,7 @@ class EvCharger(models.Model):
     @api.model
     def _remind_full(self):
         """Ask the driver to move a full car, once, when someone is waiting."""
-        minutes = max(self.env["ir.config_parameter"].sudo().get_int("ev_charging.full_reminder", 15), 0) or 15
+        minutes = max(int(self.env["ir.config_parameter"].sudo().get_param("ev_charging.full_reminder", 15) or 0), 0) or 15
         limit = fields.Datetime.now() - timedelta(minutes=minutes)
         chargers = self.search([("state", "=", "full"), ("full_reminded", "=", False), ("full_since", "<", limit)])
         for charger in chargers:

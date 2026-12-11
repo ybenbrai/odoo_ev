@@ -59,7 +59,7 @@ class TestEvChargingSmappee(EvChargingCommon):
         icp = self.env["ir.config_parameter"].sudo()
         for key, value in (("client_id", "a"), ("client_secret", "b"), ("username", "c"), ("password", "d"),
                            ("token", "OLD"), ("token_expiry", "9999999999")):
-            icp.set_str(f"ev_charging_smappee.{key}", value)
+            icp.set_param(f"ev_charging_smappee.{key}", value)
         unauthorized = Mock(status_code=401)
         ok = Mock(status_code=200, json=Mock(return_value=[]))
         token = Mock(status_code=200, json=Mock(return_value={"access_token": "NEW", "expires_in": 3600}))

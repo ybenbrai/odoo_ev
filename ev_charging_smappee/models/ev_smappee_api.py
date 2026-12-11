@@ -21,11 +21,11 @@ class EvSmappeeApi(models.AbstractModel):
 
     @api.model
     def _get_param(self, key):
-        return self.env["ir.config_parameter"].sudo().get_str(PARAM_PREFIX + key)
+        return self.env["ir.config_parameter"].sudo().get_param(PARAM_PREFIX + key) or ""
 
     @api.model
     def _set_param(self, key, value):
-        self.env["ir.config_parameter"].sudo().set_str(PARAM_PREFIX + key, value)
+        self.env["ir.config_parameter"].sudo().set_param(PARAM_PREFIX + key, value)
 
     @api.model
     def _is_configured(self):

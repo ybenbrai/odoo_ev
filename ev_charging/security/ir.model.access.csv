@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ev_charger_user,EV charger: employees can read,model_ev_charger,base.group_user,1,0,0,0
+access_ev_charger_manager,EV charger: managers have full access,model_ev_charger,ev_charging_group_manager,1,1,1,1
+access_ev_charge_queue_user,EV queue: employees can read,model_ev_charge_queue,base.group_user,1,0,0,0
+access_ev_charge_queue_manager,EV queue: managers have full access,model_ev_charge_queue,ev_charging_group_manager,1,1,1,1
+access_ev_charge_queue_join_user,EV join wizard: employees,model_ev_charge_queue_join,base.group_user,1,1,1,1

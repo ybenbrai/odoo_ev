@@ -205,7 +205,7 @@ class TestEvCharging(EvChargingCommon):
             self.charger_b.with_user(self.user_2).action_notify_when_free()
 
     def test_leaving_soon_releases_manual_charger(self):
-        self.env["ir.config_parameter"].set_int("ev_charging.leaving_delay", 5)
+        self.env["ir.config_parameter"].set_param("ev_charging.leaving_delay", 5)
         self.charger_a.with_user(self.user_1).action_start_charging()
         entry_2 = self.join(self.user_2)
         self.charger_a.with_user(self.user_1).action_leaving_soon()
@@ -295,7 +295,7 @@ class TestEvCharging(EvChargingCommon):
     def test_chatter_tracks_sessions(self):
         self.charger_a.with_user(self.user_1).action_start_charging()
         self.env.cr.precommit.run()
-        history = self.charger_a.message_ids.filtered(lambda message: message.message_type == "tracking")
+        history = self.charger_a.message_ids.filtered(lambda message: message.tracking_value_ids)
         self.assertTrue(history, "the session start is logged in the chatter")
         self.assertFalse(self.charger_a.message_ids.filtered(lambda message: message.message_type == "user_notification"))
 

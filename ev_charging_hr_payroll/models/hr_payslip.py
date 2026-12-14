@@ -48,6 +48,7 @@ class HrPayslip(models.Model):
             ("user_id", "=", user.id),
             ("company_id", "=", self.company_id.id),
             ("state", "=", "done"),
+            ("billing_policy", "=", "payslip"),
             ("cost", ">", 0),
             ("payslip_id", "=", False),
             ("ended_at", "<=", datetime.combine(self.date_to, time.max)),

@@ -88,6 +88,7 @@
                 <field name="currency_id" column_invisible="1"/>
                 <field name="price_per_kwh" optional="hide" groups="ev_charging.group_ev_charging_cost"/>
                 <field name="cost" sum="Total" groups="ev_charging.group_ev_charging_cost"/>
+                <field name="billing_policy" optional="hide" groups="ev_charging.group_ev_charging_cost"/>
                 <field name="co2_avoided_kg" sum="Total" groups="ev_charging.group_ev_charging_sustainability"/>
             </tree>
         </field>

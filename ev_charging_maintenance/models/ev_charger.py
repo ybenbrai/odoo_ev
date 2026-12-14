@@ -24,18 +24,23 @@ class EvCharger(models.Model):
 
     def _report_problem(self, description):
         super()._report_problem(description)
-        charger = self.sudo()
+        # Create in the charger's company: its defaults (team, technician) must belong to it.
+        charger = self.sudo().with_company(self.company_id)
         if not charger.equipment_id:
-            charger.equipment_id = self.env["maintenance.equipment"].sudo().create({
+            charger.equipment_id = charger.env["maintenance.equipment"].create({
                 "name": self.display_name,
                 "company_id": self.company_id.id,
             })
-        self.env["maintenance.request"].sudo().create({
+        team = charger.env["maintenance.team"].search([("company_id", "in", [self.company_id.id, False])], limit=1)
+        if not team:
+            team = charger.env["maintenance.team"].create({"name": "Internal Maintenance", "company_id": self.company_id.id})
+        charger.env["maintenance.request"].create({
             "name": _("%s: problem reported", self.display_name),
             "description": Markup("<p>%s</p>") % description,
             "ev_charger_id": self.id,
             "equipment_id": charger.equipment_id.id,
             "maintenance_type": "corrective",
+            "maintenance_team_id": team.id,
             "owner_user_id": self.env.user.id,
             "company_id": self.company_id.id,
         })

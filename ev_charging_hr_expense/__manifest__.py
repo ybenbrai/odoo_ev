@@ -10,8 +10,7 @@ Charging settings, and follows the usual expense approval.
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",
-    "website": "https://ybenbrai.github.io/charging-odoo-store/",
-    "license": "OPL-1",
+    "license": "LGPL-3",
     "images": ["static/description/banner.png"],
     "depends": ["ev_charging", "hr_expense"],
     "data": [

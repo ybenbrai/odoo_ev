@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:27+0000\n"
 "PO-Revision-Date: 2026-12-11 20:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,24 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-
-#. module: ev_charging_hr_holidays
-#: model:ir.module.module,description:base.module_ev_charging_hr_holidays
-msgid ""
-"\n"
-"When a charger frees up, people who are on validated time off are not called:\n"
-"their place is released and they get a short notice, so the charger goes to\n"
-"someone who is actually at the office.\n"
-msgstr ""
-"\n"
-"Lorsqu'une borne se libère, les personnes en congé validé ne sont pas appelées :\n"
-"leur place est libérée et elles reçoivent un court avis, afin que la borne revienne\n"
-"à quelqu'un qui est réellement au bureau.\n"
-
-#. module: ev_charging_hr_holidays
-#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_holidays
-msgid "Charging - Time Off"
-msgstr "Charging - Congés"
 
 #. module: ev_charging_hr_holidays
 #: model:ir.model,name:ev_charging_hr_holidays.model_ev_charge_queue
@@ -47,27 +29,13 @@ msgstr "Charging : %s"
 
 #. module: ev_charging_hr_holidays
 #: model:ir.model,name:ev_charging_hr_holidays.model_res_company
-msgid "Company"
-msgstr "Société"
+msgid "Companies"
+msgstr "Sociétés"
 
 #. module: ev_charging_hr_holidays
 #: model:ir.model,name:ev_charging_hr_holidays.model_res_config_settings
 msgid "Config Settings"
 msgstr "Paramètres de configuration"
-
-#. module: ev_charging_hr_holidays
-#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_ev_charge_queue__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_company__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_config_settings__display_name
-msgid "Display Name"
-msgstr "Nom d'affichage"
-
-#. module: ev_charging_hr_holidays
-#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_ev_charge_queue__id
-#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_company__id
-#: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_config_settings__id
-msgid "ID"
-msgstr "ID"
 
 #. module: ev_charging_hr_holidays
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_holidays.res_config_settings_view_form
@@ -83,14 +51,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging_hr_holidays.field_res_config_settings__ev_skip_absent
 msgid "Skip People on Time Off"
 msgstr "Ignorer les personnes en congé"
-
-#. module: ev_charging_hr_holidays
-#: model:ir.module.module,summary:base.module_ev_charging_hr_holidays
-msgid ""
-"Skip people on time off when calling the next one in the charging queue"
-msgstr ""
-"Ignorer les personnes en congé lors de l'appel du suivant dans la file "
-"d'attente de recharge"
 
 #. module: ev_charging_hr_holidays
 #: model:ir.model.fields,help:ev_charging_hr_holidays.field_res_company__ev_skip_absent

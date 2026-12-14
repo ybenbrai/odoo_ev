@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:27+0000\n"
+"PO-Revision-Date: 2026-12-14 16:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,29 +16,9 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ev_charging_maintenance
-#: model:ir.module.module,description:base.module_ev_charging_maintenance
-msgid ""
-"\n"
-"When someone reports a problem on a charger, a corrective maintenance request is\n"
-"created for the maintenance team. The charger stays out of the queue until the\n"
-"request is done or cancelled.\n"
-msgstr ""
-
-#. module: ev_charging_maintenance
 #. odoo-python
 #: code:addons/ev_charging_maintenance/models/ev_charger.py:0
 msgid "%s: problem reported"
-msgstr ""
-
-#. module: ev_charging_maintenance
-#: model:ir.module.module,shortdesc:base.module_ev_charging_maintenance
-msgid "Charging - Maintenance"
-msgstr ""
-
-#. module: ev_charging_maintenance
-#: model:ir.model.fields,field_description:ev_charging_maintenance.field_ev_charger__display_name
-#: model:ir.model.fields,field_description:ev_charging_maintenance.field_maintenance_request__display_name
-msgid "Display Name"
 msgstr ""
 
 #. module: ev_charging_maintenance
@@ -50,12 +30,6 @@ msgstr ""
 #. module: ev_charging_maintenance
 #: model:ir.model.fields,field_description:ev_charging_maintenance.field_ev_charger__equipment_id
 msgid "Equipment"
-msgstr ""
-
-#. module: ev_charging_maintenance
-#: model:ir.model.fields,field_description:ev_charging_maintenance.field_ev_charger__id
-#: model:ir.model.fields,field_description:ev_charging_maintenance.field_maintenance_request__id
-msgid "ID"
 msgstr ""
 
 #. module: ev_charging_maintenance
@@ -85,15 +59,4 @@ msgstr ""
 msgid ""
 "Maintenance equipment of this charger: its team and technician handle the "
 "reported problems."
-msgstr ""
-
-#. module: ev_charging_maintenance
-#: model:ir.module.module,summary:base.module_ev_charging_maintenance
-msgid "Turn charger problem reports into maintenance requests"
-msgstr ""
-
-#. module: ev_charging_maintenance
-#. odoo-python
-#: code:addons/ev_charging_maintenance/models/ev_charger.py:0
-msgid "ev_charger_id"
 msgstr ""

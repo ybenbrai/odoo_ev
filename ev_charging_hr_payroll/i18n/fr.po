@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:27+0000\n"
 "PO-Revision-Date: 2026-12-11 20:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,30 +17,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: ev_charging_hr_payroll
-#: model:ir.module.module,description:base.module_ev_charging_hr_payroll
-msgid ""
-"\n"
-"The cost of the charging sessions of each employee is added as an input on their\n"
-"payslip, on the salary rule you choose (e.g. a deduction rule of your structure).\n"
-"Sessions are marked as paid when the payslip is validated, so they are never\n"
-"deducted twice.\n"
-msgstr ""
-"\n"
-"Le coût des sessions de recharge de chaque employé est ajouté comme entrée sur sa\n"
-"fiche de paie, sur la règle salariale de votre choix (par ex. une règle de retenue\n"
-"de votre structure). Les sessions sont marquées comme payées lorsque la fiche de\n"
-"paie est validée, afin de ne jamais être déduites deux fois.\n"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_payroll
-msgid "Charging - Payroll"
-msgstr "Charging - Paie"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_payroll_rule_id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_rule_id
-msgid "Charging Deduction Rule"
-msgstr "Règle de retenue pour la recharge"
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_payroll_input_type_id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_input_type_id
+msgid "Charging Deduction Input"
+msgstr "Entrée de retenue pour la recharge"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_ev_charge_queue
@@ -54,8 +34,8 @@ msgstr "Sessions de recharge"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_res_company
-msgid "Company"
-msgstr "Société"
+msgid "Companies"
+msgstr "Sociétés"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_res_config_settings
@@ -63,37 +43,15 @@ msgid "Config Settings"
 msgstr "Paramètres de configuration"
 
 #. module: ev_charging_hr_payroll
+#: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__ev_charge_queue__billing_policy__payslip
 #: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__res_company__ev_billing_policy__payslip
 msgid "Deduct from the payslips"
 msgstr "Déduire des fiches de paie"
 
 #. module: ev_charging_hr_payroll
-#: model:ir.module.module,summary:base.module_ev_charging_hr_payroll
-msgid "Deduct the cost of office charging from payslips"
-msgstr "Déduire le coût de la recharge au bureau des fiches de paie"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__display_name
-msgid "Display Name"
-msgstr "Nom d'affichage"
-
-#. module: ev_charging_hr_payroll
 #: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__ev_charging
 msgid "Ev Charging"
 msgstr "Recharge de véhicule électrique"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__id
-msgid "ID"
-msgstr "ID"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model.fields,help:ev_charging_hr_payroll.field_hr_payslip_input__ev_charging
@@ -105,6 +63,11 @@ msgstr "Entrée générée à partir des sessions de recharge de l'employé."
 #: code:addons/ev_charging_hr_payroll/models/hr_payslip.py:0
 msgid "Office EV charging"
 msgstr "Recharge de véhicule électrique au bureau"
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__billing_policy
+msgid "Paid By"
+msgstr "Payé par"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_hr_payslip
@@ -128,20 +91,27 @@ msgstr "Entrée de fiche de paie"
 
 #. module: ev_charging_hr_payroll
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form
-msgid "Salary rule of your structure receiving the charging cost as input"
+msgid ""
+"Payslip input receiving the charging cost, deducted by a rule of your "
+"structure"
 msgstr ""
-"Règle salariale de votre structure recevant le coût de la recharge en entrée"
+"Entrée de fiche de paie recevant le coût de recharge, retenu par une règle "
+"de votre structure"
 
 #. module: ev_charging_hr_payroll
-#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_payroll_rule_id
-#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_rule_id
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_payroll_input_type_id
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_input_type_id
 msgid ""
-"Salary rule receiving the charging cost as payslip input. It must belong to "
-"the employees' salary structure and deduct its input."
+"Payslip input receiving the charging cost. A salary rule of the employees' "
+"structure must deduct this input."
 msgstr ""
-"Règle salariale recevant le coût de la recharge comme entrée de fiche de "
-"paie. Elle doit appartenir à la structure salariale des employés et déduire "
-"son entrée."
+"Entrée de fiche de paie recevant le coût de recharge. Une règle salariale de"
+" la structure des employés doit retenir cette entrée."
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__ev_refunded_payslip_id
+msgid "Refunded Payslip"
+msgstr "Fiche de paie remboursée"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_billing_policy
@@ -157,6 +127,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_billing_policy
 msgid "Who Pays"
 msgstr "Qui paie"
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
+msgstr ""
+"Qui paie cette session, selon le réglage de la société à sa fin. Changer ce "
+"réglage plus tard ne refacture pas les sessions passées."
 
 #. module: ev_charging_hr_payroll
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form

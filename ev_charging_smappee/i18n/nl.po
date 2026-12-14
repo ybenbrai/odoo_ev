@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 23:04+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
 "PO-Revision-Date: 2026-12-10 23:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,19 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,description:base.module_ev_charging_smappee
-msgid ""
-"\n"
-"Reads the active charging sessions of Smappee charging stations every minute:\n"
-"who plugged in (charge card RFID), whether the car is still charging or full,\n"
-"and the energy delivered.\n"
-msgstr ""
-"\n"
-"Leest elke minuut de actieve laadsessies van Smappee-laadstations:\n"
-"wie heeft ingeplugd (RFID laadkaart), of de auto nog laadt of vol is,\n"
-"en de geleverde energie.\n"
 
 #. module: ev_charging_smappee
 #: model:ir.model.constraint,message:ev_charging_smappee.constraint_ev_charger_smappee_serial_required
@@ -40,33 +27,14 @@ msgid "API Credentials"
 msgstr "API-gegevens"
 
 #. module: ev_charging_smappee
-#: model:ir.module.module,shortdesc:base.module_ev_charging_smappee
-msgid "Charging - Smappee"
-msgstr "Charging - Smappee"
-
-#. module: ev_charging_smappee
 #: model:ir.model,name:ev_charging_smappee.model_res_config_settings
 msgid "Config Settings"
 msgstr "Configuratie-instellingen"
 
 #. module: ev_charging_smappee
-#: model:ir.model.fields,field_description:ev_charging_smappee.field_ev_charger__display_name
-#: model:ir.model.fields,field_description:ev_charging_smappee.field_ev_smappee_api__display_name
-#: model:ir.model.fields,field_description:ev_charging_smappee.field_res_config_settings__display_name
-msgid "Display Name"
-msgstr "Schermnaam"
-
-#. module: ev_charging_smappee
 #: model:ir.model,name:ev_charging_smappee.model_ev_charger
 msgid "EV Charger"
 msgstr "Laadpaal"
-
-#. module: ev_charging_smappee
-#: model:ir.model.fields,field_description:ev_charging_smappee.field_ev_charger__id
-#: model:ir.model.fields,field_description:ev_charging_smappee.field_ev_smappee_api__id
-#: model:ir.model.fields,field_description:ev_charging_smappee.field_res_config_settings__id
-msgid "ID"
-msgstr "ID"
 
 #. module: ev_charging_smappee
 #: model:ir.model.fields,help:ev_charging_smappee.field_ev_charger__provider
@@ -145,8 +113,3 @@ msgstr "Smappee-gegevens ontbreken in de Charging-instellingen."
 #: code:addons/ev_charging_smappee/models/ev_smappee_api.py:0
 msgid "Smappee request failed for %(serial)s: %(error)s"
 msgstr "Smappee-aanvraag mislukt voor %(serial)s: %(error)s"
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,summary:base.module_ev_charging_smappee
-msgid "Sync EV chargers with the Smappee cloud"
-msgstr "Laadpalen synchroniseren met de Smappee-cloud"

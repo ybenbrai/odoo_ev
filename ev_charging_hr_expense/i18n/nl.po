@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:27+0000\n"
 "PO-Revision-Date: 2026-12-11 20:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,19 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: ev_charging_hr_expense
-#: model:ir.module.module,description:base.module_ev_charging_hr_expense
-msgid ""
-"\n"
-"Employees declare the energy they charged at home each month, with a photo of the\n"
-"meter. An expense is created at the reimbursement rate per kWh set in the\n"
-"Charging settings, and follows the usual expense approval.\n"
-msgstr ""
-"\n"
-"Werknemers declareren elke maand de energie die ze thuis geladen hebben, met een foto\n"
-"van de meter. Er wordt een onkostendeclaratie aangemaakt aan het vergoedingstarief per\n"
-"kWh uit de Charging-instellingen, die de gebruikelijke goedkeuring van onkosten volgt.\n"
-
-#. module: ev_charging_hr_expense
 #: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__amount
 msgid "Amount"
 msgstr "Bedrag"
@@ -38,11 +25,6 @@ msgstr "Bedrag"
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.ev_home_charge_declare_view_form
 msgid "Cancel"
 msgstr "Annuleren"
-
-#. module: ev_charging_hr_expense
-#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_expense
-msgid "Charging - Home Charging"
-msgstr "Charging - Thuisladen"
 
 #. module: ev_charging_hr_expense
 #: model:ir.model,name:ev_charging_hr_expense.model_res_config_settings
@@ -97,8 +79,6 @@ msgstr ""
 
 #. module: ev_charging_hr_expense
 #: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_hr_expense__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Schermnaam"
 
@@ -159,8 +139,6 @@ msgstr "Thuisladen is al gedeclareerd voor %s."
 
 #. module: ev_charging_hr_expense
 #: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__id
-#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_hr_expense__id
-#: model:ir.model.fields,field_description:ev_charging_hr_expense.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
@@ -210,11 +188,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__rate
 msgid "Rate per kWh"
 msgstr "Tarief per kWh"
-
-#. module: ev_charging_hr_expense
-#: model:ir.module.module,summary:base.module_ev_charging_hr_expense
-msgid "Reimburse the charging of company cars at home through Expenses"
-msgstr "Vergoed het thuisladen van bedrijfswagens via Onkosten"
 
 #. module: ev_charging_hr_expense
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.res_config_settings_view_form

@@ -15,6 +15,7 @@ class EvChargeQueue(models.Model):
         """Invoice the selected sessions that are not invoiced yet (Charging administrators)."""
         if not self.env.user.has_group(MANAGER_GROUP):
             raise AccessError(_("Only Charging administrators can invoice charging sessions."))
+        self.env["account.move"].check_access_rights("create")
         invoices = self.sudo()._ev_create_invoices()
         if not invoices:
             raise UserError(_("There is nothing to invoice in the selected sessions."))

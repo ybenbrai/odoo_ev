@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from odoo.addons.ev_charging.tests.common import EvChargingCommon
 
@@ -50,6 +50,15 @@ class TestEvChargingAccount(EvChargingCommon):
         entry = self._session(self.user_1, self.charger_a, 10.0)
         with self.assertRaises(AccessError):
             entry.with_user(self.user_1).action_create_invoices()
+
+    def test_invoicing_needs_invoicing_rights(self):
+        entry = self._session(self.user_1, self.charger_a, 10.0)
+        charging_admin = new_test_user(
+            self.env, login="ev_admin_no_books", groups="base.group_user,ev_charging.ev_charging_group_manager",
+        )
+        with self.assertRaises(AccessError):
+            entry.with_user(charging_admin).action_create_invoices()
+        self.assertFalse(entry.invoice_id)
 
     def test_company_pays_means_no_invoice(self):
         self.env.company.ev_billing_policy = "company"

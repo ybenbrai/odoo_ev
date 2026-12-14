@@ -59,6 +59,11 @@ class EvChargeQueue(models.Model):
     position = fields.Integer(compute="_compute_position")
     is_mine = fields.Boolean(compute="_compute_is_mine")
 
+    _one_open_entry_per_location = models.UniqueIndex(
+        "(user_id, location_id) WHERE state IN ('waiting', 'called', 'charging')",
+        "You are already in this queue.",
+    )
+
     @api.model_create_multi
     def create(self, vals_list):
         now = fields.Datetime.now()

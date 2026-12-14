@@ -33,3 +33,17 @@ class TestEvChargingMaintenance(EvChargingCommon):
         self.assertTrue(self.charger_a.out_of_order)
         second.archive_equipment_request()
         self.assertFalse(self.charger_a.out_of_order)
+
+    def test_problem_on_a_charger_of_another_company(self):
+        other_company = self.env["res.company"].create({"name": "EV Other Company"})
+        self.env["maintenance.team"].create({"name": "Main Team", "company_id": self.env.company.id})
+        location = self.env["hr.work.location"].create({
+            "name": "Other Office", "address_id": other_company.partner_id.id, "company_id": other_company.id,
+        })
+        charger = self.env["ev.charger"].create({"name": "O1", "location_id": location.id})
+        self.user_2.write({"company_ids": [(4, other_company.id)]})
+        companies = [self.env.company.id, other_company.id]
+        charger.with_user(self.user_2).with_context(allowed_company_ids=companies)._report_problem("Cable damaged")
+        request = charger.maintenance_request_ids
+        self.assertEqual(request.company_id, other_company)
+        self.assertNotEqual(request.maintenance_team_id.company_id, self.env.company)

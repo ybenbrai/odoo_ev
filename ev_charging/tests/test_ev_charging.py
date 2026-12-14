@@ -1,8 +1,11 @@
 from datetime import timedelta
 
+from psycopg2 import IntegrityError
+
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 from .common import EvChargingCommon
 
@@ -325,6 +328,11 @@ class TestEvCharging(EvChargingCommon):
         self.charger_a.with_user(self.user_1).action_start_charging()
         sessions = self.Queue.search([("user_id", "=", self.user_1.id)])
         self.assertEqual(len(sessions), 1, "A second click (or a second tab) must not open a second session")
+
+    def test_one_open_place_per_queue_in_database(self):
+        self.join(self.user_1)
+        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"):
+            self.Queue.create({"user_id": self.user_1.id, "location_id": self.location_a.id})
 
     def test_employee_sets_own_charge_card(self):
         self.user_2.with_user(self.user_2).write({"ev_my_card_rfid": "OWN-CARD"})

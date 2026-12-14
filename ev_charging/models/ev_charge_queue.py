@@ -59,6 +59,13 @@ class EvChargeQueue(models.Model):
     position = fields.Integer(compute="_compute_position")
     is_mine = fields.Boolean(compute="_compute_is_mine")
 
+    def init(self):
+        super().init()
+        self.env.cr.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS ev_charge_queue_one_open_entry_per_location
+            ON ev_charge_queue (user_id, location_id) WHERE state IN ('waiting', 'called', 'charging')
+        """)
+
     @api.model_create_multi
     def create(self, vals_list):
         now = fields.Datetime.now()

@@ -17,6 +17,18 @@
         <field name="model_id" ref="model_ev_charger"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_ev_charge_queue_employee" model="ir.rule">
+        <field name="name">EV queue: employees read the queues and their own sessions</field>
+        <field name="model_id" ref="model_ev_charge_queue"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('state', 'in', ('waiting', 'called', 'charging'))]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_ev_charge_queue_manager" model="ir.rule">
+        <field name="name">EV queue: managers read everything</field>
+        <field name="model_id" ref="model_ev_charge_queue"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('ev_charging_group_manager'))]"/>
+    </record>
     <record id="rule_ev_charge_queue_company" model="ir.rule">
         <field name="name">EV queue: multi-company</field>
         <field name="model_id" ref="model_ev_charge_queue"/>

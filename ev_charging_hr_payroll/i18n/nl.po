@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:31+0000\n"
 "PO-Revision-Date: 2026-12-11 20:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,30 +17,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: ev_charging_hr_payroll
-#: model:ir.module.module,description:base.module_ev_charging_hr_payroll
-msgid ""
-"\n"
-"The cost of the charging sessions of each employee is added as an input on their\n"
-"payslip, on the salary rule you choose (e.g. a deduction rule of your structure).\n"
-"Sessions are marked as paid when the payslip is validated, so they are never\n"
-"deducted twice.\n"
-msgstr ""
-"\n"
-"De kosten van de laadsessies van elke werknemer worden als invoer toegevoegd op diens\n"
-"loonstrook, op de salarisregel die je kiest (bijv. een inhoudingsregel van je structuur).\n"
-"Sessies worden als betaald gemarkeerd wanneer de loonstrook bevestigd wordt, zodat ze\n"
-"nooit twee keer worden ingehouden.\n"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_payroll
-msgid "Charging - Payroll"
-msgstr "Charging - Loonadministratie"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_payroll_rule_id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_rule_id
-msgid "Charging Deduction Rule"
-msgstr "Inhoudingsregel laden"
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_payroll_input_type_id
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_input_type_id
+msgid "Charging Deduction Input"
+msgstr "Invoer voor inhouding van laden"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_ev_charge_queue
@@ -54,8 +34,8 @@ msgstr "Laadsessies"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_res_company
-msgid "Company"
-msgstr "Bedrijf"
+msgid "Companies"
+msgstr "Bedrijven"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_res_config_settings
@@ -63,37 +43,15 @@ msgid "Config Settings"
 msgstr "Configuratie-instellingen"
 
 #. module: ev_charging_hr_payroll
+#: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__ev_charge_queue__billing_policy__payslip
 #: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__res_company__ev_billing_policy__payslip
 msgid "Deduct from the payslips"
 msgstr "Inhouden op de loonstroken"
 
 #. module: ev_charging_hr_payroll
-#: model:ir.module.module,summary:base.module_ev_charging_hr_payroll
-msgid "Deduct the cost of office charging from payslips"
-msgstr "Trek de kosten van laden op kantoor af van de loonstroken"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__display_name
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__display_name
-msgid "Display Name"
-msgstr "Schermnaam"
-
-#. module: ev_charging_hr_payroll
 #: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__ev_charging
 msgid "Ev Charging"
 msgstr "EV-laden"
-
-#. module: ev_charging_hr_payroll
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip_input__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__id
-#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_config_settings__id
-msgid "ID"
-msgstr "ID"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model.fields,help:ev_charging_hr_payroll.field_hr_payslip_input__ev_charging
@@ -103,8 +61,14 @@ msgstr "Invoer gegenereerd uit de laadsessies van de werknemer."
 #. module: ev_charging_hr_payroll
 #. odoo-python
 #: code:addons/ev_charging_hr_payroll/models/hr_payslip.py:0
+#, python-format
 msgid "Office EV charging"
 msgstr "EV-laden op kantoor"
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__billing_policy
+msgid "Paid By"
+msgstr "Betaald door"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model,name:ev_charging_hr_payroll.model_hr_payslip
@@ -128,18 +92,27 @@ msgstr "Invoer loonstrook"
 
 #. module: ev_charging_hr_payroll
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form
-msgid "Salary rule of your structure receiving the charging cost as input"
-msgstr "Salarisregel van je structuur die de laadkosten als invoer ontvangt"
+msgid ""
+"Payslip input receiving the charging cost, deducted by a rule of your "
+"structure"
+msgstr ""
+"Loonstrookinvoer die de laadkosten ontvangt, ingehouden door een regel van "
+"uw structuur"
 
 #. module: ev_charging_hr_payroll
-#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_payroll_rule_id
-#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_rule_id
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_payroll_input_type_id
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_config_settings__ev_payroll_input_type_id
 msgid ""
-"Salary rule receiving the charging cost as payslip input. It must belong to "
-"the employees' salary structure and deduct its input."
+"Payslip input receiving the charging cost. A salary rule of the employees' "
+"structure must deduct this input."
 msgstr ""
-"Salarisregel die de laadkosten als loonstrookinvoer ontvangt. Ze moet tot de"
-" salarisstructuur van de werknemers behoren en haar invoer inhouden."
+"Loonstrookinvoer die de laadkosten ontvangt. Een salarisregel van de "
+"structuur van de werknemers moet deze invoer inhouden."
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_hr_payslip__ev_refunded_payslip_id
+msgid "Refunded Payslip"
+msgstr "Terugbetaalde loonstrook"
 
 #. module: ev_charging_hr_payroll
 #: model:ir.model.fields,help:ev_charging_hr_payroll.field_res_company__ev_billing_policy
@@ -154,6 +127,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_billing_policy
 msgid "Who Pays"
 msgstr "Wie betaalt"
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
+msgstr ""
+"Wie deze sessie betaalt, zoals ingesteld op het bedrijf toen ze eindigde. De"
+" instelling later wijzigen factureert eerdere sessies niet opnieuw."
 
 #. module: ev_charging_hr_payroll
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_payroll.res_config_settings_view_form

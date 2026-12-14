@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:30+0000\n"
 "PO-Revision-Date: 2026-12-11 20:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,40 +17,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: ev_charging_account
-#: model:ir.module.module,description:base.module_ev_charging_account
-msgid ""
-"\n"
-"Invoice the charging sessions to the people who charged, or to the company set\n"
-"on their user (e.g. a partner company sharing the building). Sessions are\n"
-"invoiced on demand or automatically each month, one invoice per customer with a\n"
-"line per session.\n"
-msgstr ""
-"\n"
-"Facturez les sessions de recharge aux personnes qui ont rechargé, ou à la société\n"
-"définie sur leur utilisateur (par ex. une société partenaire partageant le bâtiment).\n"
-"Les sessions sont facturées à la demande ou automatiquement chaque mois, avec une\n"
-"facture par client et une ligne par session.\n"
-
-#. module: ev_charging_account
 #. odoo-python
 #: code:addons/ev_charging_account/models/ev_charge_queue.py:0
+#, python-format
 msgid "%(charger)s, %(date)s (%(user)s): %(energy)s kWh"
 msgstr "%(charger)s, %(date)s (%(user)s) : %(energy)s kWh"
 
 #. module: ev_charging_account
 #. odoo-python
 #: code:addons/ev_charging_account/models/ev_charge_queue.py:0
+#, python-format
 msgid "Charging"
 msgstr "Charging"
 
 #. module: ev_charging_account
-#: model:ir.module.module,shortdesc:base.module_ev_charging_account
-msgid "Charging - Invoicing"
-msgstr "Charging - Facturation"
-
-#. module: ev_charging_account
 #. odoo-python
 #: code:addons/ev_charging_account/models/ev_charge_queue.py:0
+#, python-format
 msgid "Charging Invoices"
 msgstr "Factures de recharge"
 
@@ -72,8 +55,8 @@ msgstr "Charging : factures mensuelles"
 
 #. module: ev_charging_account
 #: model:ir.model,name:ev_charging_account.model_res_company
-msgid "Company"
-msgstr "Société"
+msgid "Companies"
+msgstr "Sociétés"
 
 #. module: ev_charging_account
 #: model:ir.model,name:ev_charging_account.model_res_config_settings
@@ -96,26 +79,10 @@ msgstr ""
 "facturer la personne."
 
 #. module: ev_charging_account
-#: model:ir.model.fields,field_description:ev_charging_account.field_ev_charge_queue__display_name
-#: model:ir.model.fields,field_description:ev_charging_account.field_res_company__display_name
-#: model:ir.model.fields,field_description:ev_charging_account.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:ev_charging_account.field_res_users__display_name
-msgid "Display Name"
-msgstr "Nom d'affichage"
-
-#. module: ev_charging_account
 #: model:product.template,name:ev_charging_account.product_ev_charging_product_template
 #: model_terms:ir.ui.view,arch_db:ev_charging_account.res_config_settings_view_form
 msgid "EV Charging"
 msgstr "Recharge de véhicule électrique"
-
-#. module: ev_charging_account
-#: model:ir.model.fields,field_description:ev_charging_account.field_ev_charge_queue__id
-#: model:ir.model.fields,field_description:ev_charging_account.field_res_company__id
-#: model:ir.model.fields,field_description:ev_charging_account.field_res_config_settings__id
-#: model:ir.model.fields,field_description:ev_charging_account.field_res_users__id
-msgid "ID"
-msgstr "ID"
 
 #. module: ev_charging_account
 #: model:ir.model.fields,field_description:ev_charging_account.field_ev_charge_queue__invoice_id
@@ -139,11 +106,7 @@ msgid "Invoice Line"
 msgstr "Ligne de facture"
 
 #. module: ev_charging_account
-#: model:ir.module.module,summary:base.module_ev_charging_account
-msgid "Invoice the energy of charging sessions"
-msgstr "Facturer l'énergie des sessions de recharge"
-
-#. module: ev_charging_account
+#: model:ir.model.fields.selection,name:ev_charging_account.selection__ev_charge_queue__billing_policy__invoice
 #: model:ir.model.fields.selection,name:ev_charging_account.selection__res_company__ev_billing_policy__invoice
 msgid "Invoice the sessions"
 msgstr "Facturer les sessions"
@@ -166,6 +129,7 @@ msgstr "Facturation"
 #. module: ev_charging_account
 #. odoo-python
 #: code:addons/ev_charging_account/models/ev_charge_queue.py:0
+#, python-format
 msgid "Only Charging administrators can invoice charging sessions."
 msgstr ""
 "Seuls les administrateurs Charging peuvent facturer les sessions de "
@@ -178,6 +142,11 @@ msgid ""
 msgstr ""
 "Ou sélectionnez des sessions dans les rapports et utilisez Actions &gt; "
 "Créer les factures."
+
+#. module: ev_charging_account
+#: model:ir.model.fields,field_description:ev_charging_account.field_ev_charge_queue__billing_policy
+msgid "Paid By"
+msgstr "Payé par"
 
 #. module: ev_charging_account
 #: model:ir.model.fields,help:ev_charging_account.field_res_company__ev_invoice_product_id
@@ -216,6 +185,7 @@ msgstr "La personne"
 #. module: ev_charging_account
 #. odoo-python
 #: code:addons/ev_charging_account/models/ev_charge_queue.py:0
+#, python-format
 msgid "There is nothing to invoice in the selected sessions."
 msgstr "Il n'y a rien à facturer dans les sessions sélectionnées."
 
@@ -235,7 +205,10 @@ msgid "Who Pays"
 msgstr "Qui paie"
 
 #. module: ev_charging_account
-#. odoo-python
-#: code:addons/ev_charging_account/models/ev_charge_queue.py:0
-msgid "id"
-msgstr "id"
+#: model:ir.model.fields,help:ev_charging_account.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
+msgstr ""
+"Qui paie cette session, selon le réglage de la société à sa fin. Changer ce "
+"réglage plus tard ne refacture pas les sessions passées."

@@ -4,38 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
+"PO-Revision-Date: 2026-12-14 16:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: ev_charging
-#: model:ir.module.module,description:base.module_ev_charging
-msgid ""
-"\n"
-"Charging\n"
-"========\n"
-"Fair sharing for chargers you share.\n"
-"\n"
-"* One queue per work location, with charging zones (e.g. P-1, P-2)\n"
-"* The next person is called automatically when a charger frees up\n"
-"* Missed turns pass to the next person; full cars and forgotten plugs are reminded\n"
-"* \"I'm leaving soon\" releases the charger automatically after a configurable delay\n"
-"* Live parking map with charger states, timers and who's next\n"
-"* Personal notices by email or in Odoo, plus a Discuss channel per office\n"
-"* Configurable access rules: charge anywhere or only at your own office\n"
-"* Live status banner with queue position and estimated wait\n"
-"* QR code labels to act from the charger with a phone\n"
-"* Reporting: energy, duration and waiting time per employee and per hour\n"
-"\n"
-"Works with any charger in manual mode. Smappee and Fleet connectors included.\n"
-msgstr ""
 
 #. module: ev_charging
 #. odoo-python
@@ -189,7 +167,7 @@ msgstr ""
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
-msgid "<i class=\"oi me-1\" data-icon=\"logout\" title=\"Leaving\"/>Leaving at"
+msgid "<i class=\"fa fa-sign-out me-1\" title=\"Leaving\"/>Leaving at"
 msgstr ""
 
 #. module: ev_charging
@@ -383,7 +361,6 @@ msgstr ""
 #: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__charging
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger__state__charging
-#: model:ir.module.module,shortdesc:base.module_ev_charging
 #: model:ir.ui.menu,name:ev_charging.ev_charging_menu_root
 #: model:res.groups.privilege,name:ev_charging.res_groups_privilege_ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
@@ -480,6 +457,10 @@ msgstr ""
 
 #. module: ev_charging
 #: model:ir.model,name:ev_charging.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__company_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__company_id
 msgid "Company"
@@ -1022,6 +1003,11 @@ msgid "Missed Turn"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_users__ev_my_card_rfid
+msgid "My Charge Card"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action_my_sessions
 #: model:ir.ui.menu,name:ev_charging.ev_charge_queue_menu_my_sessions
 msgid "My Sessions"
@@ -1043,11 +1029,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
 msgid "Next up"
-msgstr ""
-
-#. module: ev_charging
-#: model:res.groups.privilege,placeholder:ev_charging.res_groups_privilege_ev_charging
-msgid "No"
 msgstr ""
 
 #. module: ev_charging
@@ -1157,6 +1138,11 @@ msgid "Own work location only"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__billing_policy
+msgid "Paid By"
+msgstr ""
+
+#. module: ev_charging
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
 #: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
@@ -1229,6 +1215,13 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__queued_at
 msgid "Queued At"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_users__ev_my_card_rfid
+msgid ""
+"RFID of your charge card. Only you and the Charging administrators can see "
+"it."
 msgstr ""
 
 #. module: ev_charging
@@ -1324,11 +1317,6 @@ msgid "Settings"
 msgstr ""
 
 #. module: ev_charging
-#: model:ir.module.module,summary:base.module_ev_charging
-msgid "Share EV chargers with a fair queue per office"
-msgstr ""
-
-#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Show the electric distance and the CO2 avoided compared to fuel cars"
 msgstr ""
@@ -1407,6 +1395,7 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__billing_policy__company
 #: model:ir.model.fields.selection,name:ev_charging.selection__res_company__ev_billing_policy__company
 msgid "The company pays"
 msgstr ""
@@ -1509,6 +1498,16 @@ msgid "We'll ping you as soon as a charger is free at"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charger__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__description
 msgid "What Is Wrong?"
 msgstr ""
@@ -1535,6 +1534,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_billing_policy
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Who Pays"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
 msgstr ""
 
 #. module: ev_charging
@@ -1571,6 +1577,11 @@ msgid "You are already in the queue of %s."
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.constraint,message:ev_charging.constraint_ev_charge_queue_one_open_entry_per_location
+msgid "You are already in this queue."
+msgstr ""
+
+#. module: ev_charging
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charge_queue.py:0
 #: code:addons/ev_charging/models/ev_charger.py:0
@@ -1581,6 +1592,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
 msgid "You are not the one using %s."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/res_users.py:0
+msgid "You can only change your own charge card."
 msgstr ""
 
 #. module: ev_charging

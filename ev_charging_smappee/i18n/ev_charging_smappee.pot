@@ -4,25 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
+"PO-Revision-Date: 2026-12-14 16:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,description:base.module_ev_charging_smappee
-msgid ""
-"\n"
-"Reads the active charging sessions of Smappee charging stations every minute:\n"
-"who plugged in (charge card RFID), whether the car is still charging or full,\n"
-"and the energy delivered.\n"
-msgstr ""
 
 #. module: ev_charging_smappee
 #: model:ir.model.constraint,message:ev_charging_smappee.constraint_ev_charger_smappee_serial_required
@@ -32,11 +23,6 @@ msgstr ""
 #. module: ev_charging_smappee
 #: model_terms:ir.ui.view,arch_db:ev_charging_smappee.res_config_settings_view_form
 msgid "API Credentials"
-msgstr ""
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,shortdesc:base.module_ev_charging_smappee
-msgid "Charging - Smappee"
 msgstr ""
 
 #. module: ev_charging_smappee
@@ -137,9 +123,4 @@ msgstr ""
 #. odoo-python
 #: code:addons/ev_charging_smappee/models/ev_smappee_api.py:0
 msgid "Smappee request failed for %(serial)s: %(error)s"
-msgstr ""
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,summary:base.module_ev_charging_smappee
-msgid "Sync EV chargers with the Smappee cloud"
 msgstr ""

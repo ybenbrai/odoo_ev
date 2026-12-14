@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
+"PO-Revision-Date: 2026-12-14 16:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,17 +16,8 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ev_charging_fleet
-#: model:ir.module.module,description:base.module_ev_charging_fleet
-msgid ""
-"\n"
-"Store the charge card of each company car on the Fleet vehicle. When a session\n"
-"starts with that card, the vehicle's driver is identified and the car is shown\n"
-"on the charger.\n"
-msgstr ""
-
-#. module: ev_charging_fleet
 #: model_terms:ir.ui.view,arch_db:ev_charging_fleet.ev_charger_view_kanban
-msgid "<i class=\"oi me-1\" data-icon=\"directions_car\" title=\"Car\"/>"
+msgid "<i class=\"fa fa-car me-1\" title=\"Car\"/>"
 msgstr ""
 
 #. module: ev_charging_fleet
@@ -37,11 +28,6 @@ msgstr ""
 #. module: ev_charging_fleet
 #: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__ev_card_rfid
 msgid "Charge Card RFID"
-msgstr ""
-
-#. module: ev_charging_fleet
-#: model:ir.module.module,shortdesc:base.module_ev_charging_fleet
-msgid "Charging - Fleet"
 msgstr ""
 
 #. module: ev_charging_fleet
@@ -59,11 +45,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging_fleet.field_ev_charger__id
 #: model:ir.model.fields,field_description:ev_charging_fleet.field_fleet_vehicle__id
 msgid "ID"
-msgstr ""
-
-#. module: ev_charging_fleet
-#: model:ir.module.module,summary:base.module_ev_charging_fleet
-msgid "Identify EV charging drivers from their company car charge card"
 msgstr ""
 
 #. module: ev_charging_fleet

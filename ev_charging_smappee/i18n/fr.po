@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 23:04+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
 "PO-Revision-Date: 2026-12-10 23:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,19 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: ev_charging_smappee
-#: model:ir.module.module,description:base.module_ev_charging_smappee
-msgid ""
-"\n"
-"Reads the active charging sessions of Smappee charging stations every minute:\n"
-"who plugged in (charge card RFID), whether the car is still charging or full,\n"
-"and the energy delivered.\n"
-msgstr ""
-"\n"
-"Lit chaque minute les sessions de recharge actives des bornes Smappee :\n"
-"qui s'est branché (RFID de la carte de recharge), si la voiture recharge encore ou est pleine,\n"
-"et l'énergie fournie.\n"
-
-#. module: ev_charging_smappee
 #: model:ir.model.constraint,message:ev_charging_smappee.constraint_ev_charger_smappee_serial_required
 msgid "A Smappee charger needs its serial number."
 msgstr "Une borne Smappee a besoin de son numéro de série."
@@ -38,11 +25,6 @@ msgstr "Une borne Smappee a besoin de son numéro de série."
 #: model_terms:ir.ui.view,arch_db:ev_charging_smappee.res_config_settings_view_form
 msgid "API Credentials"
 msgstr "Identifiants API"
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,shortdesc:base.module_ev_charging_smappee
-msgid "Charging - Smappee"
-msgstr "Charging - Smappee"
 
 #. module: ev_charging_smappee
 #: model:ir.model,name:ev_charging_smappee.model_res_config_settings
@@ -146,8 +128,3 @@ msgstr ""
 #: code:addons/ev_charging_smappee/models/ev_smappee_api.py:0
 msgid "Smappee request failed for %(serial)s: %(error)s"
 msgstr "Échec de la requête Smappee pour %(serial)s : %(error)s"
-
-#. module: ev_charging_smappee
-#: model:ir.module.module,summary:base.module_ev_charging_smappee
-msgid "Sync EV chargers with the Smappee cloud"
-msgstr "Synchroniser les bornes de recharge avec le cloud Smappee"

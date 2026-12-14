@@ -4,25 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
+"PO-Revision-Date: 2026-12-14 16:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: ev_charging_hr_expense
-#: model:ir.module.module,description:base.module_ev_charging_hr_expense
-msgid ""
-"\n"
-"Employees declare the energy they charged at home each month, with a photo of the\n"
-"meter. An expense is created at the reimbursement rate per kWh set in the\n"
-"Charging settings, and follows the usual expense approval.\n"
-msgstr ""
 
 #. module: ev_charging_hr_expense
 #: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__amount
@@ -32,11 +23,6 @@ msgstr ""
 #. module: ev_charging_hr_expense
 #: model_terms:ir.ui.view,arch_db:ev_charging_hr_expense.ev_home_charge_declare_view_form
 msgid "Cancel"
-msgstr ""
-
-#. module: ev_charging_hr_expense
-#: model:ir.module.module,shortdesc:base.module_ev_charging_hr_expense
-msgid "Charging - Home Charging"
 msgstr ""
 
 #. module: ev_charging_hr_expense
@@ -199,11 +185,6 @@ msgstr ""
 #. module: ev_charging_hr_expense
 #: model:ir.model.fields,field_description:ev_charging_hr_expense.field_ev_home_charge_declare__rate
 msgid "Rate per kWh"
-msgstr ""
-
-#. module: ev_charging_hr_expense
-#: model:ir.module.module,summary:base.module_ev_charging_hr_expense
-msgid "Reimburse the charging of company cars at home through Expenses"
 msgstr ""
 
 #. module: ev_charging_hr_expense

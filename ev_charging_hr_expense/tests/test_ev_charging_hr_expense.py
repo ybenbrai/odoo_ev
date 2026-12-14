@@ -36,3 +36,7 @@ class TestEvChargingHrExpense(EvChargingCommon):
             self._declare(self.user_1, 10.0)
         self._declare(self.user_1, 10.0, month=date(2026, 12, 1))
         self._declare(self.user_2, 10.0)
+
+    def test_module_update_keeps_the_home_rate(self):
+        data = self.env["ir.model.data"].search([("module", "=", "ev_charging_hr_expense"), ("name", "=", "product_home_charging")])
+        self.assertTrue(data.noupdate, "Updating the module must not reset the rate set in the settings")

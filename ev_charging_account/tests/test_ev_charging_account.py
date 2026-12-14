@@ -74,3 +74,7 @@ class TestEvChargingAccount(EvChargingCommon):
         self.Queue._cron_create_invoices()
         self.assertFalse(paid_by_company.invoice_id, "A session the company paid is never invoiced later")
         self.assertTrue(billable.invoice_id)
+
+    def test_module_update_keeps_the_product(self):
+        data = self.env["ir.model.data"].search([("module", "=", "ev_charging_account"), ("name", "=", "product_ev_charging")])
+        self.assertTrue(data.noupdate)

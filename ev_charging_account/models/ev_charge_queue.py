@@ -1,5 +1,9 @@
+import logging
+
 from odoo import _, Command, api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+_logger = logging.getLogger(__name__)
 
 MANAGER_GROUP = "ev_charging.ev_charging_group_manager"
 
@@ -90,4 +94,9 @@ class EvChargeQueue(models.Model):
             ("billing_policy", "=", "invoice"),
             ("company_id.ev_invoice_monthly", "=", True),
         ])
-        sessions._ev_create_invoices()
+        for company, company_sessions in sessions.grouped("company_id").items():
+            try:
+                with self.env.cr.savepoint():
+                    company_sessions._ev_create_invoices()
+            except (UserError, ValidationError):
+                _logger.exception("Charging: the monthly invoices of %s could not be created", company.name)

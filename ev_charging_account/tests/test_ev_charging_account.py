@@ -1,8 +1,10 @@
 from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.ev_charging.tests.common import EvChargingCommon
 
@@ -59,6 +61,37 @@ class TestEvChargingAccount(EvChargingCommon):
         with self.assertRaises(AccessError):
             entry.with_user(charging_admin).action_create_invoices()
         self.assertFalse(entry.invoice_id)
+
+    def test_monthly_cron_goes_on_when_a_company_fails(self):
+        other_company = self.env["res.company"].create({
+            "name": "EV Broken Books", "ev_billing_policy": "invoice", "ev_invoice_monthly": True,
+        })
+        other_location = self.env["hr.work.location"].create({
+            "name": "Broken Office", "address_id": other_company.partner_id.id, "company_id": other_company.id,
+        })
+        self.env.company.ev_invoice_monthly = True
+        old = self._session(self.user_1, self.charger_a, 10.0, ended_days_ago=40)
+        broken = self.Queue.create({
+            "user_id": self.user_2.id,
+            "location_id": other_location.id,
+            "state": "done",
+            "energy_kwh": 10.0,
+            "price_per_kwh": 0.40,
+            "started_at": fields.Datetime.now() - timedelta(days=41),
+            "ended_at": fields.Datetime.now() - timedelta(days=40),
+        })
+        create_invoices = type(self.Queue)._ev_create_invoices
+
+        def fail_for_other_company(sessions):
+            if sessions.company_id == other_company:
+                raise UserError("No sales journal")
+            return create_invoices(sessions)
+
+        with patch.object(type(self.Queue), "_ev_create_invoices", fail_for_other_company), \
+                mute_logger("odoo.addons.ev_charging_account.models.ev_charge_queue"):
+            self.Queue._cron_create_invoices()
+        self.assertTrue(old.invoice_id, "The other companies are still invoiced")
+        self.assertFalse(broken.invoice_line_id)
 
     def test_company_pays_means_no_invoice(self):
         self.env.company.ev_billing_policy = "company"

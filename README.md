@@ -100,28 +100,18 @@ Every integration is optional: switch it on in *Charging → Configuration → S
 
 Odoo versions: **17.0, 18.0, 19.0 and 20.0** (one branch each, see below). Edition: Community or Enterprise (Enterprise is only needed for Payroll).
 
-## Versions and repositories
+## Versions
 
 | Branch | Odoo | Tests | Notes |
 |---|---|---|---|
 | `main` | 20.0 | 65 | Development branch; new work lands here first. |
-| `20.0` | 20.0 | 65 | Store release. |
+| `20.0` | 20.0 | 65 | Same as `main`. |
 | `19.0` | 19.0 | 66 | Owl 2 web client; payroll deduction uses a payslip input type. |
 | `18.0` | 18.0 | 66 | Same as 19.0, with SQL constraints, an app category instead of a privilege, and contracts in Payroll. |
 | `17.0` | 17.0 | 66 | Same as 18.0, with tree views, classic URLs (`/web#action=…`) and no bus unsubscribe. |
 
 Test counts include the two UI tours. 19.0, 18.0 and 17.0 have one more test than 20.0: employees setting their own charge card.
 Odoo 17 and 18 do not run on Python 3.13 or later: use Python 3.12.
-
-| Repository | Content | Licence |
-|---|---|---|
-| [`odoo_ev`](https://github.com/ybenbrai/odoo_ev) (this one) | Free version, internal presentation and development | LGPL-3 on `main` |
-| [`odoo_ev_store`](https://github.com/ybenbrai/odoo_ev_store) | Odoo Apps Store release, branches `17.0` to `20.0` | OPL-1, €179 one-time per version |
-| [`charging-odoo-store`](https://github.com/ybenbrai/charging-odoo-store) | Sales website, [ybenbrai.github.io/charging-odoo-store](https://ybenbrai.github.io/charging-odoo-store/) | |
-
-Release a fix on a version: commit it on the version branch here, then `git push store <branch>`
-(`store` = `git@github.com:ybenbrai/odoo_ev_store.git`). Only `odoo_ev_store` is shared with the
-Odoo Apps Store (`online-odoo`).
 
 
 ## Installation

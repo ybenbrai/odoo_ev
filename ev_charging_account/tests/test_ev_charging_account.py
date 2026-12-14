@@ -64,3 +64,13 @@ class TestEvChargingAccount(EvChargingCommon):
         self.Queue._cron_create_invoices()
         self.assertTrue(old.invoice_id, "Sessions of the previous months are invoiced")
         self.assertFalse(recent.invoice_id, "Sessions of the current month wait for the next run")
+
+    def test_changing_who_pays_does_not_bill_the_past(self):
+        self.env.company.ev_billing_policy = "company"
+        paid_by_company = self._session(self.user_1, self.charger_a, 10.0, ended_days_ago=40)
+        self.assertEqual(paid_by_company.billing_policy, "company")
+        self.env.company.write({"ev_billing_policy": "invoice", "ev_invoice_monthly": True})
+        billable = self._session(self.user_1, self.charger_a, 5.0, ended_days_ago=40)
+        self.Queue._cron_create_invoices()
+        self.assertFalse(paid_by_company.invoice_id, "A session the company paid is never invoiced later")
+        self.assertTrue(billable.invoice_id)

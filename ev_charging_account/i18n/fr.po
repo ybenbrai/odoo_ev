@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
 "PO-Revision-Date: 2026-12-11 20:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -144,6 +144,7 @@ msgid "Invoice the energy of charging sessions"
 msgstr "Facturer l'énergie des sessions de recharge"
 
 #. module: ev_charging_account
+#: model:ir.model.fields.selection,name:ev_charging_account.selection__ev_charge_queue__billing_policy__invoice
 #: model:ir.model.fields.selection,name:ev_charging_account.selection__res_company__ev_billing_policy__invoice
 msgid "Invoice the sessions"
 msgstr "Facturer les sessions"
@@ -178,6 +179,11 @@ msgid ""
 msgstr ""
 "Ou sélectionnez des sessions dans les rapports et utilisez Actions &gt; "
 "Créer les factures."
+
+#. module: ev_charging_account
+#: model:ir.model.fields,field_description:ev_charging_account.field_ev_charge_queue__billing_policy
+msgid "Paid By"
+msgstr "Payé par"
 
 #. module: ev_charging_account
 #: model:ir.model.fields,help:ev_charging_account.field_res_company__ev_invoice_product_id
@@ -233,6 +239,15 @@ msgstr "Utilisateur"
 #: model:ir.model.fields,field_description:ev_charging_account.field_res_company__ev_billing_policy
 msgid "Who Pays"
 msgstr "Qui paie"
+
+#. module: ev_charging_account
+#: model:ir.model.fields,help:ev_charging_account.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
+msgstr ""
+"Qui paie cette session, selon le réglage de la société à sa fin. Changer ce "
+"réglage plus tard ne refacture pas les sessions passées."
 
 #. module: ev_charging_account
 #. odoo-python

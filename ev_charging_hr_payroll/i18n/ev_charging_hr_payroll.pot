@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:28+0000\n"
+"PO-Revision-Date: 2026-12-14 16:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -57,6 +57,7 @@ msgid "Config Settings"
 msgstr ""
 
 #. module: ev_charging_hr_payroll
+#: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__ev_charge_queue__billing_policy__payslip
 #: model:ir.model.fields.selection,name:ev_charging_hr_payroll.selection__res_company__ev_billing_policy__payslip
 msgid "Deduct from the payslips"
 msgstr ""
@@ -98,6 +99,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ev_charging_hr_payroll/models/hr_payslip.py:0
 msgid "Office EV charging"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_ev_charge_queue__billing_policy
+msgid "Paid By"
 msgstr ""
 
 #. module: ev_charging_hr_payroll
@@ -143,6 +149,13 @@ msgstr ""
 #. module: ev_charging_hr_payroll
 #: model:ir.model.fields,field_description:ev_charging_hr_payroll.field_res_company__ev_billing_policy
 msgid "Who Pays"
+msgstr ""
+
+#. module: ev_charging_hr_payroll
+#: model:ir.model.fields,help:ev_charging_hr_payroll.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
 msgstr ""
 
 #. module: ev_charging_hr_payroll

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:29+0000\n"
+"POT-Creation-Date: 2026-12-14 19:06+0000\n"
 "PO-Revision-Date: 2026-12-10 23:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,7 +29,7 @@ msgid ""
 "* Missed turns pass to the next person; full cars and forgotten plugs are reminded\n"
 "* \"I'm leaving soon\" releases the charger automatically after a configurable delay\n"
 "* Live parking map with charger states, timers and who's next\n"
-"* Personal notices by email or in Odoo, plus a Discuss channel per office\n"
+"* Personal notices by email or in Odoo, and every event in the charger's chatter\n"
 "* Configurable access rules: charge anywhere or only at your own office\n"
 "* Live status banner with queue position and estimated wait\n"
 "* QR code labels to act from the charger with a phone\n"
@@ -47,7 +47,7 @@ msgstr ""
 "* Gemiste beurten gaan naar de volgende; volle auto's en vergeten stekkers krijgen een herinnering\n"
 "* \"Ik vertrek zo\" geeft de laadpaal automatisch vrij na een instelbare wachttijd\n"
 "* Live parkeerplan met de status van de laadpalen, timers en wie volgt\n"
-"* Persoonlijke meldingen via e-mail of in Odoo, plus een Discuss-kanaal per kantoor\n"
+"* Persoonlijke meldingen via e-mail of in Odoo, en elke gebeurtenis in de chatter van de laadpaal\n"
 "* Instelbare toegangsregels: overal laden of enkel op je eigen kantoor\n"
 "* Live statusbalk met je plaats in de wachtrij en de geschatte wachttijd\n"
 "* QR-labels om vanaf de laadpaal te handelen met een telefoon\n"
@@ -444,21 +444,10 @@ msgid "Charging"
 msgstr "Charging"
 
 #. module: ev_charging
-#. odoo-python
-#: code:addons/ev_charging/models/hr_work_location.py:0
-msgid "Charging - %s"
-msgstr "Charging - %s"
-
-#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_location_policy
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_location_policy
 msgid "Charging Access"
 msgstr "Laadtoegang"
-
-#. module: ev_charging
-#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_channel_id
-msgid "Charging Channel"
-msgstr "Laadkanaal"
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search

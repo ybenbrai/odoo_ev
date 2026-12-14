@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:29+0000\n"
+"POT-Creation-Date: 2026-12-14 19:06+0000\n"
 "PO-Revision-Date: 2026-12-10 23:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,7 +29,7 @@ msgid ""
 "* Missed turns pass to the next person; full cars and forgotten plugs are reminded\n"
 "* \"I'm leaving soon\" releases the charger automatically after a configurable delay\n"
 "* Live parking map with charger states, timers and who's next\n"
-"* Personal notices by email or in Odoo, plus a Discuss channel per office\n"
+"* Personal notices by email or in Odoo, and every event in the charger's chatter\n"
 "* Configurable access rules: charge anywhere or only at your own office\n"
 "* Live status banner with queue position and estimated wait\n"
 "* QR code labels to act from the charger with a phone\n"
@@ -47,7 +47,7 @@ msgstr ""
 "* Les tours manqués passent à la personne suivante ; voitures pleines et câbles oubliés font l'objet d'un rappel\n"
 "* « Je pars bientôt » libère la borne automatiquement après un délai configurable\n"
 "* Plan du parking en direct avec l'état des bornes, les minuteurs et les prochains\n"
-"* Notifications personnelles par e-mail ou dans Odoo, plus un canal Discuss par bureau\n"
+"* Notifications personnelles par e-mail ou dans Odoo, et chaque événement dans le chatter de la borne\n"
 "* Règles d'accès configurables : recharger partout ou seulement à son propre bureau\n"
 "* Bandeau d'état en direct avec la position dans la file et l'attente estimée\n"
 "* Étiquettes QR pour agir depuis la borne avec un téléphone\n"
@@ -444,21 +444,10 @@ msgid "Charging"
 msgstr "Charging"
 
 #. module: ev_charging
-#. odoo-python
-#: code:addons/ev_charging/models/hr_work_location.py:0
-msgid "Charging - %s"
-msgstr "Charging - %s"
-
-#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_location_policy
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_location_policy
 msgid "Charging Access"
 msgstr "Accès à Charging"
-
-#. module: ev_charging
-#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_channel_id
-msgid "Charging Channel"
-msgstr "Canal Charging"
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search

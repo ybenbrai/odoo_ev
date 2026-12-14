@@ -11,7 +11,7 @@ Fair sharing for chargers you share.
 * Missed turns pass to the next person; full cars and forgotten plugs are reminded
 * "I'm leaving soon" releases the charger automatically after a configurable delay
 * Live parking map with charger states, timers and who's next
-* Personal notices by email or in Odoo, plus a Discuss channel per office
+* Personal notices by email or in Odoo, and every event in the charger's chatter
 * Configurable access rules: charge anywhere or only at your own office
 * Live status banner with queue position and estimated wait
 * QR code labels to act from the charger with a phone

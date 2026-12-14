@@ -45,6 +45,13 @@ class EvChargeQueue(models.Model):
     price_per_kwh = fields.Float("Price per kWh", digits=(16, 4))
     currency_id = fields.Many2one(related="company_id.currency_id")
     cost = fields.Monetary(compute="_compute_cost", store=True)
+    billing_policy = fields.Selection(
+        [("company", "The company pays")],
+        string="Paid By",
+        readonly=True,
+        help="Who pays this session, as set on the company when it ended. "
+        "Changing the policy later does not bill past sessions again.",
+    )
     distance_km = fields.Float(
         "Electric Distance (km)", compute="_compute_co2", store=True, digits=(16, 0),
         help="Distance the charged energy covers, from the company's average consumption.",
@@ -70,6 +77,9 @@ class EvChargeQueue(models.Model):
         for vals in vals_list:
             if vals.get("state") == "charging":
                 vals.setdefault("started_at", now)
+            if vals.get("state") == "done" and "billing_policy" not in vals and vals.get("location_id"):
+                location = self.env["hr.work.location"].browse(vals["location_id"])
+                vals["billing_policy"] = location.company_id.ev_billing_policy
         self.env["ev.charger"]._notify_refresh()
         return super().create(vals_list)
 
@@ -83,6 +93,11 @@ class EvChargeQueue(models.Model):
             return res
         if vals.get("state") == "done":
             vals = {**vals, "ended_at": vals.get("ended_at") or now}
+            if "billing_policy" not in vals:
+                res = True
+                for company, entries in self.grouped("company_id").items():
+                    res &= super(EvChargeQueue, entries).write({**vals, "billing_policy": company.ev_billing_policy})
+                return res
         return super().write(vals)
 
     @api.depends("queued_at", "started_at", "ended_at")

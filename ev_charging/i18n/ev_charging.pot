@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:21+0000\n"
-"PO-Revision-Date: 2026-12-11 20:21+0000\n"
+"POT-Creation-Date: 2026-12-14 16:29+0000\n"
+"PO-Revision-Date: 2026-12-14 16:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1022,6 +1022,11 @@ msgid "Missed Turn"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_users__ev_my_card_rfid
+msgid "My Charge Card"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action_my_sessions
 #: model:ir.ui.menu,name:ev_charging.ev_charge_queue_menu_my_sessions
 msgid "My Sessions"
@@ -1157,6 +1162,11 @@ msgid "Own work location only"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__billing_policy
+msgid "Paid By"
+msgstr ""
+
+#. module: ev_charging
 #. odoo-javascript
 #: code:addons/ev_charging/static/src/map/ev_charging_map.js:0
 #: code:addons/ev_charging/static/src/map/ev_charging_map.xml:0
@@ -1229,6 +1239,13 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__queued_at
 msgid "Queued At"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_res_users__ev_my_card_rfid
+msgid ""
+"RFID of your charge card. Only you and the Charging administrators can see "
+"it."
 msgstr ""
 
 #. module: ev_charging
@@ -1407,6 +1424,7 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__billing_policy__company
 #: model:ir.model.fields.selection,name:ev_charging.selection__res_company__ev_billing_policy__company
 msgid "The company pays"
 msgstr ""
@@ -1538,6 +1556,13 @@ msgid "Who Pays"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,help:ev_charging.field_ev_charge_queue__billing_policy
+msgid ""
+"Who pays this session, as set on the company when it ended. Changing the "
+"policy later does not bill past sessions again."
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model,name:ev_charging.model_hr_work_location
 msgid "Work Location"
 msgstr ""
@@ -1571,6 +1596,11 @@ msgid "You are already in the queue of %s."
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.constraint,message:ev_charging.constraint_ev_charge_queue_one_open_entry_per_location
+msgid "You are already in this queue."
+msgstr ""
+
+#. module: ev_charging
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charge_queue.py:0
 #: code:addons/ev_charging/models/ev_charger.py:0
@@ -1581,6 +1611,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
 msgid "You are not the one using %s."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/res_users.py:0
+msgid "You can only change your own charge card."
 msgstr ""
 
 #. module: ev_charging

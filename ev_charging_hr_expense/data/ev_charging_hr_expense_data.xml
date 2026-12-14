@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo noupdate="1">
     <record id="product_home_charging" model="product.product">
         <field name="name">Home EV Charging</field>
         <field name="description">Energy charged at home for a company car, per kWh.</field>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:28+0000\n"
-"PO-Revision-Date: 2026-12-14 16:28+0000\n"
+"POT-Creation-Date: 2026-12-14 19:06+0000\n"
+"PO-Revision-Date: 2026-12-14 19:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -28,7 +28,7 @@ msgid ""
 "* Missed turns pass to the next person; full cars and forgotten plugs are reminded\n"
 "* \"I'm leaving soon\" releases the charger automatically after a configurable delay\n"
 "* Live parking map with charger states, timers and who's next\n"
-"* Personal notices by email or in Odoo, plus a Discuss channel per office\n"
+"* Personal notices by email or in Odoo, and every event in the charger's chatter\n"
 "* Configurable access rules: charge anywhere or only at your own office\n"
 "* Live status banner with queue position and estimated wait\n"
 "* QR code labels to act from the charger with a phone\n"
@@ -393,20 +393,9 @@ msgid "Charging"
 msgstr ""
 
 #. module: ev_charging
-#. odoo-python
-#: code:addons/ev_charging/models/hr_work_location.py:0
-msgid "Charging - %s"
-msgstr ""
-
-#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_location_policy
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_location_policy
 msgid "Charging Access"
-msgstr ""
-
-#. module: ev_charging
-#: model:ir.model.fields,field_description:ev_charging.field_hr_work_location__ev_channel_id
-msgid "Charging Channel"
 msgstr ""
 
 #. module: ev_charging

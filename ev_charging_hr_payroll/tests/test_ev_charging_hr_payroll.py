@@ -81,3 +81,27 @@ class TestEvChargingHrPayroll(EvChargingCommon):
         self._session(20.0, datetime(2026, 11, 10, 9))
         self.env.company.ev_billing_policy = "payslip"
         self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))
+
+    def test_overlapping_payslips_deduct_a_session_once(self):
+        session = self._session(20.0, datetime(2026, 11, 10, 9))
+        first, second = self._payslip(), self._payslip()
+        (first | second).compute_sheet()
+        self.assertEqual(session.payslip_id, first)
+        self.assertAlmostEqual(first.input_line_ids.filtered("ev_charging").amount, 10.0)
+        self.assertFalse(second.input_line_ids.filtered("ev_charging"), "The session is already held by the first payslip")
+        first.action_payslip_cancel()
+        self.assertFalse(session.payslip_id, "Cancelling gives the session back")
+
+    def test_refund_gives_the_sessions_back(self):
+        deducted = self._session(20.0, datetime(2026, 11, 10, 9))
+        payslip = self._payslip()
+        payslip.compute_sheet()
+        payslip.action_payslip_done()
+        later = self._session(4.0, datetime(2026, 11, 26, 9))
+        refund = payslip._action_refund_payslips()
+        self.assertTrue(refund.credit_note)
+        self.assertFalse(later.payslip_id, "A refund never takes sessions")
+        self.assertFalse(deducted.payslip_id, "Refunding the payslip cancels its deduction")
+        correction = self._payslip()
+        correction.compute_sheet()
+        self.assertAlmostEqual(correction.input_line_ids.filtered("ev_charging").amount, 12.0)

@@ -83,3 +83,9 @@ class TestEvChargingHrPayroll(EvChargingCommon):
         self.input_type.struct_ids = self.env["hr.payroll.structure"].create({"name": "Other", "type_id": other_type.id})
         self._session(20.0, datetime(2026, 11, 10, 9))
         self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))
+
+    def test_changing_who_pays_does_not_deduct_the_past(self):
+        self.env.company.ev_billing_policy = "company"
+        self._session(20.0, datetime(2026, 11, 10, 9))
+        self.env.company.ev_billing_policy = "payslip"
+        self.assertFalse(self._payslip().input_line_ids.filtered("ev_charging"))

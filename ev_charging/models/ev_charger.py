@@ -162,7 +162,10 @@ class EvCharger(models.Model):
         if not is_manager and not user._ev_can_charge_at(self.location_id):
             raise UserError(_("You are not allowed to charge at %s.", self.location_id.name))
         if self.state in ("charging", "full"):
-            if self.user_id and not self.is_mine:
+            if self.is_mine:
+                self.sudo()._learn_card(user)
+                return
+            if self.user_id:
                 raise UserError(_(
                     "%(charger)s is already used by %(user)s.", charger=self.display_name, user=self.user_id.name,
                 ))

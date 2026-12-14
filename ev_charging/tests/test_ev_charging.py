@@ -320,6 +320,25 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual((entry.state, entry.charger_id), ("charging", other))
         self.assertEqual(reserved.state, "free")
 
+    def test_employee_sets_own_charge_card(self):
+        self.user_2.with_user(self.user_2).write({"ev_my_card_rfid": "OWN-CARD"})
+        self.assertEqual(self.user_2.ev_card_rfid, "OWN-CARD")
+        self.assertEqual(self.user_2.with_user(self.user_2).ev_my_card_rfid, "OWN-CARD")
+        with self.assertRaises(AccessError):
+            self.user_3.with_user(self.user_2).write({"ev_my_card_rfid": "NOT-MINE"})
+
+    def test_charge_cards_and_history_are_private(self):
+        self.user_1.ev_card_rfid = "CARD-1"
+        self.assertFalse(self.user_1.with_user(self.user_2).ev_my_card_rfid, "Colleagues don't see the card")
+        with self.assertRaises(AccessError):
+            self.user_1.with_user(self.user_2).read(["ev_card_rfid"])
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        self.charger_a.with_user(self.user_1).action_release()
+        self.join(self.user_3)
+        visible = self.Queue.with_user(self.user_2).search([("user_id", "in", (self.user_1 | self.user_3).ids)])
+        self.assertEqual(visible.user_id, self.user_3, "Others' finished sessions are hidden, the queue is not")
+        self.assertEqual(len(self.Queue.with_user(self.user_1).search([("state", "=", "done")])), 1)
+
     def test_session_cost_measured_and_estimated(self):
         self.env.company.ev_price_per_kwh = 0.30
         self.location_a.ev_price_per_kwh = 0.25

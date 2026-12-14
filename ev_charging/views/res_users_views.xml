@@ -23,7 +23,7 @@
         <field name="arch" type="xml">
             <xpath expr="//page[@name='preferences_page']" position="inside">
                 <group string="Charging" name="ev_charging">
-                    <field name="ev_card_rfid" readonly="0"/>
+                    <field name="ev_my_card_rfid" readonly="0"/>
                 </group>
             </xpath>
         </field>

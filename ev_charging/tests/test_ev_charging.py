@@ -20,7 +20,7 @@ class TestEvCharging(EvChargingCommon):
         self.assertEqual(entry.state, "called")
         self.assertEqual(self.charger_a.state, "reserved")
         self.assertEqual(self.charger_a.reserved_user_id, self.user_1)
-        self.assertIn("you can go charge", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertLogged(self.location_a, "you can go charge")
         self.assertNotified(self.user_1, "you can go charge")
 
     def test_queue_is_per_location(self):
@@ -224,7 +224,7 @@ class TestEvCharging(EvChargingCommon):
         self.charger_a.with_user(self.user_1).action_start_charging()
         entry_2 = self.join(self.user_2)
         self.charger_a.with_user(self.user_1).action_leaving_soon()
-        self.assertIn("in 5 min", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertLogged(self.location_a, "in 5 min")
         self.env["ev.charger"]._cron_sync()
         self.assertEqual(self.charger_a.state, "charging", "Not released before the announced time")
         self.charger_a.leaving_at = fields.Datetime.now() - timedelta(seconds=1)
@@ -237,7 +237,7 @@ class TestEvCharging(EvChargingCommon):
         self.charger_a.zone = "P-2"
         self.assertEqual(self.charger_a.display_name, "P-2 - A1")
         self.join(self.user_1)
-        self.assertIn("P-2 - A1", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertLogged(self.location_a, "P-2 - A1")
         self.assertEqual(self.Queue.with_user(self.user_1).get_my_status()["charger"], "P-2 - A1")
 
     def test_own_location_policy(self):
@@ -329,7 +329,7 @@ class TestEvCharging(EvChargingCommon):
         entry = self.join(self.user_1)
         reserved = entry.charger_id
         other = (self.charger_a | charger_a2) - reserved
-        self.assertIn("or any other free charger", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertLogged(self.location_a, "or any other free charger")
         self.assertTrue(self.Queue.with_user(self.user_1).get_my_status()["any_free"])
         other.with_user(self.user_1).action_start_charging()
         self.assertEqual((entry.state, entry.charger_id), ("charging", other))

@@ -1,4 +1,5 @@
 from datetime import timedelta
+from unittest.mock import patch
 
 from psycopg2 import IntegrityError
 
@@ -66,6 +67,17 @@ class TestEvCharging(EvChargingCommon):
             entry.with_user(self.user_2).write({"state": "cancelled"})
         with self.assertRaises(UserError):
             self.charger_a.with_user(self.user_2).action_release()
+
+    def test_sync_without_change_does_not_refresh_screens(self):
+        session = {"status": "charging", "rfid": "CARD-1", "start_reading": 10.0, "current_reading": 12.5}
+        self.charger_a._apply_session(session)
+        with patch.object(type(self.charger_a), "_notify_refresh") as refresh:
+            self.charger_a._apply_session(dict(session))
+            self.charger_b._apply_session(None)
+        refresh.assert_not_called()
+        with patch.object(type(self.charger_a), "_notify_refresh") as refresh:
+            self.charger_a._apply_session({**session, "current_reading": 14.0})
+        refresh.assert_called()
 
     def test_session_flow_and_card_learning(self):
         self.join(self.user_1)

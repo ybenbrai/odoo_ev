@@ -130,7 +130,8 @@ class EvCharger(models.Model):
             self.env["ev.charger"].sudo()._dispatch()
         if "active" in vals:
             self._update_cron()
-        self._notify_refresh()
+        if set(vals) - {"last_sync"}:
+            self._notify_refresh()
         return res
 
     def unlink(self):
@@ -492,7 +493,9 @@ class EvCharger(models.Model):
                 user = self.env["res.users"]
             self._start_session(user, session, extra_vals)
         else:
-            self.write(self._session_vals(session))
+            changes = {name: value for name, value in self._session_vals(session).items() if self[name] != value}
+            if changes:
+                self.write(changes)
         status = session.get("status")
         if status == "charging" and self.state == "full":
             self.write({"state": "charging", "full_since": False, "full_reminded": False})

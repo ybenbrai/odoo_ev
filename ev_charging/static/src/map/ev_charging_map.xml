@@ -39,7 +39,8 @@
                                      t-att-class="{ 'o_ev_charging_map_has_image': this.location.image_unique }"
                                      t-att-style="this.planStyle"
                                      t-on-pointermove="(ev) => this.onPointerMove(ev)"
-                                     t-on-pointerup="() => this.onPointerUp()">
+                                     t-on-pointerup="() => this.onPointerUp()"
+                                     t-on-pointercancel="() => this.onPointerCancel()">
                                     <div t-foreach="this.location.chargers" t-as="charger" t-key="charger.id"
                                          class="o_ev_charging_map_charger position-absolute d-flex flex-column align-items-center text-center rounded-4 px-2 pt-3 pb-2"
                                          t-att-class="this.getChargerClass(charger)"

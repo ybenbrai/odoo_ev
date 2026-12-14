@@ -161,14 +161,26 @@ export class EvChargingMap extends Component {
         if (!drag) {
             return;
         }
+        this.state.drag = null;
         this.preventClick = drag.moved;
-        if (drag.moved) {
+        if (!drag.moved) {
+            return;
+        }
+        const charger = this.location.chargers.find((charger) => charger.id === drag.chargerId);
+        if (charger) {
+            Object.assign(charger, { x: drag.x, y: drag.y });
+        }
+        try {
             await this.orm.write("ev.charger", [drag.chargerId], {
                 map_position_x: drag.x,
                 map_position_y: drag.y,
             });
+        } finally {
             await this.load();
         }
+    }
+
+    onPointerCancel() {
         this.state.drag = null;
     }
 

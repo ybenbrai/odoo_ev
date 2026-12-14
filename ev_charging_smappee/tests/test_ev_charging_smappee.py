@@ -85,6 +85,6 @@ class TestEvChargingSmappee(EvChargingCommon):
         self.sync(session)
         self.assertEqual(self.charger_a.state, "charging", "Still plugged in: not released")
         self.assertTrue(self.charger_a.leaving_reminded)
-        self.assertIn("still plugged in", str(self.location_a.ev_channel_id.message_ids[0].body))
+        self.assertLogged(self.location_a, "still plugged in")
         self.sync(None)
         self.assertEqual(self.charger_a.state, "free")

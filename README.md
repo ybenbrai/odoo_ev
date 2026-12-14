@@ -65,7 +65,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | | |
 |---|---|
 | **One queue per office** | One queue per work location (Brussels, Antwerp, Ghent…), joined in one click. Each location can have charging **zones** (e.g. `P-1`, `P-2`), and every message says where to go: *"go charge on **P-2 - Charger 3**"*. |
-| **Automatic calling** | When a charger frees up, the first person in the queue is reserved for it and pinged in the location's Discuss channel. They have *N* minutes to plug in, otherwise the turn passes to the next person. |
+| **Automatic calling** | When a charger frees up, the first person in the queue is reserved for it and gets a personal notice, by email or in Odoo. They have *N* minutes to plug in, otherwise the turn passes to the next person. |
 | **"I'm leaving soon"** | Tells the next person to get ready. The charger is released automatically after a configurable delay. If the car is still plugged in at that time, the driver is reminded to unplug. |
 | **Car full reminder** | When the car stops drawing power and people are waiting, the driver is asked to move it. |
 | **Notify me** | Get pinged when a charger frees up, without joining the queue. |
@@ -224,7 +224,7 @@ charger.
 |---|---|---|
 | Charge, and a charger is free | Charger card → **I Plugged In** (or plug in a synced charger) | The charger is yours. A charging session is recorded. |
 | Charge, but all chargers are taken | Banner or menu → **Join the Queue** (or **Join Queue** on a busy charger) | You get a place in your office's queue. The banner shows your position and estimated wait. |
-| Know when it's my turn | Discuss → **Charging - \<location\>** | *"@you you can go charge on P-2 - Charger 3! You have 10 min to plug in."* |
+| Know when it's my turn | Notification (email or Odoo inbox) | *"@you you can go charge on P-2 - Charger 3! You have 10 min to plug in."* |
 | Leave | Charger card → **I'm Leaving Soon** | The next person is told to get ready. The charger is released after the leaving delay. |
 | Free the charger now | Charger card → **I Unplugged** | The next person is called right away. |
 | Be pinged without queueing | Busy charger card → **Notify Me** | You get a ping as soon as a charger is free at your location. |
@@ -239,13 +239,10 @@ charger.
 
 ### Notifications
 
-Every event is posted in one Discuss channel per location, created automatically and open to
-internal users: the shared live feed. The person concerned also gets a **personal notice**, the way
-they chose in their preferences (*Notification: By Emails* or *In Odoo*, which also reaches the
-mobile app).
-
-Each charger also has a **chatter** with its history (who plugged in, reservations, departures),
-logged as notes that are never emailed.
+Every event is logged in the **chatter** of the charger concerned (calls, who plugged in,
+reservations, departures), as notes that are never emailed: the charger's history. The person
+concerned also gets a **personal notice**, the way they chose in their preferences
+(*Notification: By Emails* or *In Odoo*, which also reaches the mobile app).
 
 | Event | Message |
 |---|---|
@@ -450,7 +447,7 @@ ev_charging/
 ├── models/
 │   ├── ev_charger.py           # charger, state machine, dispatch, cron, provider hooks
 │   ├── ev_charge_queue.py      # queue entries, session history, status banner data
-│   ├── hr_work_location.py     # per-location channel, watchers and parking plan
+│   ├── hr_work_location.py     # watchers and parking plan
 │   ├── res_users.py            # charge card, allowed locations, access policy check
 │   ├── res_company.py          # access policy, max queues, energy price, billing policy, CO2 factors
 │   └── res_config_settings.py  # delays, costs, sustainability, integrations
@@ -484,8 +481,6 @@ ev_charging_hr_holidays/        # skip people on time off
 - **Dual-connector stations:** Smappee sessions don't say which connector they are on. Declare one
   charger per station until this is confirmed with Smappee.
 - **Energy while charging:** depends on whether Smappee updates `stopReading` during the session.
-- **Location channels:** they are visible to all internal users, including users of other
-  companies in a multi-company database.
 - **Estimated energy:** for manual chargers, power × time overestimates sessions where the car was
   full before it was unplugged. Use a synced charger for exact billing.
 - **Payroll:** localizations name their deduction differently, so the payslip input type is chosen

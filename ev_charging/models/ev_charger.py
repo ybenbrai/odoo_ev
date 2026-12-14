@@ -749,17 +749,19 @@ class EvCharger(models.Model):
 
     @api.model
     def _notify_location(self, location, body, users=None):
-        """Post ``body`` in the location's channel, the shared live feed, and notify ``users`` personally.
+        """Log ``body`` in the chatter of the charger concerned and notify ``users`` personally.
 
         The personal notice goes through the charger, so each person gets it the way they chose in
         their preferences: by email or in Odoo.
         """
-        location._ev_get_channel().message_post(body=body, message_type="comment", subtype_xmlid="mail.mt_comment")
-        if not users:
-            return
         charger = self if len(self) == 1 else (
             location.ev_charger_ids.filtered(lambda charger: charger.state == "free")[:1] or location.ev_charger_ids[:1]
         )
+        if not charger:
+            return
+        charger.sudo().message_post(body=body, message_type="comment", subtype_xmlid="mail.mt_note")
+        if not users:
+            return
         charger.sudo().message_notify(
             partner_ids=users.partner_id.ids,
             body=body,

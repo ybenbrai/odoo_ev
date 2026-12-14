@@ -30,6 +30,16 @@ class EvChargingCommon(TransactionCase):
         ])
         self.assertTrue(notices.filtered(lambda notice: text in str(notice.body)), f"{user.name} was not notified")
 
+    def assertLogged(self, location, text):
+        """Check that the last note logged on the chargers of ``location`` contains ``text``."""
+        note = self.env["mail.message"].search([
+            ("model", "=", "ev.charger"),
+            ("res_id", "in", location.ev_charger_ids.ids),
+            ("message_type", "=", "comment"),
+            ("subtype_id", "=", self.env.ref("mail.mt_note").id),
+        ], order="id desc", limit=1)
+        self.assertIn(text, str(note.body))
+
     def join(self, user, location=None):
         self.Queue.with_user(user).action_join(location.id if location else False)
         return self.Queue.search([("user_id", "=", user.id)], order="id desc", limit=1)

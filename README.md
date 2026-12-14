@@ -2,8 +2,6 @@
 
 **Fair sharing for chargers you share.**
 
-Website: https://ybenbrai.github.io/charging-odoo-store/ · Support: https://github.com/ybenbrai/charging-odoo-store/issues
-
 Share office EV chargers fairly. The module replaces "who's next?" messages in chat with a real
 queue per office: it calls the next person automatically, frees chargers that people forgot,
 and pings drivers when their car is full. It can sync with the charging hardware.
@@ -503,4 +501,4 @@ ev_charging_hr_holidays/        # skip people on time off
 
 ---
 
-**License:** OPL-1 (see [LICENSE](LICENSE)) · **Author:** Youness
+**License:** LGPL-3 · **Author:** Youness

@@ -23,10 +23,7 @@ Works with any charger in manual mode. Smappee and Fleet connectors included.
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",
-    "website": "https://ybenbrai.github.io/charging-odoo-store/",
-    "license": "OPL-1",
-    "price": 179.0,
-    "currency": "EUR",
+    "license": "LGPL-3",
     "images": ["static/description/banner.png"],
     "depends": ["hr", "mail"],
     "data": [

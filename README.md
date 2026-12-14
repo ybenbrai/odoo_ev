@@ -15,7 +15,7 @@ and pings drivers when their car is full. It can sync with the charging hardware
 1. [Why](#why)
 2. [Features](#features)
 3. [Modules](#modules)
-4. [Versions and repositories](#versions-and-repositories)
+4. [Versions](#versions)
 5. [Installation](#installation)
 6. [Configuration](#configuration)
 7. [Daily use](#daily-use)

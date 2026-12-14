@@ -7,6 +7,7 @@ MANAGER_GROUP = "ev_charging.ev_charging_group_manager"
 class EvChargeQueue(models.Model):
     _inherit = "ev.charge.queue"
 
+    billing_policy = fields.Selection(selection_add=[("invoice", "Invoice the sessions")], ondelete={"invoice": "set null"})
     invoice_line_id = fields.Many2one("account.move.line", copy=False, index="btree_not_null", readonly=True)
     invoice_id = fields.Many2one(related="invoice_line_id.move_id", string="Invoice")
 
@@ -30,7 +31,7 @@ class EvChargeQueue(models.Model):
             entry.state == "done"
             and entry.cost > 0
             and not entry.invoice_line_id
-            and entry.company_id.ev_billing_policy == "invoice"
+            and entry.billing_policy == "invoice"
         ))
 
     def _ev_get_invoice_partner(self):
@@ -85,7 +86,7 @@ class EvChargeQueue(models.Model):
             ("invoice_line_id", "=", False),
             ("cost", ">", 0),
             ("ended_at", "<", fields.Datetime.to_datetime(month_start)),
-            ("company_id.ev_billing_policy", "=", "invoice"),
+            ("billing_policy", "=", "invoice"),
             ("company_id.ev_invoice_monthly", "=", True),
         ])
         sessions._ev_create_invoices()

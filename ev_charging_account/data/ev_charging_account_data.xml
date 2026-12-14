@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="product_ev_charging" model="product.product">
-        <field name="name">EV Charging</field>
-        <field name="type">service</field>
-        <field name="sale_ok" eval="True"/>
-        <field name="purchase_ok" eval="False"/>
-        <field name="list_price">0.0</field>
-    </record>
+    <data noupdate="1">
+        <record id="product_ev_charging" model="product.product">
+            <field name="name">EV Charging</field>
+            <field name="type">service</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">0.0</field>
+        </record>
+    </data>
 
     <record id="ir_cron_ev_charging_invoice" model="ir.cron">
         <field name="name">Charging: monthly invoices</field>

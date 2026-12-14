@@ -428,14 +428,14 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --stop-after-init
 ```
 
-The suite has 66 tests (64 without the UI tours):
+The suite has 74 tests (72 without the UI tours):
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
-- **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync.
+- **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync; charge cards and other people's sessions stay private; one open place per queue, enforced in the database.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
 - **Fleet:** driver from vehicle, partner-only driver, card learning, pool cars.
 - **Costs and sustainability:** measured and estimated energy, location and company prices, price snapshot, CO2 avoided.
-- **Integrations:** invoices per customer and monthly cron, payslip deduction paid once, home charging expenses, maintenance requests and back in service, time off skipping.
+- **Integrations:** invoices per customer and monthly cron, payslip deduction paid once, even with overlapping payslips, refunds give the sessions back, changing who pays does not bill the past, home charging expenses, maintenance requests (also for another company) and back in service, time off skipping.
 - **UI tours:** status banner, Join and Leave from the browser; map colours and click-through (need headless Chrome).
 
 Code style: Odoo's `ruff` configuration.

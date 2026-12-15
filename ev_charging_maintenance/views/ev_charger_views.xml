@@ -5,12 +5,11 @@
         <field name="model">ev.charger</field>
         <field name="inherit_id" ref="ev_charging.ev_charger_view_form"/>
         <field name="arch" type="xml">
-            <div class="oe_title" position="before">
-                <div class="oe_button_box" name="button_box" groups="maintenance.group_equipment_manager">
-                    <button name="action_view_maintenance_requests" type="object" class="oe_stat_button" icon="build">
-                        <field name="maintenance_open_count" widget="statinfo" string="Maintenance"/>
-                    </button>
-                </div>
+            <div name="button_box" position="inside">
+                <button name="action_view_maintenance_requests" type="object" class="oe_stat_button" icon="build"
+                        groups="maintenance.group_equipment_manager">
+                    <field name="maintenance_open_count" widget="statinfo" string="Maintenance"/>
+                </button>
             </div>
             <field name="provider" position="after">
                 <field name="equipment_id" groups="ev_charging.ev_charging_group_manager"/>

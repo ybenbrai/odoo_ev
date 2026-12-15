@@ -82,6 +82,8 @@ class EvCharger(models.Model):
     )
     leaving_reminded = fields.Boolean()
     last_sync = fields.Datetime(readonly=True)
+    booking_ids = fields.One2many("ev.charger.booking", "charger_id", string="Bookings")
+    booking_count = fields.Integer(compute="_compute_booking_count")
     is_mine = fields.Boolean(compute="_compute_is_mine")
     is_reserved_for_me = fields.Boolean(compute="_compute_is_mine")
     qr_url = fields.Char("QR Code URL", compute="_compute_qr_url")
@@ -92,6 +94,21 @@ class EvCharger(models.Model):
     def _compute_display_name(self):
         for charger in self:
             charger.display_name = f"{charger.zone} - {charger.name}" if charger.zone else charger.name
+
+    def _compute_booking_count(self):
+        counts = dict(self.env["ev.charger.booking"].sudo()._read_group(
+            [("charger_id", "in", self.ids), ("state", "=", "booked"), ("end_at", ">", fields.Datetime.now())],
+            ["charger_id"], ["__count"],
+        ))
+        for charger in self:
+            charger.booking_count = counts.get(charger, 0)
+
+    def action_view_bookings(self):
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id("ev_charging.ev_charger_booking_action")
+        action["domain"] = [("charger_id", "=", self.id)]
+        action["context"] = {"default_charger_id": self.id}
+        return action
 
     @api.depends("start_reading", "current_reading")
     def _compute_energy_kwh(self):
@@ -277,8 +294,9 @@ class EvCharger(models.Model):
 
     @api.model
     def _get_free_domain(self):
-        """Return the domain of chargers the queue can send people to."""
-        return [("state", "=", "free"), ("out_of_order", "=", False)]
+        """Return the domain of chargers the queue can send people to: free, working and not booked soon."""
+        held = self.env["ev.charger.booking"]._get_held_chargers()
+        return [("state", "=", "free"), ("out_of_order", "=", False), ("id", "not in", held.ids)]
 
     def action_sync_now(self):
         """Run the provider sync immediately (managers only)."""
@@ -555,6 +573,7 @@ class EvCharger(models.Model):
 
         Locations with a free charger and nobody waiting ping their watchers instead.
         """
+        self.env["ev.charger.booking"]._process()
         Queue = self.env["ev.charge.queue"]
         timeout = self._get_claim_timeout()
         idle_locations = self.env["hr.work.location"]
@@ -613,6 +632,10 @@ class EvCharger(models.Model):
                 limit=1,
             )
             or self.env["ev.charge.queue"].search_count([("state", "=", "called")], limit=1)
+            or self.env["ev.charger.booking"].search_count([
+                ("state", "in", ("booked", "started")),
+                ("start_at", "<=", fields.Datetime.now() + timedelta(minutes=1)),
+            ], limit=1)
         ):
             return
         for charger in self.search([("provider", "!=", "manual")]):

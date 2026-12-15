@@ -7,3 +7,7 @@ access_ev_charge_queue_manager,EV queue: managers have full access,ev.charge.que
 rule_ev_charge_queue_company,EV queue: multi-company,ev.charge.queue,,crud,"[('company_id', 'in', company_ids)]"
 access_ev_charge_queue_join_user,EV join wizard: employees,ev.charge.queue.join,base.group_user,crud,
 access_ev_charger_problem_user,EV problem wizard: employees,ev.charger.problem,base.group_user,crud,
+access_ev_charger_booking_user,EV booking: employees see the bookings,ev.charger.booking,base.group_user,r,
+access_ev_charger_booking_user_own,EV booking: employees book for themselves,ev.charger.booking,base.group_user,cu,"[('user_id', '=', user.id)]"
+access_ev_charger_booking_manager,EV booking: managers have full access,ev.charger.booking,ev_charging_group_manager,crud,
+rule_ev_charger_booking_company,EV booking: multi-company,ev.charger.booking,,crud,"[('company_id', 'in', company_ids)]"

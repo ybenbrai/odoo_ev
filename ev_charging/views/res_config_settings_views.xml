@@ -51,6 +51,14 @@
                             </div>
                         </setting>
                     </block>
+                    <block title="Bookings" name="ev_charging_booking">
+                        <setting string="Longest Booking" help="Hours one booking can last at most">
+                            <field name="ev_booking_max_hours"/>
+                        </setting>
+                        <setting string="Keep Free Before a Booking" help="Minutes before a booking during which the queue does not send anyone to the booked charger">
+                            <field name="ev_booking_hold"/>
+                        </setting>
+                    </block>
                     <block title="Queue" name="ev_charging_queue">
                         <setting string="Plug-in Timeout" help="Minutes the called person has to plug in before the next one is called">
                             <field name="ev_claim_timeout"/>

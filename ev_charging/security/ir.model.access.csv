@@ -5,3 +5,5 @@ access_ev_charge_queue_user,EV queue: employees can read,model_ev_charge_queue,b
 access_ev_charge_queue_manager,EV queue: managers have full access,model_ev_charge_queue,ev_charging_group_manager,1,1,1,1
 access_ev_charge_queue_join_user,EV join wizard: employees,model_ev_charge_queue_join,base.group_user,1,1,1,1
 access_ev_charger_problem_user,EV problem wizard: employees,model_ev_charger_problem,base.group_user,1,1,1,1
+access_ev_charger_booking_user,EV booking: employees,model_ev_charger_booking,base.group_user,1,1,1,0
+access_ev_charger_booking_manager,EV booking: managers have full access,model_ev_charger_booking,ev_charging_group_manager,1,1,1,1

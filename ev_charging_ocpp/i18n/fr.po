@@ -1,0 +1,174 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ev_charging_smappee
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 12:11+0000\n"
+"PO-Revision-Date: 2026-12-10 23:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ev_charging_ocpp
+#: model:ir.module.module,description:base.module_ev_charging_ocpp
+msgid ""
+"\n"
+"Connects charging stations speaking OCPP 1.6-J (Wallbox, Alfen, ABB, Easee, ...).\n"
+"\n"
+"The stations connect to a small bridge (bridge/ocpp_bridge.py) that forwards their\n"
+"messages to Odoo: who plugged in (charge card), whether the car is charging or full,\n"
+"and the energy delivered. Plugging in, unplugging and calling the next person then\n"
+"happen without anyone pressing a button.\n"
+msgstr ""
+"\n"
+"Connecte les bornes parlant OCPP 1.6-J (Wallbox, Alfen, ABB, Easee, ...).\n"
+"\n"
+"Les bornes se connectent à un petit pont (bridge/ocpp_bridge.py) qui transmet leurs\n"
+"messages à Odoo : qui s'est branché (carte de recharge), si la voiture charge ou est pleine,\n"
+"et l'énergie fournie. Se brancher, se débrancher et appeler la personne suivante se font\n"
+"alors sans que personne n'appuie sur un bouton.\n"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.constraint,message:ev_charging_ocpp.constraint_ev_charger_ocpp_charge_point_id_required
+msgid "An OCPP charger needs its charge point ID."
+msgstr "Une borne OCPP a besoin de son identifiant de point de charge."
+
+#. module: ev_charging_ocpp
+#: model:ir.model.constraint,message:ev_charging_ocpp.constraint_ev_charger_ocpp_charge_point_id_unique
+msgid "Another charger already uses this charge point ID."
+msgstr "Une autre borne utilise déjà cet identifiant de point de charge."
+
+#. module: ev_charging_ocpp
+#: model_terms:ir.ui.view,arch_db:ev_charging_ocpp.res_config_settings_view_form
+msgid "Bridge Token"
+msgstr "Jeton du pont"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_charge_point_id
+msgid "Charge Point ID"
+msgstr "Identifiant du point de charge"
+
+#. module: ev_charging_ocpp
+#: model:ir.module.module,shortdesc:base.module_ev_charging_ocpp
+msgid "Charging - OCPP"
+msgstr "Charging - OCPP"
+
+#. module: ev_charging_ocpp
+#: model:ir.model,name:ev_charging_ocpp.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: ev_charging_ocpp
+#: model:ir.module.module,summary:base.module_ev_charging_ocpp
+msgid "Connect any OCPP 1.6 charging station"
+msgstr "Connectez n'importe quelle borne OCPP 1.6"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__display_name
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: ev_charging_ocpp
+#: model:ir.model,name:ev_charging_ocpp.model_ev_charger
+msgid "EV Charger"
+msgstr "Borne de recharge"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__id
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,help:ev_charging_ocpp.field_ev_charger__ocpp_charge_point_id
+msgid ""
+"Identity of the station in OCPP: the last part of the URL it connects to."
+msgstr ""
+"Identité de la borne dans OCPP : la dernière partie de l'URL à laquelle elle"
+" se connecte."
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_last_seen
+msgid "Last Message"
+msgstr "Dernier message"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,help:ev_charging_ocpp.field_ev_charger__provider
+msgid ""
+"Manual: people use the buttons. Other providers sync the charger state "
+"automatically."
+msgstr ""
+"Manuel : les utilisateurs se servent des boutons. Les autres fournisseurs "
+"synchronisent l'état de la borne automatiquement."
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_meter_value
+msgid "Meter (Wh)"
+msgstr "Compteur (Wh)"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_meter_start
+msgid "Meter at Start (Wh)"
+msgstr "Compteur au début (Wh)"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields.selection,name:ev_charging_ocpp.selection__ev_charger__provider__ocpp
+#: model_terms:ir.ui.view,arch_db:ev_charging_ocpp.res_config_settings_view_form
+msgid "OCPP"
+msgstr "OCPP"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_res_config_settings__ev_ocpp_bridge_token
+msgid "OCPP Bridge Token"
+msgstr "Jeton du pont OCPP"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_id_tag
+msgid "OCPP Card"
+msgstr "Carte OCPP"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_status
+msgid "OCPP Status"
+msgstr "Statut OCPP"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_transaction_id
+msgid "OCPP Transaction"
+msgstr "Transaction OCPP"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__ocpp_transaction_start
+msgid "Transaction Start"
+msgstr "Début de la transaction"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,field_description:ev_charging_ocpp.field_ev_charger__provider
+msgid "Provider"
+msgstr "Fournisseur"
+
+#. module: ev_charging_ocpp
+#: model_terms:ir.ui.view,arch_db:ev_charging_ocpp.res_config_settings_view_form
+msgid ""
+"Shared secret of the OCPP bridge. Stations connect to the bridge at "
+"ws://bridge-host:9000/charge-point-id"
+msgstr ""
+"Secret partagé du pont OCPP. Les bornes se connectent au pont sur "
+"ws://bridge-host:9000/charge-point-id"
+
+#. module: ev_charging_ocpp
+#: model:ir.model.fields,help:ev_charging_ocpp.field_res_config_settings__ev_ocpp_bridge_token
+msgid ""
+"Shared secret of the OCPP bridge: set the same value in "
+"EV_CHARGING_OCPP_TOKEN where the bridge runs."
+msgstr ""
+"Secret partagé du pont OCPP : mettez la même valeur dans "
+"EV_CHARGING_OCPP_TOKEN là où le pont tourne."

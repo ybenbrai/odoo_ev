@@ -20,7 +20,7 @@ and pings drivers when their car is full. It can sync with the charging hardware
 6. [Configuration](#configuration)
 7. [Daily use](#daily-use)
 8. [How it works](#how-it-works)
-9. [Smappee integration](#smappee-integration)
+9. [Smappee integration](#smappee-integration) and [OCPP integration](#ocpp-integration)
 10. [Fleet integration](#fleet-integration)
 11. [Costs, billing and sustainability](#costs-billing-and-sustainability)
 12. [Other integrations](#other-integrations)
@@ -89,6 +89,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 |---|---|---|
 | `ev_charging` | `hr`, `mail` | Core: chargers, zones, queues, notifications, banner, QR labels, reporting. Works on its own in **manual mode** (people use the buttons). |
 | `ev_charging_smappee` | `ev_charging` | Smappee provider: syncs charger state, card RFID and energy from the Smappee cloud. |
+| `ev_charging_ocpp` | `ev_charging` | OCPP 1.6 provider: any station speaking OCPP (Wallbox, Alfen, ABB, Easee…) through a small bridge. |
 | `ev_charging_fleet` | `ev_charging`, `hr_fleet` | Matches charge cards to Fleet vehicles and their drivers. **Installed automatically** when Fleet and Charging are both installed. |
 | `ev_charging_account` | `ev_charging`, `account` | Invoices charging sessions, on demand or every month, one invoice per customer. |
 | `ev_charging_hr_payroll` | `ev_charging`, `hr_payroll` (Enterprise) | Deducts the cost of charging from payslips, on a salary rule you choose. |
@@ -119,8 +120,9 @@ Each release is ported to that version's framework and passes the full test suit
 # 1. Put this repository next to your Odoo sources and add it to the addons path
 ./odoo-bin -d <db> --addons-path=addons,../enterprise,../odoo_ev -i ev_charging
 
-# 2. Optional: hardware sync with Smappee
+# 2. Optional: hardware sync with Smappee, or with any OCPP 1.6 station
 ./odoo-bin -d <db> --addons-path=... -i ev_charging_smappee
+./odoo-bin -d <db> --addons-path=... -i ev_charging_ocpp
 ```
 
 Or install **Charging** from *Apps* (update the apps list first). Python dependencies: none
@@ -153,7 +155,8 @@ work location on their employee record.
 | Name | `Charger 3` | |
 | Work Location | `Antwerp` | Sets which queue the charger serves. |
 | Zone | `P-2` | Optional. Shown in every message, used for sorting and grouping. |
-| Provider | `Manual` / `Smappee` | Manual: state changes through the buttons. Smappee: synced every minute. |
+| Provider | `Manual` / `Smappee` / `OCPP` | Manual: state changes through the buttons. Smappee: synced every minute. OCPP: pushed live by the station. |
+| Charge Point ID | `ALFEN-0042` | Only for OCPP chargers: the last part of the URL the station connects to. |
 | Smappee Serial Number | `6000012345` | Only for Smappee chargers. |
 
 ### 3. Settings
@@ -327,6 +330,37 @@ contact (info@smappee.com) for a *client ID* and *client secret*, then use the l
 Smappee account that manages the chargers. Smappee doesn't offer a public sandbox. The module
 never controls the chargers, it only reads, so testing against the real installation is safe.
 
+## OCPP integration
+
+`ev_charging_ocpp` connects any charging station speaking **OCPP 1.6-J**, the open protocol of
+most brands (Wallbox, Alfen, ABB, Easee, Schneider…). The station pushes its state live: who
+plugged in (charge card), whether the car charges or is full, and the energy delivered.
+
+OCPP stations open a WebSocket to a central system, which Odoo cannot host. A small bridge does
+it and forwards every message to Odoo over HTTPS:
+
+```
+station ──ws://bridge:9000/<charge point id>──▶ ocpp_bridge.py ──POST /ev_charging/ocpp/<id>──▶ Odoo
+```
+
+1. In *Settings → Charging → OCPP*, set a **Bridge Token** (any long random string).
+2. Run the bridge on a server the stations can reach (Python 3.10+):
+
+   ```bash
+   pip install websockets
+   EV_CHARGING_OCPP_TOKEN=<the token> \
+       python ev_charging_ocpp/bridge/ocpp_bridge.py --odoo-url https://mycompany.odoo.com --port 9000
+   ```
+
+   Put it behind a TLS proxy (`wss://`) when the stations reach it over the internet.
+3. In each station's configuration, set the central system URL to `ws://<bridge>:9000/<charge point id>`,
+   and create the charger in Odoo with provider **OCPP** and the same **Charge Point ID**.
+
+OCPP status → module status: `Charging` → charging, `SuspendedEV` / `SuspendedEVSE` → full;
+`StartTransaction` starts the session, `StopTransaction` ends it with the final meter reading, and
+the next person is called right away. Every card is accepted by the station: the queue rules decide
+who the session belongs to. Unknown charge point IDs and requests without the token are refused.
+
 ## Fleet integration
 
 With `ev_charging_fleet` (installed automatically with Fleet):
@@ -420,16 +454,17 @@ Everything else (queue, pings, reminders, reporting) works without further code.
 
 ```bash
 ./odoo-bin -d <test_db> --addons-path=addons,../enterprise,../odoo_ev \
-    -i ev_charging,ev_charging_smappee,ev_charging_fleet,ev_charging_account,ev_charging_hr_payroll,ev_charging_hr_expense,ev_charging_maintenance,ev_charging_hr_holidays \
-    --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_fleet,/ev_charging_account,/ev_charging_hr_payroll,/ev_charging_hr_expense,/ev_charging_maintenance,/ev_charging_hr_holidays \
+    -i ev_charging,ev_charging_smappee,ev_charging_ocpp,ev_charging_fleet,ev_charging_account,ev_charging_hr_payroll,ev_charging_hr_expense,ev_charging_maintenance,ev_charging_hr_holidays \
+    --test-tags /ev_charging,/ev_charging_smappee,/ev_charging_ocpp,/ev_charging_fleet,/ev_charging_account,/ev_charging_hr_payroll,/ev_charging_hr_expense,/ev_charging_maintenance,/ev_charging_hr_holidays \
     --stop-after-init
 ```
 
-The suite has 79 tests (77 without the UI tours):
+The suite has 86 tests (84 without the UI tours):
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync; a sync that changes nothing does not reload open screens; charge cards and other people's sessions stay private; one open place per queue, enforced in the database.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
+- **OCPP:** boot, heartbeat, full session from card to final meter reading, energy in Wh or kWh, full car, unknown card claimed, the HTTP endpoint (token, unknown station, bad payload) and the bridge framing.
 - **Fleet:** driver from vehicle, partner-only driver, card learning, pool cars.
 - **Costs and sustainability:** measured and estimated energy, location and company prices, price snapshot, CO2 avoided.
 - **Integrations:** invoices per customer (invoicing rights needed) and monthly cron, where one failing company does not block the others, payslip deduction paid once, even with overlapping payslips, refunds give the sessions back, changing who pays does not bill the past, home charging expenses, maintenance requests (also for another company) and back in service, time off skipping.
@@ -463,6 +498,11 @@ ev_charging_smappee/
 ├── models/ev_smappee_api.py    # Smappee API client
 ├── models/ev_charger.py        # provider implementation
 └── views/, tests/
+ev_charging_ocpp/
+├── bridge/ocpp_bridge.py       # WebSocket bridge between the stations and Odoo
+├── controllers/main.py         # endpoint the bridge posts to
+├── models/ev_charger.py        # provider implementation, OCPP 1.6 messages
+└── views/, tests/
 ev_charging_fleet/
 ├── models/                     # card on fleet.vehicle, driver lookup, card learning
 └── views/, tests/
@@ -491,7 +531,7 @@ ev_charging_hr_holidays/        # skip people on time off
 ## Roadmap
 
 - Import the charge cards already whitelisted in Smappee, and auto-discover the charging stations.
-- OCPP provider, to support any charger brand.
+- OCPP: remote start and stop, and smart charging profiles to share the building's power.
 - Estimated battery % from the car model's battery capacity and a "charge until" target.
 
 ---

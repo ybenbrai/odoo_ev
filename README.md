@@ -76,6 +76,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | **Hardware sync** | With a provider module, the state, the driver (charge card RFID) and the energy are read from the charger every minute. |
 | **Fleet aware** | Charge cards can be stored on the company car, so the driver is recognised from their vehicle. |
 | **Reporting** | Energy, charging time and waiting time per employee and per month, plus the busiest hours of the day. |
+| **Usage dashboard** | How busy each charger is, hour by hour, over the last 90 days: occupancy per location, day of the week and hour, to see the peaks and where more chargers would help. |
 | **Energy costs** | A price per kWh per company or per location gives every session its cost. Chargers without a meter estimate the energy from their power. Everyone sees their own history in *My Sessions*. |
 | **Who pays** | The company pays (costs only tracked), the sessions are **invoiced** (to the person or to a partner company), or the cost is **deducted from the payslip**. |
 | **Home charging** | Employees declare the kWh charged at home each month with a meter photo; an expense is created at the reimbursement rate. |
@@ -241,6 +242,9 @@ charger.
 ### Managers
 
 - **Reporting**: energy, duration and waiting time per employee, month and hour of day.
+- **Charger Usage** (*Reporting → Charger Usage*): occupancy per location, charger, day of the week
+  and hour of day, over the last 90 days. Idle hours count too, so the averages are the real share
+  of time the chargers are in use. Opens on the last 30 days, weekdays and office hours.
 - **Bookings**: managers can book for anyone, move or cancel any booking.
 - Managers can release any charger, start a session for the reserved person, sync chargers on
   demand (*Sync Now* in the list view) and archive chargers. Archiving a charger never costs anyone
@@ -482,10 +486,11 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --stop-after-init
 ```
 
-The suite has 93 tests (91 without the UI tours):
+The suite has 94 tests (92 without the UI tours):
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
 - **Bookings:** the charger is reserved when the slot starts and the session closes the booking, overlaps and longest booking, booking only for yourself, the queue keeps a booked charger free, a busy charger at the start, a queue reservation handed back, missed and cancelled bookings.
+- **Usage dashboard:** occupancy split over the hours a session covers, idle hours counted, managers only.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync; a sync that changes nothing does not reload open screens; charge cards and other people's sessions stay private; one open place per queue, enforced in the database.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
 - **OCPP:** boot, heartbeat, full session from card to final meter reading, energy in Wh or kWh, full car, unknown card claimed, the HTTP endpoint (token, unknown station, bad payload) and the bridge framing.
@@ -507,6 +512,7 @@ ev_charging/
 │   ├── ev_charger.py           # charger, state machine, dispatch, cron, provider hooks
 │   ├── ev_charge_queue.py      # queue entries, session history, status banner data
 │   ├── ev_charger_booking.py   # time slot bookings
+│   ├── ev_charging_usage_report.py  # hourly occupancy (SQL view)
 │   ├── hr_work_location.py     # watchers and parking plan
 │   ├── res_users.py            # charge card, allowed locations, access policy check
 │   ├── res_company.py          # access policy, max queues, energy price, billing policy, CO2 factors

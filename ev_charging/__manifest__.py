@@ -19,7 +19,7 @@ Fair sharing for chargers you share.
 
 Works with any charger in manual mode. Smappee and Fleet connectors included.
 """,
-    "version": "1.0",
+    "version": "1.1",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",

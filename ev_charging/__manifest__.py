@@ -19,7 +19,7 @@ Fair sharing for chargers you share.
 
 Works with any charger in manual mode. Smappee and Fleet connectors included.
 """,
-    "version": "17.0.1.1.0",
+    "version": "17.0.1.2.0",
     "category": "Human Resources/Charging",
     "author": "Youness",
     "maintainer": "Youness",
@@ -32,6 +32,7 @@ Works with any charger in manual mode. Smappee and Fleet connectors included.
         "data/ev_charging_data.xml",
         "views/ev_charger_views.xml",
         "views/ev_charge_queue_views.xml",
+        "views/ev_charger_booking_views.xml",
         "views/res_config_settings_views.xml",
         "views/res_users_views.xml",
         "views/hr_work_location_views.xml",

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 19:06+0000\n"
-"PO-Revision-Date: 2026-12-14 19:06+0000\n"
+"POT-Creation-Date: 2026-12-15 12:11+0000\n"
+"PO-Revision-Date: 2026-12-15 12:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -478,6 +478,11 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.ui.menu,name:ev_charging.ev_charging_menu_config
 msgid "Configuration"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Connect any OCPP 1.6 station: Wallbox, Alfen, ABB, Easee..."
 msgstr ""
 
 #. module: ev_charging
@@ -1075,6 +1080,11 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__message_has_error_counter
 msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_ocpp
+msgid "OCPP Chargers"
 msgstr ""
 
 #. module: ev_charging

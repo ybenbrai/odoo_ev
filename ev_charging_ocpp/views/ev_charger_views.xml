@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charger_view_form" model="ir.ui.view">
+        <field name="name">ev.charger.view.form.inherit.ocpp</field>
+        <field name="model">ev.charger</field>
+        <field name="inherit_id" ref="ev_charging.ev_charger_view_form"/>
+        <field name="arch" type="xml">
+            <field name="provider" position="after">
+                <field name="ocpp_charge_point_id" invisible="provider != 'ocpp'" required="provider == 'ocpp'"/>
+                <field name="ocpp_status" invisible="provider != 'ocpp'"/>
+                <field name="ocpp_last_seen" invisible="provider != 'ocpp'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="ev_charger_view_list" model="ir.ui.view">
+        <field name="name">ev.charger.view.list.inherit.ocpp</field>
+        <field name="model">ev.charger</field>
+        <field name="inherit_id" ref="ev_charging.ev_charger_view_list"/>
+        <field name="arch" type="xml">
+            <field name="provider" position="after">
+                <field name="ocpp_charge_point_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>

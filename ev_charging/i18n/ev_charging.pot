@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:11+0000\n"
-"PO-Revision-Date: 2026-12-15 12:11+0000\n"
+"POT-Creation-Date: 2026-12-15 15:22+0000\n"
+"PO-Revision-Date: 2026-12-15 15:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -45,6 +45,22 @@ msgstr ""
 
 #. module: ev_charging
 #. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid ""
+"%(mention)s %(charger)s is booked by %(user)s now, you keep your place at "
+"the top."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid ""
+"%(mention)s %(user)s booked %(charger)s from now, please free it as soon as "
+"you can."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
 msgid ""
 "%(mention)s you can go charge on %(charger)s! You have %(minutes)s min to "
@@ -57,6 +73,14 @@ msgstr ""
 msgid ""
 "%(mention)s you can go charge on %(charger)s, or any other free charger at "
 "%(location)s! You have %(minutes)s min to plug in."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid ""
+"%(mention)s your booking starts: go charge on %(charger)s! You have "
+"%(minutes)s min to plug in."
 msgstr ""
 
 #. module: ev_charging
@@ -126,6 +150,18 @@ msgstr ""
 
 #. module: ev_charging
 #. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "%s already has a booking at that time."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "%s is already booked at that time."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
 msgid "%s is back in service."
 msgstr ""
@@ -175,6 +211,24 @@ msgstr ""
 msgid ""
 "<span invisible=\"not out_of_order\" class=\"badge text-bg-dark\">Out of "
 "Order</span>"
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "A booking cannot last more than %s hours."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "A booking cannot start in the past."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "A booking must end after it starts."
 msgstr ""
 
 #. module: ev_charging
@@ -284,6 +338,51 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.ui.menu,name:ev_charging.ev_charger_booking_menu
+msgid "Book a Charger"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charger_booking_action
+msgid "Book a charger"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger_booking__state__booked
+msgid "Booked"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__user_id
+msgid "Booked By"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_form
+msgid "Booking"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__booking_count
+msgid "Booking Count"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charger_booking_action
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger__booking_ids
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_calendar
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_list
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Bookings"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__busy_reminded
+msgid "Busy Reminded"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__co2_avoided_kg
 msgid "CO2 Avoided (kg)"
 msgstr ""
@@ -302,6 +401,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_join_view_form
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_problem_view_form
 msgid "Cancel"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_form
+msgid "Cancel Booking"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger_booking__state__cancelled
+msgid "Cancelled"
 msgstr ""
 
 #. module: ev_charging
@@ -336,8 +445,15 @@ msgstr ""
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__charger_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__charger_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__charger_id
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
 msgid "Charger"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model,name:ev_charging.model_ev_charger_booking
+msgid "Charger Booking"
 msgstr ""
 
 #. module: ev_charging
@@ -452,6 +568,7 @@ msgstr ""
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__company_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__company_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__company_id
 msgid "Company"
 msgstr ""
 
@@ -494,6 +611,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__create_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__create_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__create_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__create_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__create_uid
 msgid "Created by"
 msgstr ""
@@ -502,6 +620,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__create_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__create_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__create_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__create_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__create_date
 msgid "Created on"
 msgstr ""
@@ -533,6 +652,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__display_name
 msgid "Display Name"
 msgstr ""
@@ -545,6 +665,7 @@ msgstr ""
 
 #. module: ev_charging
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__done
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger_booking__state__done
 msgid "Done"
 msgstr ""
 
@@ -658,6 +779,11 @@ msgid "Free"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__start_at
+msgid "From"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_res_company__ev_co2_fossil_g_km
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_co2_fossil_g_km
 msgid "Fuel Car Emissions (g CO2/km)"
@@ -724,6 +850,11 @@ msgid "Hour of Day"
 msgstr ""
 
 #. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Hours one booking can last at most"
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
 msgid "I Plugged In"
@@ -745,6 +876,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__id
 msgid "ID"
 msgstr ""
@@ -848,6 +980,16 @@ msgid "Join the Queue"
 msgstr ""
 
 #. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Keep Free Before a Booking"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_booking_hold
+msgid "Keep Free Before a Booking (min)"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__last_sync
 msgid "Last Sync"
 msgstr ""
@@ -856,6 +998,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__write_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__write_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__write_uid
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__write_uid
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__write_uid
 msgid "Last Updated by"
 msgstr ""
@@ -864,6 +1007,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__write_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__write_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__write_date
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__write_date
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -914,9 +1058,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__location_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__location_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__location_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__location_id
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
 msgid "Location"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid "Longest Booking"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__ev_booking_max_hours
+msgid "Longest Booking (h)"
 msgstr ""
 
 #. module: ev_charging
@@ -975,6 +1131,13 @@ msgstr ""
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
+msgid ""
+"Minutes before a booking during which the queue does not send anyone to the "
+"booked charger"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Minutes the called person has to plug in before the next one is called"
 msgstr ""
 
@@ -984,8 +1147,18 @@ msgid "Minutes to Plug In"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger_booking__state__missed
+msgid "Missed"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charge_queue__state__expired
 msgid "Missed Turn"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
+msgid "My Bookings"
 msgstr ""
 
 #. module: ev_charging
@@ -1101,6 +1274,19 @@ msgstr ""
 
 #. module: ev_charging
 #. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid ""
+"Only upcoming bookings can be moved; cancel and book again to change it."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "Only upcoming or started bookings can be cancelled."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
 #: code:addons/ev_charging/models/ev_charge_queue.py:0
 msgid "Only waiting or called entries can leave the queue."
 msgstr ""
@@ -1154,6 +1340,12 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charger_booking_action
+msgid ""
+"Pick a slot in the calendar: the charger is kept for you when it starts."
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid ""
 "Ping the driver when the car has been full this long and people are waiting"
@@ -1201,6 +1393,11 @@ msgstr ""
 #: model:ir.ui.menu,name:ev_charging.ev_charge_queue_menu
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Queue"
+msgstr ""
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__entry_id
+msgid "Queue Entry"
 msgstr ""
 
 #. module: ev_charging
@@ -1328,8 +1525,14 @@ msgid "Start Reading"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger_booking__state__started
+msgid "Started"
+msgstr ""
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__state
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__state
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__state
 msgid "State"
 msgstr ""
 
@@ -1427,6 +1630,11 @@ msgid "Time Off"
 msgstr ""
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__end_at
+msgid "To"
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list_sessions
 msgid "Total"
@@ -1440,6 +1648,11 @@ msgstr ""
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_kanban
 msgid "Unknown driver, is it you?"
+msgstr ""
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
+msgid "Upcoming"
 msgstr ""
 
 #. module: ev_charging
@@ -1511,6 +1724,13 @@ msgid ""
 msgstr ""
 
 #. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_form
+msgid ""
+"When the slot starts, the charger is kept for you: plug in on time or it "
+"goes back to the queue."
+msgstr ""
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Where Employees Can Charge"
 msgstr ""
@@ -1571,6 +1791,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charge_queue.py:0
 #: code:addons/ev_charging/models/ev_charger.py:0
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
 msgid "You are not allowed to charge at %s."
 msgstr ""
 
@@ -1578,6 +1799,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/ev_charging/models/ev_charger.py:0
 msgid "You are not the one using %s."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "You can only book for yourself."
+msgstr ""
+
+#. module: ev_charging
+#. odoo-python
+#: code:addons/ev_charging/models/ev_charger_booking.py:0
+msgid "You can only cancel your own bookings."
 msgstr ""
 
 #. module: ev_charging

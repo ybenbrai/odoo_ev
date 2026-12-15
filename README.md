@@ -69,6 +69,7 @@ This module turns that habit into a workflow inside Odoo, where employees alread
 | **"I'm leaving soon"** | Tells the next person to get ready. The charger is released automatically after a configurable delay. If the car is still plugged in at that time, the driver is reminded to unplug. |
 | **Car full reminder** | When the car stops drawing power and people are waiting, the driver is asked to move it. |
 | **Notify me** | Get pinged when a charger frees up, without joining the queue. |
+| **Bookings** | Book a charger for a time slot in a calendar. The queue keeps it free just before the slot, and when the slot starts it is reserved for you like a turn. |
 | **Map view** | Each location as a floor plan, like the restaurant floor plan of Point of Sale: chargers in green (free), orange (reserved), blue (charging) and red (car full), with the driver's name and the time they leave. Administrators drag the chargers into place on a photo or drawing of the parking. |
 | **Live status banner** | *"You're #2 in Brussels · about 35 min wait"*, *"Your turn! Plug in before 18:42"*, *"You're charging on P-1 - Charger 1 · 1h20"*. All screens refresh live through the Odoo bus. |
 | **QR labels** | Print a label for each charger. Scanning it with a phone opens the charger with its buttons (*I plugged in*, *I'm leaving soon*, *I unplugged*, *Join queue*). |
@@ -170,6 +171,8 @@ work location on their employee record.
 | Plug-in Timeout | 10 min | Time the called person has to plug in before the next one is called. |
 | Leaving Delay | 2 min | Time between *I'm leaving soon* and the automatic release. |
 | Car Full Reminder | 15 min | How long a car can stay full while people wait before its driver is reminded. |
+| Longest Booking | 4 h | How long one booking can last. |
+| Keep Free Before a Booking | 30 min | How long before a booking the queue stops sending people to the booked charger, so it is free when the slot starts. |
 | Smappee API Credentials | | Client ID, secret, username, password. See [Smappee integration](#smappee-integration). |
 | Energy Costs | Off | Shows costs everywhere. Set the **price per kWh** of the company; work locations can override it. |
 | Who Pays | The company pays | **The company pays**, **Invoice the sessions** (with `ev_charging_account`) or **Deduct from the payslips** (with `ev_charging_hr_payroll`). Set per company. |
@@ -232,10 +235,13 @@ charger.
 | Free the charger now | Charger card → **I Unplugged** | The next person is called right away. |
 | Be pinged without queueing | Busy charger card → **Notify Me** | You get a ping as soon as a charger is free at your location. |
 | Give up my place | Banner → **Leave queue** | The next person moves up. |
+| Book a slot | **Book a Charger** → pick a slot in the calendar | The charger is kept free just before your slot. When it starts, it is reserved for you and you have the plug-in timeout to plug in. |
+| Cancel a booking | Booking → **Cancel Booking** | The slot is freed; a charger already reserved for you goes back to the queue. |
 
 ### Managers
 
 - **Reporting**: energy, duration and waiting time per employee, month and hour of day.
+- **Bookings**: managers can book for anyone, move or cancel any booking.
 - Managers can release any charger, start a session for the reserved person, sync chargers on
   demand (*Sync Now* in the list view) and archive chargers. Archiving a charger never costs anyone
   their place in the queue.
@@ -257,6 +263,8 @@ concerned also gets a **personal notice**, the way they chose in their preferenc
 | Car full while people wait | *@Sofia your car on Charger 1 has been full for 15 min, please move it.* |
 | Still plugged in after leaving | *@Sofia your car is still plugged in on Charger 1, please unplug it.* |
 | Charger free (watchers) | *@Léa a charger is free in Antwerp!* |
+| Booking starts | *@Lucas your booking starts: go charge on P-2 - Charger 3! You have 10 min to plug in.* |
+| Booked charger still in use | *@Sofia Lucas booked P-2 - Charger 3 from now, please free it as soon as you can.* |
 
 ## How it works
 
@@ -281,6 +289,20 @@ stateDiagram-v2
 Entries are never deleted: finished entries make up the session history (`started_at`,
 `ended_at`, `energy_kwh`, `wait_minutes`, `duration_minutes`) used by the reporting.
 
+### Bookings
+
+`booked` → `started` → `done`, or `missed` / `cancelled`. Two open bookings can't overlap on the
+same charger or for the same person.
+
+- Before the slot (the *Keep Free Before a Booking* delay), the queue no longer sends anyone to the
+  charger; other free chargers keep serving the queue.
+- When the slot starts, the person is reserved on the charger exactly like a called queue entry, with
+  the same plug-in timeout. If the charger was reserved for someone in the queue, that person goes
+  back to the top of the queue. If someone is still charging, they are asked to free it and the
+  booking starts as soon as they leave.
+- The booking is `done` when the session ends, and `missed` when the person doesn't plug in on time
+  or the slot ends before the charger is free.
+
 ### The one-minute cron
 
 `Charging: sync chargers and dispatch queues` runs `ev.charger._cron_sync()` every minute:
@@ -291,14 +313,15 @@ Entries are never deleted: finished entries make up the session history (`starte
 3. **Remind** drivers of full cars when someone is waiting.
 4. **Release** chargers whose leaving delay is over (manual chargers), or remind the driver to
    unplug (synced chargers).
-5. **Dispatch**: call the next person for every free charger, or ping the watchers.
+5. **Dispatch**: start the bookings whose slot began, then call the next person for every free
+   charger, or ping the watchers.
 
 Every user action also dispatches right away, so manual chargers don't have to wait for the
 cron.
 
 The cron is light on databases that don't use it. It is active only while there are chargers, and
 each run stops at once when there is nothing to do (no synced charger, no pending turn, no
-announced departure, no full car).
+announced departure, no full car, no booking starting).
 
 ### Wait estimate
 
@@ -459,9 +482,10 @@ Everything else (queue, pings, reminders, reporting) works without further code.
     --stop-after-init
 ```
 
-The suite has 86 tests (84 without the UI tours):
+The suite has 93 tests (91 without the UI tours):
 
 - **Queue logic:** join and dispatch, per-location queues, expiry, leaving, archiving and deleting chargers, wait estimates, zones, watchers, session history, access policy, several queues at once.
+- **Bookings:** the charger is reserved when the slot starts and the session closes the booking, overlaps and longest booking, booking only for yourself, the queue keeps a booked charger free, a busy charger at the start, a queue reservation handed back, missed and cancelled bookings.
 - **Security:** employees cannot edit entries, cannot use two chargers, and only managers can sync; a sync that changes nothing does not reload open screens; charge cards and other people's sessions stay private; one open place per queue, enforced in the database.
 - **Smappee (HTTP fully mocked, no network):** session lifecycle, `401` token renewal, bad payloads, `STOPPING`, still plugged in after leaving.
 - **OCPP:** boot, heartbeat, full session from card to final meter reading, energy in Wh or kWh, full car, unknown card claimed, the HTTP endpoint (token, unknown station, bad payload) and the bridge framing.
@@ -482,12 +506,13 @@ ev_charging/
 ├── models/
 │   ├── ev_charger.py           # charger, state machine, dispatch, cron, provider hooks
 │   ├── ev_charge_queue.py      # queue entries, session history, status banner data
+│   ├── ev_charger_booking.py   # time slot bookings
 │   ├── hr_work_location.py     # watchers and parking plan
 │   ├── res_users.py            # charge card, allowed locations, access policy check
 │   ├── res_company.py          # access policy, max queues, energy price, billing policy, CO2 factors
 │   └── res_config_settings.py  # delays, costs, sustainability, integrations
 ├── wizard/                     # location picker for "Join the Queue", problem report
-├── views/                      # kanban, list, form, search, pivot, graph, settings, menus
+├── views/                      # kanban, list, form, calendar, search, pivot, graph, settings, menus
 ├── report/                     # QR labels
 ├── security/                   # groups and ir.access rules
 ├── data/                       # cron

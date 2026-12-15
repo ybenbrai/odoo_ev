@@ -36,10 +36,19 @@ class ResConfigSettings(models.TransientModel):
         "Leaving Delay (min)", default=2, config_parameter="ev_charging.leaving_delay")
     ev_full_reminder = fields.Integer(
         "Car Full Reminder (min)", default=15, config_parameter="ev_charging.full_reminder")
+    ev_booking_max_hours = fields.Integer(
+        "Longest Booking (h)", default=4, config_parameter="ev_charging.booking_max_hours")
+    ev_booking_hold = fields.Integer(
+        "Keep Free Before a Booking (min)", default=30, config_parameter="ev_charging.booking_hold")
 
-    @api.constrains("ev_claim_timeout", "ev_full_reminder", "ev_leaving_delay", "ev_max_queues")
+    @api.constrains(
+        "ev_claim_timeout", "ev_full_reminder", "ev_leaving_delay", "ev_max_queues", "ev_booking_max_hours",
+    )
     def _check_ev_minutes(self):
         for settings in self:
-            values = (settings.ev_claim_timeout, settings.ev_full_reminder, settings.ev_leaving_delay, settings.ev_max_queues)
+            values = (
+                settings.ev_claim_timeout, settings.ev_full_reminder, settings.ev_leaving_delay,
+                settings.ev_max_queues, settings.ev_booking_max_hours,
+            )
             if min(values) < 1:
                 raise ValidationError(self.env._("EV charging delays and the max queues must be at least 1."))

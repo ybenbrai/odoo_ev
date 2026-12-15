@@ -108,3 +108,19 @@ class TestEvChargingBooking(EvChargingCommon):
         self.assertEqual(booking.state, "cancelled")
         self.assertEqual(waiting.state, "called", "A cancelled booking gives the charger back to the queue")
 
+    def test_usage_report(self):
+        Report = self.env["ev.charging.usage.report"]
+        self.charger_a.with_user(self.user_1).action_start_charging()
+        entry = self.Queue.search([("user_id", "=", self.user_1.id), ("state", "=", "charging")])
+        hour = fields.Datetime.now().replace(minute=0, second=0, microsecond=0) - timedelta(hours=3)
+        entry.started_at = hour + timedelta(minutes=30)
+        self.charger_a.with_user(self.user_1).action_release()
+        entry.ended_at = hour + timedelta(minutes=90)
+        self.env.flush_all()
+        rows = Report.search([("charger_id", "=", self.charger_a.id), ("hour_start", "in", [hour, hour + timedelta(hours=1)])])
+        self.assertEqual(sorted(rows.mapped("occupancy")), [50.0, 50.0], "30 minutes in each of the two hours")
+        self.assertEqual(sum(rows.mapped("sessions")), 1)
+        self.assertEqual(len(Report.search([("charger_id", "=", self.charger_a.id)])), 90 * 24 + 1,
+                         "Idle hours are rows too, so averages are true occupancy")
+        with self.assertRaises(AccessError):
+            Report.with_user(self.user_1).search([])

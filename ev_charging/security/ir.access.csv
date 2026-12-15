@@ -11,3 +11,5 @@ access_ev_charger_booking_user,EV booking: employees see the bookings,ev.charger
 access_ev_charger_booking_user_own,EV booking: employees book for themselves,ev.charger.booking,base.group_user,cu,"[('user_id', '=', user.id)]"
 access_ev_charger_booking_manager,EV booking: managers have full access,ev.charger.booking,ev_charging_group_manager,crud,
 rule_ev_charger_booking_company,EV booking: multi-company,ev.charger.booking,,crud,"[('company_id', 'in', company_ids)]"
+access_ev_charging_usage_report_manager,EV usage report: managers,ev.charging.usage.report,ev_charging_group_manager,r,
+rule_ev_charging_usage_report_company,EV usage report: multi-company,ev.charging.usage.report,,r,"[('company_id', 'in', company_ids)]"

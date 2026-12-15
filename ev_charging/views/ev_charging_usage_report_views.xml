@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ev_charging_usage_report_view_graph" model="ir.ui.view">
+        <field name="name">ev.charging.usage.report.view.graph</field>
+        <field name="model">ev.charging.usage.report</field>
+        <field name="arch" type="xml">
+            <graph string="Peak Hours" type="bar" sample="1">
+                <field name="hour_of_day"/>
+                <field name="occupancy" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ev_charging_usage_report_view_pivot" model="ir.ui.view">
+        <field name="name">ev.charging.usage.report.view.pivot</field>
+        <field name="model">ev.charging.usage.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Charger Usage" sample="1">
+                <field name="location_id" type="row"/>
+                <field name="weekday" type="col"/>
+                <field name="occupancy" type="measure"/>
+                <field name="busy_hours" type="measure"/>
+                <field name="sessions" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ev_charging_usage_report_view_search" model="ir.ui.view">
+        <field name="name">ev.charging.usage.report.view.search</field>
+        <field name="model">ev.charging.usage.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="location_id"/>
+                <field name="charger_id"/>
+                <filter name="last_7_days" string="Last 7 Days"
+                        domain="[('hour_start', '>=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="last_30_days" string="Last 30 Days"
+                        domain="[('hour_start', '>=', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="weekdays" string="Weekdays" domain="[('weekday', 'not in', ('6', '7'))]"/>
+                <filter name="office_hours" string="Office Hours (8:00-18:00)"
+                        domain="[('hour_of_day', '&gt;=', 8), ('hour_of_day', '&lt;', 18)]"/>
+                <separator/>
+                <filter name="groupby_location" string="Location" context="{'group_by': 'location_id'}"/>
+                <filter name="groupby_charger" string="Charger" context="{'group_by': 'charger_id'}"/>
+                <filter name="groupby_weekday" string="Day of Week" context="{'group_by': 'weekday'}"/>
+                <filter name="groupby_hour" string="Hour of Day" context="{'group_by': 'hour_of_day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ev_charging_usage_report_action" model="ir.actions.act_window">
+        <field name="name">Charger Usage</field>
+        <field name="res_model">ev.charging.usage.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'search_default_last_30_days': 1, 'search_default_weekdays': 1, 'search_default_office_hours': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No usage yet</p>
+            <p>How busy each charger is, by hour and day of the week, over the last 90 days.</p>
+        </field>
+    </record>
+</odoo>

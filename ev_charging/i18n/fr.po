@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:24+0000\n"
+"POT-Creation-Date: 2026-12-15 15:25+0000\n"
 "PO-Revision-Date: 2026-12-10 23:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -417,6 +417,7 @@ msgid "Book a charger"
 msgstr "Réservez une borne"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__booked
 #: model:ir.model.fields.selection,name:ev_charging.selection__ev_charger_booking__state__booked
 msgid "Booked"
 msgstr "Réservée"
@@ -520,7 +521,9 @@ msgstr "RFID de la carte de recharge"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__charger_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__charger_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__charger_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__charger_id
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
 msgid "Charger"
 msgstr "Borne"
 
@@ -538,6 +541,14 @@ msgstr "Plan des bornes"
 #: model:ir.actions.report,name:ev_charging.ev_charger_report_qr_label
 msgid "Charger QR Labels"
 msgstr "Étiquettes QR des bornes"
+
+#. module: ev_charging
+#: model:ir.actions.act_window,name:ev_charging.ev_charging_usage_report_action
+#: model:ir.model,name:ev_charging.model_ev_charging_usage_report
+#: model:ir.ui.menu,name:ev_charging.ev_charging_menu_report_usage
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_pivot
+msgid "Charger Usage"
+msgstr "Utilisation des bornes"
 
 #. module: ev_charging
 #: model:ir.actions.act_window,name:ev_charging.ev_charger_action
@@ -580,6 +591,11 @@ msgstr "Fin de la recharge"
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
 msgid "Charging For"
 msgstr "En charge depuis"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__busy_hours
+msgid "Charging Hours"
+msgstr "Heures de charge"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__power_kw
@@ -648,6 +664,7 @@ msgstr "Sociétés"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue__company_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__company_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__company_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__company_id
 msgid "Company"
 msgstr "Société"
 
@@ -717,6 +734,17 @@ msgid "Current Reading"
 msgstr "Relevé actuel"
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__date
+msgid "Date"
+msgstr "Date"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__weekday
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
+msgid "Day of Week"
+msgstr "Jour de la semaine"
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Deduct the cost of charging from payslips"
 msgstr "Déduire le coût de la recharge des fiches de paie"
@@ -737,6 +765,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__display_name
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__display_name
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -877,6 +906,11 @@ msgid "Free"
 msgstr "Libre"
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__5
+msgid "Friday"
+msgstr "Vendredi"
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__start_at
 msgid "From"
 msgstr "De"
@@ -951,7 +985,14 @@ msgstr ""
 "Position horizontale sur le plan de l'emplacement, en % de sa largeur."
 
 #. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__hour_start
+msgid "Hour"
+msgstr "Heure"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__hour_of_day
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
 msgid "Hour of Day"
 msgstr "Heure de la journée"
 
@@ -959,6 +1000,15 @@ msgstr "Heure de la journée"
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
 msgid "Hours one booking can last at most"
 msgstr "Nombre maximum d'heures pour une réservation"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charging_usage_report_action
+msgid ""
+"How busy each charger is, by hour and day of the week, over the last 90 "
+"days."
+msgstr ""
+"L'occupation de chaque borne, par heure et jour de la semaine, sur les 90 "
+"derniers jours."
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_form
@@ -984,6 +1034,7 @@ msgstr "Je pars bientôt"
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__id
 msgid "ID"
 msgstr "ID"
 
@@ -1105,6 +1156,16 @@ msgid "Keep Free Before a Booking (min)"
 msgstr "Garder libre avant une réservation (min)"
 
 #. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
+msgid "Last 30 Days"
+msgstr "30 derniers jours"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
+msgid "Last 7 Days"
+msgstr "7 derniers jours"
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__last_sync
 msgid "Last Sync"
 msgstr "Dernière synchronisation"
@@ -1177,9 +1238,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charge_queue_join__location_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger__location_id
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_booking__location_id
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__location_id
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_search
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_view_search
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
 msgid "Location"
 msgstr "Emplacement"
 
@@ -1281,6 +1344,11 @@ msgid "Missed Turn"
 msgstr "Tour manqué"
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__1
+msgid "Monday"
+msgstr "Lundi"
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charger_booking_view_search
 msgid "My Bookings"
 msgstr "Mes réservations"
@@ -1333,6 +1401,11 @@ msgstr "Aucune session de recharge pour l'instant"
 #: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action_report
 msgid "No charging sessions yet"
 msgstr "Aucune session de recharge pour l'instant"
+
+#. module: ev_charging
+#: model_terms:ir.actions.act_window,help:ev_charging.ev_charging_usage_report_action
+msgid "No usage yet"
+msgstr "Pas encore d'utilisation"
 
 #. module: ev_charging
 #: model_terms:ir.actions.act_window,help:ev_charging.ev_charge_queue_action
@@ -1390,6 +1463,16 @@ msgstr "Nombre de messages avec une erreur d'envoi"
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_ocpp
 msgid "OCPP Chargers"
 msgstr "Bornes OCPP"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__occupancy
+msgid "Occupancy (%)"
+msgstr "Occupation (%)"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
+msgid "Office Hours (8:00-18:00)"
+msgstr "Heures de bureau (8:00-18:00)"
 
 #. module: ev_charging
 #. odoo-python
@@ -1472,6 +1555,11 @@ msgstr "Plan du parking"
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_hr_payroll
 msgid "Payroll"
 msgstr "Paie"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_graph
+msgid "Peak Hours"
+msgstr "Heures de pointe"
 
 #. module: ev_charging
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__reserved_entry_id
@@ -1631,6 +1719,11 @@ msgid "SMS Delivery error"
 msgstr "Erreur d'envoi SMS"
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__6
+msgid "Saturday"
+msgstr "Samedi"
+
+#. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.report_ev_charger_qr_label
 msgid "Scan to plug in, leave or join the queue"
 msgstr "Scannez pour vous brancher, partir ou rejoindre la file"
@@ -1654,6 +1747,11 @@ msgstr "Début de la session"
 #: model:ir.ui.menu,name:ev_charging.ev_charging_menu_report_sessions
 msgid "Sessions"
 msgstr "Sessions"
+
+#. module: ev_charging
+#: model:ir.model.fields,field_description:ev_charging.field_ev_charging_usage_report__sessions
+msgid "Sessions Started"
+msgstr "Sessions commencées"
 
 #. module: ev_charging
 #: model:ir.actions.act_window,name:ev_charging.ev_charging_config_settings_action
@@ -1701,6 +1799,11 @@ msgstr "État"
 #, python-format
 msgid "Stop"
 msgstr "Arrêter"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__7
+msgid "Sunday"
+msgstr "Dimanche"
 
 #. module: ev_charging
 #: model:ir.actions.act_window,name:ev_charging.ev_charge_queue_action_sustainability
@@ -1800,6 +1903,11 @@ msgstr ""
 "Cette carte de recharge est déjà enregistrée sur un autre utilisateur."
 
 #. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__4
+msgid "Thursday"
+msgstr "Jeudi"
+
+#. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_res_config_settings__module_ev_charging_hr_holidays
 msgid "Time Off"
 msgstr "Congés"
@@ -1814,6 +1922,11 @@ msgstr "À"
 #: model_terms:ir.ui.view,arch_db:ev_charging.ev_charge_queue_view_list_sessions
 msgid "Total"
 msgstr "Total"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__2
+msgid "Tuesday"
+msgstr "Mardi"
 
 #. module: ev_charging
 #: model_terms:ir.ui.view,arch_db:ev_charging.res_config_settings_view_form
@@ -1892,6 +2005,16 @@ msgstr "Messages du site web"
 #: model:ir.model.fields,help:ev_charging.field_ev_charger__website_message_ids
 msgid "Website communication history"
 msgstr "Historique de communication du site web"
+
+#. module: ev_charging
+#: model:ir.model.fields.selection,name:ev_charging.selection__ev_charging_usage_report__weekday__3
+msgid "Wednesday"
+msgstr "Mercredi"
+
+#. module: ev_charging
+#: model_terms:ir.ui.view,arch_db:ev_charging.ev_charging_usage_report_view_search
+msgid "Weekdays"
+msgstr "Jours de semaine"
 
 #. module: ev_charging
 #: model:ir.model.fields,field_description:ev_charging.field_ev_charger_problem__description

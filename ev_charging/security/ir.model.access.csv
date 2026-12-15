@@ -7,3 +7,4 @@ access_ev_charge_queue_join_user,EV join wizard: employees,model_ev_charge_queue
 access_ev_charger_problem_user,EV problem wizard: employees,model_ev_charger_problem,base.group_user,1,1,1,1
 access_ev_charger_booking_user,EV booking: employees,model_ev_charger_booking,base.group_user,1,1,1,0
 access_ev_charger_booking_manager,EV booking: managers have full access,model_ev_charger_booking,ev_charging_group_manager,1,1,1,1
+access_ev_charging_usage_report_manager,EV usage report: managers,model_ev_charging_usage_report,ev_charging_group_manager,1,0,0,0

@@ -66,6 +66,9 @@
                         <setting id="ev_charging_smappee" help="Sync state, driver card and energy from Smappee charging stations">
                             <field name="module_ev_charging_smappee"/>
                         </setting>
+                        <setting id="ev_charging_ocpp" help="Connect any OCPP 1.6 station: Wallbox, Alfen, ABB, Easee...">
+                            <field name="module_ev_charging_ocpp"/>
+                        </setting>
                         <setting id="ev_charging_fleet" help="Identify drivers from the charge cards of their company cars">
                             <field name="module_ev_charging_fleet"/>
                         </setting>

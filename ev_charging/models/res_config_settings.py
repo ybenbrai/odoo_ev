@@ -23,6 +23,7 @@ class ResConfigSettings(models.TransientModel):
     ev_co2_grid_g_kwh = fields.Float(related="company_id.ev_co2_grid_g_kwh", readonly=False)
     ev_consumption_kwh_100km = fields.Float(related="company_id.ev_consumption_kwh_100km", readonly=False)
     module_ev_charging_smappee = fields.Boolean("Smappee Chargers")
+    module_ev_charging_ocpp = fields.Boolean("OCPP Chargers")
     module_ev_charging_fleet = fields.Boolean("Company Cars")
     module_ev_charging_account = fields.Boolean("Invoicing")
     module_ev_charging_hr_payroll = fields.Boolean("Payroll")

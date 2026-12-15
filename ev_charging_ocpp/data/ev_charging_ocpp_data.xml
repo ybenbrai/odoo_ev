@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_ocpp_transaction" model="ir.sequence">
+        <field name="name">OCPP Transaction</field>
+        <field name="code">ev_charging_ocpp.transaction</field>
+        <field name="number_next">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
